@@ -288,7 +288,7 @@ const bp = document.getElementById('pause'), maj = () => bp.textContent = pause 
 // les coulisses d'un message : un petit panneau à côté de sa bulle ; la scène attend, puis repart à la fermeture
 const el = (n, c, s) => { const e = document.createElement(n); if (c) e.className = c; if (s) e.textContent = s; return e; };
 { const st = el('style'); st.textContent = `
-.coulisses{position:absolute;z-index:3;box-sizing:border-box;width:320px;max-width:calc(100% - 16px);padding:14px 18px 16px;background:#fff;border:1.8px solid #000;border-radius:14px 5px 16px 6px/6px 15px 5px 13px;color:#000;font:15px/1.45 system-ui,Arial,sans-serif;overflow:auto}
+.coulisses{position:absolute;z-index:3;box-sizing:border-box;width:320px;max-width:calc(100% - 16px);padding:14px 18px 16px;background:#fff;border:1.8px solid #000;border-radius:14px 5px 16px 6px/6px 15px 5px 13px;color:#000;font:15px/1.45 system-ui,Arial,sans-serif;overflow:auto;overscroll-behavior:contain}
 .coulisses p{margin:8px 0 0;color:#000}.coulisses .qui{margin:0 36px 0 0;font-weight:800}.coulisses .sorte{display:inline-block;padding:1px 9px;font-weight:800;background:#FFD93B;border-radius:3px 8px 4px 9px}
 .coulisses code{font:600 14px ui-monospace,Menlo,Consolas,monospace}.coulisses .note{font-size:13px;color:#66615A}
 .coulisses .fermer{position:absolute;top:2px;right:2px;width:44px;min-height:44px;padding:0;background:none;border:0;font:700 22px/1 system-ui,Arial,sans-serif;color:#000;text-decoration:none;cursor:pointer}
@@ -314,7 +314,7 @@ bp.onclick = () => { const etait = pause; ferme(false); pause = !etait; maj(); }
 // chaque vue a son horloge ; seule celle qu'on regarde avance, et rien ne tourne quand la scène est hors de l'écran
 if ('IntersectionObserver' in window) new IntersectionObserver(l => { aLEcran = l.at(-1).intersectionRatio > .12; }, { threshold: [0, .12, .3] }).observe(cv.parentElement);
 let taille = '';
-function boucle(now) { requestAnimationFrame(boucle); const dt = Math.max(0, Math.min(.1, (now - avant) / 1000)); avant = now; if (!aLEcran) return; const A = PLANS[actif]; if (!pause) A.t = (A.t + dt) % A.duree;
+function boucle(now) { requestAnimationFrame(boucle); const dt = Math.max(0, Math.min(.1, (now - avant) / 1000)); avant = now; if (!aLEcran || glissades.has(document.documentElement)) return; /* la scène attend pendant que la page glisse */ const A = PLANS[actif]; if (!pause) A.t = (A.t + dt) % A.duree;
   const T = [cv.clientWidth, innerHeight, devicePixelRatio, window.ENTETE_PAGE, RANGEE].join(); if (T !== taille) { taille = T; PLANS.forEach(p => { p.vu = -1; p.places = null; }); ferme(); }
   PLANS.forEach(p => { if (p.visible && p.vu !== p.t) { p.vu = p.t; dessine(p.t, p); } }); liste(); }
 maj(); requestAnimationFrame(boucle); document.fonts?.ready.then(() => PLANS.forEach(p => { p.vu = -1; p.places = null; }));

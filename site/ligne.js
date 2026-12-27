@@ -248,7 +248,7 @@ function textesLigne(t) {
   cv2.setAttribute('role', 'img'); cv2.setAttribute('aria-label', 'Plan simplifié du RER B rejouant le mercredi 18 novembre 2026 : la partie coupée passe en rouge, les trains s’y arrêtent, et des voyageurs simulés écrivent à l’agent depuis plusieurs gares. Le RER A est en construction');
   cv.replaceWith(boite); piste.append(cv, cv2); boite.append(piste);
   const p2 = { cv: cv2, g: cv2.getContext('2d'), croquis: croquisLigne, pixels: pixelsLigne, textes: textesLigne, messages: LM, etat: etatPlan, duree: DUREE_L, debut: DEBUT_L, t: calme ? LM[3].t + 5 : DEBUT_L, note: 'Vraie réponse, rejouée sur la journée du 18 novembre 2026. Le voyageur et sa question sont inventés.', visible: false, vu: -1 }; PLANS.push(p2);
-  const doux2 = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', va = i => { piste.scrollTo({ left: i * piste.clientWidth, behavior: doux2 }); };
+  const va = (i, fini) => glisse(piste, { left: i * piste.clientWidth }, fini);
   const onglets = document.createElement('div'); onglets.className = 'onglets';
   const bt = ['Gare et salle', 'Ligne vivante'].map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.append(el('span', '', n)); b.onclick = () => va(i); onglets.append(b); return b; });
   const fl = [['g', 'Vue précédente', 'M19 5 C13 14 9 18 6 20 C10 23 15 28 20 36'], ['d', 'Vue suivante', 'M7 5 C13 14 17 18 20 20 C16 23 11 28 6 36']].map(([c, n, d], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fleche ' + c; b.setAttribute('aria-label', n); b.innerHTML = `<svg viewBox="0 0 26 40" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; b.onclick = () => va(i); boite.append(b); return b; });
@@ -259,24 +259,12 @@ function textesLigne(t) {
     PLANS.forEach((p, i) => { const v = i ? u > .005 : u < .995; if (v && !p.visible && !pause) p.t = p.debut; p.visible = v; }); // une vue qui revient à l'écran repart de son début
     if (n !== actif) ferme(); actif = n; bt.forEach((b, i) => b.setAttribute('aria-current', i === n)); fl[0].hidden = n === 0; fl[1].hidden = n === 1; };
   piste.addEventListener('scroll', suit, { passive: true }); addEventListener('resize', () => { piste.scrollLeft = actif * piste.clientWidth; suit(); }); suit();
-  // pavé tactile et molette horizontale : un geste, une vue. L'axe se décide sur le début du geste, pour que
-  // le tremblement vertical ne fasse pas partir la page, et l'élan qui suit est avalé
-  let geste = null, fin = 0; piste.addEventListener('wheel', e => {
-    if (e.ctrlKey) return;
-    const u = e.deltaMode === 1 ? 40 : 1, dy = e.deltaY * u, dx = e.deltaX * u, a = Math.abs(dx), now = performance.now();
-    clearTimeout(fin); fin = setTimeout(() => geste = null, 180);
-    if (geste && (geste.axe === 'y' ? a > 20 && a > 3 * Math.abs(dy) : geste.sens && (dx * geste.sens < 0 && a > 8 || now - geste.depuis > 500 && a > 20 && a > geste.dernier * 1.6))) geste = null; // un nouveau geste pendant l'élan
-    geste ||= { x: 0, y: 0, axe: '', sens: 0, depuis: now, dernier: 0 };
-    if (!geste.axe) { geste.x += dx; geste.y += dy; if (Math.abs(geste.x) + Math.abs(geste.y) >= 24) geste.axe = Math.abs(geste.x) >= Math.abs(geste.y) * .8 ? 'x' : 'y'; }
-    if (geste.axe === 'y') return; // la page s'en charge
-    e.preventDefault(); e.stopPropagation(); geste.dernier = a;
-    if (geste.axe === 'x' && !geste.sens) { geste.sens = Math.sign(geste.x); geste.depuis = now; va(geste.sens > 0 ? 1 : 0); }
-  }, { passive: false });
+  piste.vers = sens => va(sens > 0 ? 1 : 0); // appelé par defilement.js
   piste.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); va(e.key === 'ArrowRight' ? 1 : 0); } };
   // à la souris, on attrape la scène et on la tire ; un simple clic ouvre toujours un message
   let prise = null, tire = false; piste.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { prise = [e.clientX, piste.scrollLeft]; tire = false; } });
   addEventListener('pointermove', e => { if (!prise) return; const d = e.clientX - prise[0]; if (!tire && Math.abs(d) > 6) { tire = true; piste.classList.add('tire'); } if (tire) piste.scrollLeft = prise[1] - d; });
-  addEventListener('pointerup', e => { if (!prise) return; const d = e.clientX - prise[0], de = Math.round(prise[1] / piste.clientWidth); prise = null; if (tire) { va(borne(de + (Math.abs(d) > piste.clientWidth * .12 ? -Math.sign(d) : 0), 0, 1)); setTimeout(() => { piste.classList.remove('tire'); tire = false; }, doux2 === 'smooth' ? 450 : 0); } });
+  addEventListener('pointerup', e => { if (!prise) return; const d = e.clientX - prise[0], de = Math.round(prise[1] / piste.clientWidth); prise = null; if (tire) { va(borne(de + (Math.abs(d) > piste.clientWidth * .12 ? -Math.sign(d) : 0), 0, 1), () => { piste.classList.remove('tire'); tire = false; }); } });
   survol(p2); const c1 = cv.onclick, c2 = clic(p2); cv.onclick = e => tire || c1(e); cv2.onclick = e => tire || c2(e);
   window.montrer = i => { piste.scrollTo({ left: i * piste.clientWidth, behavior: 'instant' }); suit(); };
 }
