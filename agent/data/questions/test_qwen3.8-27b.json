@@ -1,0 +1,596 @@
+[
+{
+"texte": "Salut, le B roule bien entre Châtillon et Massy maintenant ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Quelqu'un peut confirmer que le RER B est à l'heure sur la branche Clichy en ce moment ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le train arrive à Nanterre Préfecture ou tout est bloqué ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce que je peux prendre le B vers Paris-Nord depuis Saint-Michel là tout de suite ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Info dernier coup : le B passe toujours à Verrières-le-Buisson ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le RER B est-il en service sur la branche Viroflay ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Y'a quelqu'un vu un B partir d'Auteuil depuis 10 min ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le B circule-t-il normalement vers Cergy ? J'attends au quai.",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "S'il vous plaît, confirme que le B roule entre Boulogne et Paris-Saint-Lazare.",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le B est-il autorisé à entrer à Massy-Palaiseau ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "T'as une actu sur le B à Asnières ? Tout est calé ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le RER B fonctionne-t-il entre Sèvres et Boulogne en ce moment ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Je peux me fier au B pour aller à Châtillon-Montrouge ? Il passe ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le B est-il en alerte ou il roule tranquille vers Nanterre-Université ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Qqun a vu un B entrer en gare de Cergy-le-Haut ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le trafic B est-il fluide vers Saint-Germain-en-Laye ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le B arrive à Viroflay-Rive-Droite ou c'est mort ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce que le B est en circulation sur la branche Châtenay ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Info dépannage : le B est tombé ? Il remue à Pont Cardinet ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le RER B est-il à l'heure pour rejoindre Paris-Saint-Michel ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Y a du mouvement sur le B vers Massy-Verrières ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le B est-il autorisé à rouler entre Auteuil et Athis-Mons ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Salut, le B passe-t-il encore par Boulogne-Pont de Sèvres ??",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le B est-il bloqué à Clichy ou il continue vers Châtenay-Maillet ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Dernière info : le B est-il de service à Nanterre-Villedieu en ce moment ?",
+"type": "etat",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Salut, y a un souci avec le 4000 ou c'est juste qu'ils sont à l'arrêt à Ibus ? Ça fait 15 min que le train ne bouge pas.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Quelqu'un a une idée pour quoi on stagne à Boulogne-Pont de Sausalay ? On ne voit rien à l'écran.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Er goude, y'a pas d'info sur le mur de Bréville ? Je galère à trouver le pourquoi du comment sur le site.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Mes gars, explanation de l'embouteillage entre la Défense et Grande Arche ? Le conducteur dit 'contrainte de circulation' mais c'est vague non ?",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On peut savoir pourquoi le service est grillé sur la branche Sud-Ouest ? J'arrive pas à comprendre si c'est technique ou grève.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Quelle est la raison précise de l'arrêt à Châtillon-Montrouge ? Le message du haut dit juste 'point sécurité', ça suffit pas.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Belle gueule, quelqu'un a le détail du problème locomotive ? On est bloqués à Sceaux et je ris de moins en moins.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Pourquoi y'a plus de passages aux aurores ce matin ? Je cherche une explication concrète, pas juste 'maintien révisé', merde.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Y'a un grillagé entre Montparnasse et Meudon-Val Fleury ? Je crois que c'est un objet sur la voie, mais je peux me tromper.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le site SNCF dit 'incident de signalisation' mais moi je vois juste du blanc. Quelqu'un a mieux vu côté porte ? Ça bloque tout le monde.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "N'importe qui ? Pourquoi on a attendu 20 min à La Ville Basse d'Asnières sans que personne vienne s'excuser ? La cause est obscure.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Encore un problème de caténaire à Gennevilliers ? Ça devient un rituel ici, mais ça m'étonnerait si c'était juste un cabriolé.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On est bloqué en gare de Puteaux. La cause ? Le panneau clignote mais aucune info vocale. Quelqu'un a le dossier du chef de gare ?",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonsoir tout le monde, pourquoi le prochain train est 'annulé' entre Sèvres Rive Gauche et Montrouge ? Je n'ai pas tout compris à l'annonce sonore.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Y'a une intervention de police à Lozanne-Champlène qui fait bloquer tout le trafic ? Je sens que c'est plus sérieux qu'un technicien perdu.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "L'arrêt subit à Meudon-Moulineau, c'est quoi comme niveau de gravité ? Le contrôle de sécurité s'éternise, c'est normal ?",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Quelqu'un peut décrypter le code d'erreur affiché à l'écran de Goussainville ? Un truc technique que je ne sais pas lire.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On est en route pour Satory depuis 40 min, mais le GPS dit qu'on stagne. C'est un problème de régulateur ou justemant une queue de chameau ?",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Pourquoi l'interruption de service sur la correspondance Orly Ville ? Ma correspondance est foirée et personne ne m'explique pourquoi on me lâche là.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "L'annonce vocale dit 'incident à voie unique' à l'arrivée à Saint-Germain-en-Laye. Y'a un obstacle ou un train fautif ? Besoin de précisions.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bouche cousue au micro. Pourquoi on ne peut même pas accéder aux toilettes à L'Haÿ-les-Roses (sortie de ligne) ? Le problème est local ou général ?",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le train a sauté un feu rouge et tout s'est arrêté à Val de Fontenay. C'est un dysfonctionnement de l'aiguillage ou un opérateur en retard ?",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On me dit que la cause est un 'refus de marche' sur la branche Est. Est-ce que ça veut dire qu'on est condamnés à rester 1h là, à Poissy ?",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Incident au départ de Chatillon-Malakoff. Un passager a fait un malaise ou c'est un problème matériel ? L'ambiance est tendue et on veut de la clarté.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "La panne de scéno à Gennevilliers-Couvieux bloque tout. C'est réparable sur place ou on attend des renforts ? Merci pour les news temps réel.",
+"type": "pourquoi",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Quelqu'un a une idée de quand le D a décidé de nous punir? On est encore bloqués à Château/Lutèce depuis 40 min.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce que ça repart vraiment ou on doit déjà acheter des tickets de métro pour finir le trajet?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Depuis porte d'Orléans, on est à l'arrêt total. Combien de temps encore avant de voir un mouvement?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Serait-il possible que le trafic reprenne avant que je perde mon boulot? J'arrive dans 15 min, j'en ai plus pour une heure. Désespoir.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Info ou pas info, mais tout le monde baisse la tête sur son smartphone. Quelqu'un a un scoop sur la durée de cet incident à La Chapelle?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Attente interminable à Boulogne. Est-ce qu'on va avoir un train dans les 30 prochaines minutes ou on dort ici?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Franchement, c'est quoi le plan B? On est immobilisés à Asnières-sur-Seine depuis un quart d'heure.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Quelqu'un sait si c'est une panne mécanique ou un problème signalétique? Ça changerait la donne sur la durée d'attente.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "J'ai un entretien important à Issy-les-Moulineaux. Si le train ne roule pas dans 10 minutes, je prends un taxi. Ça vaut le coup de rester ici?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le conducteur a dit 'ça dépend des signalistes'. Oui, merci, c'est très concret. Combien de temps est-ce que je dois m'armer de patience?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On est à l'arrêt silencieux à Viroflay. Est-ce que la circulation redevient normale vers 10h ou 11h?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Pas de mouvement à Auber. C'est scandaleux. Est-ce que SNCF a une estimation sérieuse ou juste des promesses en l'air?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "J'attends depuis 20 min à Sèvres. On me dit 'bientôt'. Bientôt c'est 5 min ou 2 h?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Depuis La Défense, ça coince grave. Y a-t-il une possibilité de reprise rapide pour fin de la matinée?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Quelqu'un qui reste ici depuis le début? Quelles sont les dernières rumeurs sur la levée de la panne?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Immobilisé à Pont-de-Sèvres. Est-ce que cette situation va durer toute la journée ou c'est un incident isolé?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On est à l'arrêt à Châtillon-Montrouge. Combien de temps exactement? 15, 30, 60 min? J'ai besoin d'une fourchette pour gérer ma journée.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le conducteur envoie des SMS de politesse mais pas d'horaires. Est-ce que ça repart ? Vraiment?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bloqué à Saint-Denis. Est-ce que le trafic va se normaliser avant midi ou on doit déjà planifier un détour par le RER D?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Attente à Gennevilliers. C'est une grève ou une panne? Et surtout, combien de minutes de plus avant que ça bouge?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On est à l'arrêt à Nanterre-Préfecture. Quelqu'un a vu un train passer dans l'autre sens ? Ça donnerait un indice sur la reprise.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce que le RER B va reprendre du service à 14h00 pile ou est-ce qu'on est largué? J'ai un rendez-vous médical.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Depuis Veneux-les-Hameaux, on est comme des sardines dans une boîte. Pour combien de temps encore? L'air est étouffant.",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "On est coincés à Cité-Jardin. Est-ce que la situation va s'améliorer ou est-ce que je dois déjà appeler mon employeur pour signaler mon retard?",
+"type": "quand",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Salut, j'arrive à Bienvenue que depuis 20 min. Y'a un petit papier sur la durée du retard pour mon employeur ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonjour, peut-on me fournir une attestation officielle pour le retard actuel sur la ligne B ? Merci d'avance.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le bus navette est lui-même en retard. Quel est le moyen de me prouver l'indisponibilité du train pour mes papas ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Coucou, j'ai enregistré 1h15 de pénurie. Pouvez-vous m'envoyer le relevé de trafic horaire ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "SVP, a-t'il une fiche sur le préjudice subi pour les pertes de temps ? J'aurais besoin d'un document clair.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce qu'il y a un formulaire de réclamation pour ce désagrément chronologique ? Je bloque mon planning.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonjour, le guichet est fermé. Comment obtenir l'aperçu de la perturbation technique ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Salut, depuis Goussainville tout est à l'arrêt. Est-ce qu'on édite un constat d'immobilité ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Pour mes indemnités, j'aurais besoin d'une note de service sur la cause exacte du retard B.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Y'a-t-il une plaque indiquant le temps de reprise estimé ou un document pour bloquer le chef ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Ah non mais sérieux, un justificatif de pénurie et c'est bon. On me bloque 15 min de pause.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonjour, je cherche l'analyse des retards de la ligne depuis 8h. C'est accessible ? Un détail me ferait bien du bien.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Pour le parking obligatoire, un tampon retarde serait super. Y'a un exemplaire ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Salut, est-il possible de me délivrer un certificat d'indisponibilité ferroviaire pour ma convocation ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le flux est à sec. Peut-on m'identifier le motif de la rupture du service ? J'ai un accord à présenter.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonsoir, un détail sur l'arrêt des navettes serait précieux pour ma billetterie payante.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonjour, j'ai raté 3 correspondances. Quel document confirmerait le chaos de la ligne B ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce qu'il y a un snapshot des opérations pour prouver la panne à mon prestataire ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Salut, est-il envisageable d'avoir un avis de retard horodaté pour mon dossier administratif ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonjour, le panneau clignote mais rien n'est écrit. Un bulletin de retard chiffré serait un vrai plus.",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce que la régie délivre une preuve de non-exécution du service pour ce demi-tour ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Ah putain d'horloge. Est-ce que je peux grabber un justificatif de bouleversement ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Bonjour, je dois prouver que le trajet via le métro saturé était inévitable. Un ticket de retard ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Le retard s'éternise à Saint-Rémy. Quel document attestera du temps perdu ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+},
+{
+"texte": "Est-ce qu'il y a un extrait des opérateurs pour justifier mon absence aux frais ?",
+"type": "justificatif",
+"style": "comme de vraies personnes, mélange les registres",
+"modele": "qwen/qwen3.8-27b"
+}
+]

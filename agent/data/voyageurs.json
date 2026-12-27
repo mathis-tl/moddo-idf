@@ -1,0 +1,13 @@
+[
+ {"heure": "07:41", "pseudo": "Lina", "question": "Bonjour, pourquoi on est arrêtés à Port-Royal ?", "gare": "Port-Royal", "vers": "Gare du Nord", "envie": "savoir pourquoi le train est arrêté"},
+ {"heure": "08:30", "pseudo": "Théo", "question": "Est-ce que ça circule de Massy à Châtelet ?", "gare": "Massy-Palaiseau", "vers": "Châtelet", "envie": "savoir si ça circule"},
+ {"heure": "12:05", "pseudo": "Inès", "question": "Bonjour, ça roule de Saint-Michel à Massy ?", "gare": "Saint-Michel", "vers": "Massy-Palaiseau", "envie": "savoir si ça circule"},
+ {"heure": "16:34", "pseudo": "Karim", "question": "Pourquoi on est bloqués à Aulnay svp ??", "gare": "Aulnay-sous-Bois", "vers": "Gare du Nord", "envie": "savoir pourquoi c'est bloqué, énervé"},
+ {"heure": "16:36", "pseudo": "Zoé", "question": "bonjour pourquoi mon train est bloqué à La Plaine ?", "gare": "La Plaine", "vers": "Châtelet", "envie": "savoir pourquoi c'est bloqué"},
+ {"heure": "16:45", "pseudo": "Marc", "question": "Est-ce que ça circule de Gare du Nord à CDG ?", "gare": "Gare du Nord", "vers": "CDG", "envie": "savoir si on peut encore atteindre l'aéroport, avec un avion à prendre"},
+ {"heure": "17:25", "pseudo": "Awa", "question": "Quand est-ce que ça revient à la normale ?", "gare": "Gare du Nord", "vers": "Mitry-Claye", "envie": "savoir quand ça redevient normal"},
+ {"heure": "17:40", "pseudo": "Hugo", "question": "Ça roule de Denfert à Antony ?", "gare": "Denfert", "vers": "Antony", "envie": "savoir si ça circule"},
+ {"heure": "18:10", "pseudo": "Sami", "question": "Je peux avoir un justificatif de retard pour mon employeur ?", "gare": "Antony", "vers": "Gare du Nord", "envie": "obtenir un justificatif de retard"},
+ {"heure": "18:30", "pseudo": "Chloé", "question": "L'ascenseur de la gare est en panne, il sera réparé quand ?", "gare": "Laplace", "vers": "Châtelet", "envie": "signaler un ascenseur en panne et demander quand il sera réparé"},
+ {"heure": "21:20", "pseudo": "Yanis", "question": "Pourquoi mon train était bloqué tout à l'heure ?", "gare": "Aulnay-sous-Bois", "vers": "Châtelet", "envie": "comprendre après coup pourquoi son train était bloqué"}
+]

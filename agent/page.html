@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fil RER B (non officiel, rejeu)</title>
+<style>
+:root{color-scheme:light dark;--fond:#f5f6f8;--carte:#fff;--texte:#15181d;--doux:#626a76;--trait:#dde1e7;--accent:#2f6fb0}
+@media(prefers-color-scheme:dark){:root{--fond:#0f1216;--carte:#181c22;--texte:#eceef1;--doux:#9aa3b0;--trait:#2a3039;--accent:#6ea8e0}}
+body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:0 12px 40px}
+header{position:sticky;top:0;background:var(--fond);padding:12px 0;border-bottom:1px solid var(--trait)}
+h1{font-size:18px;margin:0}
+.note{color:var(--doux);font-size:13px;margin:4px 0}
+.barre{display:flex;gap:8px;align-items:center}
+#horloge{font:600 28px ui-monospace,monospace;margin-right:auto}
+button,select{font:inherit;padding:6px 12px;border:1px solid var(--trait);border-radius:8px;background:var(--carte);color:inherit}
+article{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:12px;margin-top:10px}
+.qui{font-weight:600}.qui span{font-weight:400;color:var(--doux)}
+.question{color:var(--doux);border-left:3px solid var(--trait);padding-left:8px;margin:0 0 8px}
+p{margin:6px 0 0}
+details{margin-top:8px;font-size:13px;color:var(--doux)}
+summary{cursor:pointer;color:var(--accent)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Fil RER B · non officiel</h1>
+<p class="note" id="contexte"></p>
+<div class="barre"><span id="horloge"></span>
+<button id="lecture">▶ Lancer</button><button id="tout">Tout voir</button>
+<select id="vitesse" aria-label="Vitesse"><option value="5">×300</option><option value="15" selected>×900</option><option value="60">×3600</option></select></div>
+</header>
+<div id="fil"></div>
+</main>
+<script>
+const D = __DONNEES__;
+const $ = id => document.getElementById(id);
+const minutes = h => +h.slice(0,2)*60 + +h.slice(3);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+$('contexte').textContent = `Rejeu du ${D.jour.split('-').reverse().join('/')} à partir de données publiques. ` +
+  (D.voyageurs_ia ? 'Les voyageurs ne sont pas de vraies personnes : une IA les joue. Une autre, l’agent, leur répond avec ses propres outils. ' : 'Voyageurs inventés. ') +
+  (D.faux ? 'Démo avec un FAUX LLM : les réponses viennent de règles écrites à la main.' : `Réponses rédigées par ${D.cerveau}.`);
+let now, shown, timer;
+const start = () => minutes(D.fil[0].heure) - 5;
+function reset(){ now = start(); shown = 0; $('fil').textContent = ''; draw(); }
+function draw(){
+  $('horloge').textContent = String(Math.floor(now/60)%24).padStart(2,'0') + ':' + String(Math.floor(now%60)).padStart(2,'0');
+  while (shown < D.fil.length && minutes(D.fil[shown].heure) <= now) add(D.fil[shown++]);
+}
+function add(m){
+  const a = el('article');
+  if (m.type === 'question') a.append(el('div','question', `${m.pseudo} : ${m.question}`));
+  const who = el('div','qui','Agent RER B '); who.append(el('span','', `· ${m.heure} · ${m.origine === 'routine' ? 'routine, sans IA' : (m.modeles || []).join(', ') || 'IA'}`));
+  a.append(who, el('p','', m.texte));
+  if (m.consulte.length){
+    const d = el('details'); d.append(el('summary','', 'Ce qui a été consulté'));
+    for (const c of m.consulte) d.append(el('pre','', `${c.outil}(${JSON.stringify(c.arguments)})\n${JSON.stringify(c.resultat,null,1)}`));
+    a.append(d);
+  }
+  if (m.ombre) { const d = el('details'); d.append(el('summary','', 'Ce que la routine aurait répondu'), el('p','', m.ombre)); a.append(d); }
+  if (m.tokens) a.append(el('div','note', `${m.tokens} tokens`));
+  $('fil').prepend(a);
+}
+function stop(){ clearInterval(timer); timer = null; $('lecture').textContent = '▶ Lancer'; }
+$('lecture').addEventListener('click', () => {
+  if (timer) return stop();
+  if (shown === D.fil.length) reset();
+  $('lecture').textContent = '⏸ Pause';
+  timer = setInterval(() => {
+    now += +$('vitesse').value / 10; draw();
+    if (shown === D.fil.length) stop();
+  }, 100);
+});
+$('tout').addEventListener('click', () => { stop(); now = minutes(D.fil[D.fil.length-1].heure); draw(); });
+reset();
+</script>
+</body>
+</html>

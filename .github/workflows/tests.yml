@@ -1,0 +1,35 @@
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # faux LLM et réseau simulé : aucune clé, aucun quota
+      - run: python -m pytest -q tests
+        working-directory: agent
+      - run: python agent.py
+        working-directory: agent
+      - run: python evaluation.py
+        working-directory: agent
+      - run: python mesurer.py
+        working-directory: agent
+      - run: python -m pytest -q tests
+        working-directory: reconstruction
+      - run: pip install -r modele/requirements.txt
+      - run: python -m pytest -q tests
+        working-directory: modele

@@ -1,0 +1,2503 @@
+{
+ "jour": "2026-11-18",
+ "incidents": [
+  {
+   "id": "I1",
+   "debut": "2026-11-18 07:18:10",
+   "fin": "2026-11-18 08:22:01",
+   "type_fin": "retrait",
+   "famille": "incident technique sans précision",
+   "etats": [
+    {
+     "vu_a": "2026-11-18 07:36:01",
+     "message": "0c764d35-be92-4123-a7f6-7e0896d57c11",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : trafic perturbé sur toute la ligne",
+     "texte": "Le trafic est perturbé sur l'ensemble de la ligne. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : intervention des équipes techniques à Port-Royal.",
+     "fin_prevue": "2026-11-18 10:30:00"
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "debut": "2026-11-18 08:17:34",
+   "fin": "2026-11-18 10:08:01",
+   "type_fin": "retrait",
+   "famille": "voyageur (malaise, aide)",
+   "etats": [
+    {
+     "vu_a": "2026-11-18 08:22:01",
+     "message": "23b85e97-4945-40af-89ee-5fc6484678ba",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : trafic perturbé sur toute la ligne",
+     "texte": "Le trafic est perturbé sur l'ensemble de la ligne. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : malaise voyageur au Bourget.",
+     "fin_prevue": "2026-11-18 10:30:00"
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "debut": "2026-11-18 16:16:21",
+   "fin": "2026-11-18 21:06:01",
+   "type_fin": "retrait",
+   "famille": "signalisation, aiguillages",
+   "etats": [
+    {
+     "vu_a": "2026-11-18 16:30:01",
+     "message": "920ea407-de72-49db-9c95-146fb6fb6d05",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : Aulnay-sous-Bois <-> Plaine Stade Fr trafic interrompu",
+     "texte": "Le trafic est interrompu entre Aulnay-sous-Bois et La Plaine Stade Fr. dans les 2 sens jusqu'à 17h15 et perturbé sur le reste de la ligne. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : panne de signalisation (incident affectant le système de signalisation en gare de La Courneuve).",
+     "fin_prevue": "2026-11-18 23:00:00"
+    },
+    {
+     "vu_a": "2026-11-18 16:38:01",
+     "message": "909a1dc5-03e9-40ca-97fa-b17265c3b677",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : Aulnay-sous-Bois <-> Paris Nord trafic interrompu",
+     "texte": "Le trafic est interrompu entre Aulnay-sous-Bois et Paris Gare du Nord dans les 2 sens jusqu'à 17h15 et perturbé sur le reste de la ligne. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : panne de signalisation (incident affectant le système de signalisation en gare de La Courneuve Aubervilliers).",
+     "fin_prevue": "2026-11-18 23:00:00"
+    },
+    {
+     "vu_a": "2026-11-18 17:06:01",
+     "message": "c0c3f62a-4415-4f12-ad1d-325b0ffc71a7",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : trafic perturbé sur toute la ligne",
+     "texte": "Le trafic est perturbé sur l'ensemble de la ligne. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : panne de signalisation (incident affectant le système de signalisation en gare de La Courneuve Aubervilliers).",
+     "fin_prevue": "2026-11-18 23:00:00"
+    },
+    {
+     "vu_a": "2026-11-18 17:20:01",
+     "message": "77a6af08-437c-4736-a742-e55ee1a6436a",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : trafic fortement perturbé sur toute la ligne",
+     "texte": "Le trafic est fortement perturbé sur l'ensemble de la ligne. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : panne de signalisation (incident affectant le système de signalisation en gare de La Courneuve Aubervilliers).",
+     "fin_prevue": "2026-11-18 23:00:00"
+    },
+    {
+     "vu_a": "2026-11-18 19:32:01",
+     "message": "364251c0-2446-41c4-a5fe-1d14cb091df0",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : trafic perturbé sur toute la ligne",
+     "texte": "Le trafic est perturbé sur l'ensemble de la ligne. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : panne de signalisation (incident affectant le système de signalisation en gare de La Courneuve Aubervilliers).",
+     "fin_prevue": "2026-11-18 23:00:00"
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "debut": "2026-11-18 22:56:49",
+   "fin": "2026-11-18 23:58:01",
+   "type_fin": "retrait",
+   "famille": "matériel roulant",
+   "etats": [
+    {
+     "vu_a": "2026-11-18 23:06:01",
+     "message": "0eb4742b-31ca-4af0-9197-9202bb6f04d9",
+     "gravite": "PERTURBEE",
+     "titre": "RER B : Bourg-la-Reine <-> Robinson trafic perturbé",
+     "texte": "Le trafic est perturbé entre Bourg-la-Reine et Robinson dans les 2 sens. Pour plus d'informations sur cette perturbation, consultez le fil X du RER B . Motif : panne d'un train à Bourg-la-Reine.",
+     "fin_prevue": "2026-11-19 00:00:00"
+    }
+   ]
+  }
+ ],
+ "historique": [
+  [
+   "voie, courant, installations",
+   86
+  ],
+  [
+   "bagage oublié",
+   20
+  ],
+  [
+   "bagage oublié",
+   17
+  ],
+  [
+   "voie, courant, installations",
+   622
+  ],
+  [
+   "voie, courant, installations",
+   37
+  ],
+  [
+   "bagage oublié",
+   73
+  ],
+  [
+   "voyageur (malaise, aide)",
+   48
+  ],
+  [
+   "bagage oublié",
+   28
+  ],
+  [
+   "signal d'alarme, portes",
+   29
+  ],
+  [
+   "bagage oublié",
+   45
+  ],
+  [
+   "bagage oublié",
+   22
+  ],
+  [
+   "bagage oublié",
+   66
+  ],
+  [
+   "signalisation, aiguillages",
+   64
+  ],
+  [
+   "matériel roulant",
+   230
+  ],
+  [
+   "signalisation, aiguillages",
+   467
+  ],
+  [
+   "voie, courant, installations",
+   106
+  ],
+  [
+   "voie, courant, installations",
+   465
+  ],
+  [
+   "sécurité, incivilités",
+   579
+  ],
+  [
+   "autre ou inconnue",
+   588
+  ],
+  [
+   "bagage oublié",
+   56
+  ],
+  [
+   "incident technique sans précision",
+   168
+  ],
+  [
+   "signalisation, aiguillages",
+   113
+  ],
+  [
+   "bagage oublié",
+   19
+  ],
+  [
+   "bagage oublié",
+   17
+  ],
+  [
+   "exploitation, régulation",
+   46
+  ],
+  [
+   "bagage oublié",
+   75
+  ],
+  [
+   "bagage oublié",
+   200
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   43
+  ],
+  [
+   "voie, courant, installations",
+   30
+  ],
+  [
+   "bagage oublié",
+   29
+  ],
+  [
+   "exploitation, régulation",
+   32
+  ],
+  [
+   "bagage oublié",
+   24
+  ],
+  [
+   "matériel roulant",
+   48
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   189
+  ],
+  [
+   "voie, courant, installations",
+   243
+  ],
+  [
+   "voie, courant, installations",
+   170
+  ],
+  [
+   "voyageur (malaise, aide)",
+   32
+  ],
+  [
+   "bagage oublié",
+   35
+  ],
+  [
+   "bagage oublié",
+   26
+  ],
+  [
+   "bagage oublié",
+   62
+  ],
+  [
+   "signalisation, aiguillages",
+   46
+  ],
+  [
+   "voie, courant, installations",
+   299
+  ],
+  [
+   "bagage oublié",
+   72
+  ],
+  [
+   "voie, courant, installations",
+   13
+  ],
+  [
+   "matériel roulant",
+   120
+  ],
+  [
+   "sécurité, incivilités",
+   33
+  ],
+  [
+   "matériel roulant",
+   24
+  ],
+  [
+   "voie, courant, installations",
+   35
+  ],
+  [
+   "signalisation, aiguillages",
+   33
+  ],
+  [
+   "voie, courant, installations",
+   173
+  ],
+  [
+   "voie, courant, installations",
+   51
+  ],
+  [
+   "signalisation, aiguillages",
+   231
+  ],
+  [
+   "signalisation, aiguillages",
+   74
+  ],
+  [
+   "exploitation, régulation",
+   23
+  ],
+  [
+   "accident de personne",
+   197
+  ],
+  [
+   "autre ou inconnue",
+   286
+  ],
+  [
+   "matériel roulant",
+   153
+  ],
+  [
+   "matériel roulant",
+   86
+  ],
+  [
+   "autre ou inconnue",
+   163
+  ],
+  [
+   "bagage oublié",
+   39
+  ],
+  [
+   "travaux",
+   32
+  ],
+  [
+   "voie, courant, installations",
+   29
+  ],
+  [
+   "voie, courant, installations",
+   15
+  ],
+  [
+   "voyageur (malaise, aide)",
+   45
+  ],
+  [
+   "bagage oublié",
+   30
+  ],
+  [
+   "bagage oublié",
+   20
+  ],
+  [
+   "autre ou inconnue",
+   46
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   105
+  ],
+  [
+   "voie, courant, installations",
+   307
+  ],
+  [
+   "voie, courant, installations",
+   182
+  ],
+  [
+   "voie, courant, installations",
+   238
+  ],
+  [
+   "bagage oublié",
+   21
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   27
+  ],
+  [
+   "voie, courant, installations",
+   23
+  ],
+  [
+   "météo, incendie",
+   239
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   287
+  ],
+  [
+   "autre ou inconnue",
+   12
+  ],
+  [
+   "voie, courant, installations",
+   84
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   49
+  ],
+  [
+   "voie, courant, installations",
+   47
+  ],
+  [
+   "autre ou inconnue",
+   26
+  ],
+  [
+   "matériel roulant",
+   40
+  ],
+  [
+   "signalisation, aiguillages",
+   160
+  ],
+  [
+   "voie, courant, installations",
+   28
+  ],
+  [
+   "voie, courant, installations",
+   36
+  ],
+  [
+   "sécurité, incivilités",
+   111
+  ],
+  [
+   "bagage oublié",
+   80
+  ],
+  [
+   "bagage oublié",
+   100
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   46
+  ],
+  [
+   "accident de personne",
+   248
+  ],
+  [
+   "signalisation, aiguillages",
+   182
+  ],
+  [
+   "voie, courant, installations",
+   81
+  ],
+  [
+   "signalisation, aiguillages",
+   26
+  ],
+  [
+   "matériel roulant",
+   52
+  ],
+  [
+   "matériel roulant",
+   33
+  ],
+  [
+   "signalisation, aiguillages",
+   19
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   74
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   34
+  ],
+  [
+   "signal d'alarme, portes",
+   58
+  ],
+  [
+   "voyageur (malaise, aide)",
+   171
+  ],
+  [
+   "voyageur (malaise, aide)",
+   113
+  ],
+  [
+   "accident de personne",
+   383
+  ],
+  [
+   "matériel roulant",
+   66
+  ],
+  [
+   "accident de personne",
+   289
+  ],
+  [
+   "voie, courant, installations",
+   201
+  ],
+  [
+   "signalisation, aiguillages",
+   229
+  ],
+  [
+   "voie, courant, installations",
+   179
+  ],
+  [
+   "voie, courant, installations",
+   33
+  ],
+  [
+   "accident de personne",
+   119
+  ],
+  [
+   "matériel roulant",
+   597
+  ],
+  [
+   "matériel roulant",
+   23
+  ],
+  [
+   "autre ou inconnue",
+   91
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   143
+  ],
+  [
+   "voie, courant, installations",
+   76
+  ],
+  [
+   "voie, courant, installations",
+   61
+  ],
+  [
+   "matériel roulant",
+   22
+  ],
+  [
+   "voyageur (malaise, aide)",
+   51
+  ],
+  [
+   "accident de personne",
+   169
+  ],
+  [
+   "signalisation, aiguillages",
+   43
+  ],
+  [
+   "voie, courant, installations",
+   67
+  ],
+  [
+   "bagage oublié",
+   37
+  ],
+  [
+   "signalisation, aiguillages",
+   59
+  ],
+  [
+   "bagage oublié",
+   85
+  ],
+  [
+   "bagage oublié",
+   95
+  ],
+  [
+   "matériel roulant",
+   19
+  ],
+  [
+   "accident de personne",
+   243
+  ],
+  [
+   "voyageur (malaise, aide)",
+   45
+  ],
+  [
+   "bagage oublié",
+   33
+  ],
+  [
+   "travaux",
+   74
+  ],
+  [
+   "accident de personne",
+   115
+  ],
+  [
+   "accident de personne",
+   116
+  ],
+  [
+   "matériel roulant",
+   74
+  ],
+  [
+   "travaux",
+   70
+  ],
+  [
+   "voie, courant, installations",
+   973
+  ],
+  [
+   "matériel roulant",
+   211
+  ],
+  [
+   "voie, courant, installations",
+   113
+  ],
+  [
+   "voie, courant, installations",
+   78
+  ],
+  [
+   "matériel roulant",
+   170
+  ],
+  [
+   "bagage oublié",
+   129
+  ],
+  [
+   "météo, incendie",
+   79
+  ],
+  [
+   "accident de personne",
+   130
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   58
+  ],
+  [
+   "matériel roulant",
+   55
+  ],
+  [
+   "voie, courant, installations",
+   91
+  ],
+  [
+   "travaux",
+   111
+  ],
+  [
+   "voie, courant, installations",
+   98
+  ],
+  [
+   "matériel roulant",
+   105
+  ],
+  [
+   "bagage oublié",
+   120
+  ],
+  [
+   "bagage oublié",
+   79
+  ],
+  [
+   "voie, courant, installations",
+   366
+  ],
+  [
+   "travaux",
+   53
+  ],
+  [
+   "météo, incendie",
+   215
+  ],
+  [
+   "voie, courant, installations",
+   338
+  ],
+  [
+   "bagage oublié",
+   78
+  ],
+  [
+   "voie, courant, installations",
+   170
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   106
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   36
+  ],
+  [
+   "matériel roulant",
+   31
+  ],
+  [
+   "matériel roulant",
+   17
+  ],
+  [
+   "voie, courant, installations",
+   80
+  ],
+  [
+   "météo, incendie",
+   388
+  ],
+  [
+   "voie, courant, installations",
+   81
+  ],
+  [
+   "voie, courant, installations",
+   226
+  ],
+  [
+   "travaux",
+   250
+  ],
+  [
+   "voie, courant, installations",
+   233
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   116
+  ],
+  [
+   "voie, courant, installations",
+   132
+  ],
+  [
+   "voie, courant, installations",
+   180
+  ],
+  [
+   "voie, courant, installations",
+   43
+  ],
+  [
+   "voie, courant, installations",
+   233
+  ],
+  [
+   "signal d'alarme, portes",
+   26
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   51
+  ],
+  [
+   "matériel roulant",
+   135
+  ],
+  [
+   "bagage oublié",
+   89
+  ],
+  [
+   "signal d'alarme, portes",
+   33
+  ],
+  [
+   "matériel roulant",
+   98
+  ],
+  [
+   "bagage oublié",
+   40
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   64
+  ],
+  [
+   "bagage oublié",
+   135
+  ],
+  [
+   "voie, courant, installations",
+   214
+  ],
+  [
+   "matériel roulant",
+   176
+  ],
+  [
+   "voyageur (malaise, aide)",
+   286
+  ],
+  [
+   "matériel roulant",
+   145
+  ],
+  [
+   "matériel roulant",
+   174
+  ],
+  [
+   "matériel roulant",
+   241
+  ],
+  [
+   "météo, incendie",
+   52
+  ],
+  [
+   "voyageur (malaise, aide)",
+   66
+  ],
+  [
+   "voie, courant, installations",
+   56
+  ],
+  [
+   "voie, courant, installations",
+   376
+  ],
+  [
+   "matériel roulant",
+   17
+  ],
+  [
+   "voyageur (malaise, aide)",
+   108
+  ],
+  [
+   "bagage oublié",
+   16
+  ],
+  [
+   "autre ou inconnue",
+   83
+  ],
+  [
+   "matériel roulant",
+   182
+  ],
+  [
+   "personnel, départs",
+   30
+  ],
+  [
+   "matériel roulant",
+   239
+  ],
+  [
+   "voie, courant, installations",
+   50
+  ],
+  [
+   "bagage oublié",
+   63
+  ],
+  [
+   "matériel roulant",
+   215
+  ],
+  [
+   "matériel roulant",
+   36
+  ],
+  [
+   "autre ou inconnue",
+   189
+  ],
+  [
+   "voie, courant, installations",
+   383
+  ],
+  [
+   "travaux",
+   42
+  ],
+  [
+   "bagage oublié",
+   18
+  ],
+  [
+   "travaux",
+   71
+  ],
+  [
+   "signalisation, aiguillages",
+   45
+  ],
+  [
+   "matériel roulant",
+   64
+  ],
+  [
+   "voie, courant, installations",
+   155
+  ],
+  [
+   "matériel roulant",
+   39
+  ],
+  [
+   "matériel roulant",
+   63
+  ],
+  [
+   "accident de personne",
+   87
+  ],
+  [
+   "matériel roulant",
+   48
+  ],
+  [
+   "personnel, départs",
+   289
+  ],
+  [
+   "grève",
+   10
+  ],
+  [
+   "matériel roulant",
+   59
+  ],
+  [
+   "matériel roulant",
+   83
+  ],
+  [
+   "matériel roulant",
+   90
+  ],
+  [
+   "voie, courant, installations",
+   23
+  ],
+  [
+   "voie, courant, installations",
+   89
+  ],
+  [
+   "incident technique sans précision",
+   54
+  ],
+  [
+   "matériel roulant",
+   115
+  ],
+  [
+   "matériel roulant",
+   26
+  ],
+  [
+   "voie, courant, installations",
+   68
+  ],
+  [
+   "bagage oublié",
+   48
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   56
+  ],
+  [
+   "voie, courant, installations",
+   240
+  ],
+  [
+   "voyageur (malaise, aide)",
+   28
+  ],
+  [
+   "matériel roulant",
+   68
+  ],
+  [
+   "matériel roulant",
+   62
+  ],
+  [
+   "bagage oublié",
+   70
+  ],
+  [
+   "voyageur (malaise, aide)",
+   95
+  ],
+  [
+   "sécurité, incivilités",
+   522
+  ],
+  [
+   "signalisation, aiguillages",
+   68
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   54
+  ],
+  [
+   "matériel roulant",
+   66
+  ],
+  [
+   "signalisation, aiguillages",
+   213
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   33
+  ],
+  [
+   "signalisation, aiguillages",
+   138
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   62
+  ],
+  [
+   "matériel roulant",
+   33
+  ],
+  [
+   "signalisation, aiguillages",
+   165
+  ],
+  [
+   "matériel roulant",
+   55
+  ],
+  [
+   "voyageur (malaise, aide)",
+   73
+  ],
+  [
+   "bagage oublié",
+   40
+  ],
+  [
+   "bagage oublié",
+   34
+  ],
+  [
+   "matériel roulant",
+   97
+  ],
+  [
+   "signalisation, aiguillages",
+   129
+  ],
+  [
+   "matériel roulant",
+   24
+  ],
+  [
+   "bagage oublié",
+   17
+  ],
+  [
+   "voie, courant, installations",
+   213
+  ],
+  [
+   "voie, courant, installations",
+   91
+  ],
+  [
+   "voyageur (malaise, aide)",
+   84
+  ],
+  [
+   "matériel roulant",
+   41
+  ],
+  [
+   "matériel roulant",
+   81
+  ],
+  [
+   "matériel roulant",
+   62
+  ],
+  [
+   "matériel roulant",
+   140
+  ],
+  [
+   "voyageur (malaise, aide)",
+   30
+  ],
+  [
+   "matériel roulant",
+   26
+  ],
+  [
+   "matériel roulant",
+   63
+  ],
+  [
+   "accident de personne",
+   86
+  ],
+  [
+   "matériel roulant",
+   20
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   83
+  ],
+  [
+   "voyageur (malaise, aide)",
+   182
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   103
+  ],
+  [
+   "matériel roulant",
+   173
+  ],
+  [
+   "voie, courant, installations",
+   108
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   110
+  ],
+  [
+   "matériel roulant",
+   93
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   116
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   168
+  ],
+  [
+   "matériel roulant",
+   30
+  ],
+  [
+   "signal d'alarme, portes",
+   60
+  ],
+  [
+   "matériel roulant",
+   116
+  ],
+  [
+   "signalisation, aiguillages",
+   180
+  ],
+  [
+   "sécurité, incivilités",
+   22
+  ],
+  [
+   "voie, courant, installations",
+   19
+  ],
+  [
+   "bagage oublié",
+   226
+  ],
+  [
+   "voie, courant, installations",
+   400
+  ],
+  [
+   "voie, courant, installations",
+   314
+  ],
+  [
+   "signalisation, aiguillages",
+   52
+  ],
+  [
+   "matériel roulant",
+   138
+  ],
+  [
+   "matériel roulant",
+   282
+  ],
+  [
+   "matériel roulant",
+   58
+  ],
+  [
+   "matériel roulant",
+   110
+  ],
+  [
+   "matériel roulant",
+   28
+  ],
+  [
+   "voie, courant, installations",
+   227
+  ],
+  [
+   "personnel, départs",
+   65
+  ],
+  [
+   "matériel roulant",
+   43
+  ],
+  [
+   "matériel roulant",
+   121
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   52
+  ],
+  [
+   "signalisation, aiguillages",
+   106
+  ],
+  [
+   "matériel roulant",
+   249
+  ],
+  [
+   "voie, courant, installations",
+   130
+  ],
+  [
+   "matériel roulant",
+   70
+  ],
+  [
+   "autre ou inconnue",
+   39
+  ],
+  [
+   "matériel roulant",
+   213
+  ],
+  [
+   "signalisation, aiguillages",
+   94
+  ],
+  [
+   "matériel roulant",
+   24
+  ],
+  [
+   "signalisation, aiguillages",
+   274
+  ],
+  [
+   "personnel, départs",
+   21
+  ],
+  [
+   "bagage oublié",
+   29
+  ],
+  [
+   "matériel roulant",
+   161
+  ],
+  [
+   "voyageur (malaise, aide)",
+   164
+  ],
+  [
+   "matériel roulant",
+   65
+  ],
+  [
+   "voyageur (malaise, aide)",
+   61
+  ],
+  [
+   "matériel roulant",
+   22
+  ],
+  [
+   "voie, courant, installations",
+   164
+  ],
+  [
+   "signalisation, aiguillages",
+   224
+  ],
+  [
+   "voie, courant, installations",
+   298
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   219
+  ],
+  [
+   "travaux",
+   233
+  ],
+  [
+   "accident de personne",
+   162
+  ],
+  [
+   "signal d'alarme, portes",
+   289
+  ],
+  [
+   "matériel roulant",
+   42
+  ],
+  [
+   "matériel roulant",
+   144
+  ],
+  [
+   "bagage oublié",
+   20
+  ],
+  [
+   "voie, courant, installations",
+   525
+  ],
+  [
+   "personnel, départs",
+   38
+  ],
+  [
+   "matériel roulant",
+   87
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   17
+  ],
+  [
+   "voyageur (malaise, aide)",
+   32
+  ],
+  [
+   "matériel roulant",
+   40
+  ],
+  [
+   "matériel roulant",
+   108
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   241
+  ],
+  [
+   "voyageur (malaise, aide)",
+   140
+  ],
+  [
+   "sécurité, incivilités",
+   96
+  ],
+  [
+   "matériel roulant",
+   39
+  ],
+  [
+   "matériel roulant",
+   62
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   156
+  ],
+  [
+   "matériel roulant",
+   23
+  ],
+  [
+   "bagage oublié",
+   37
+  ],
+  [
+   "bagage oublié",
+   23
+  ],
+  [
+   "matériel roulant",
+   228
+  ],
+  [
+   "bagage oublié",
+   87
+  ],
+  [
+   "voie, courant, installations",
+   203
+  ],
+  [
+   "matériel roulant",
+   107
+  ],
+  [
+   "matériel roulant",
+   37
+  ],
+  [
+   "bagage oublié",
+   41
+  ],
+  [
+   "signalisation, aiguillages",
+   13
+  ],
+  [
+   "voyageur (malaise, aide)",
+   77
+  ],
+  [
+   "sécurité, incivilités",
+   141
+  ],
+  [
+   "voyageur (malaise, aide)",
+   57
+  ],
+  [
+   "voie, courant, installations",
+   383
+  ],
+  [
+   "sécurité, incivilités",
+   82
+  ],
+  [
+   "voie, courant, installations",
+   427
+  ],
+  [
+   "autre ou inconnue",
+   319
+  ],
+  [
+   "météo, incendie",
+   894
+  ],
+  [
+   "autre ou inconnue",
+   11
+  ],
+  [
+   "voie, courant, installations",
+   96
+  ],
+  [
+   "bagage oublié",
+   10
+  ],
+  [
+   "voyageur (malaise, aide)",
+   189
+  ],
+  [
+   "sécurité, incivilités",
+   70
+  ],
+  [
+   "accident de personne",
+   244
+  ],
+  [
+   "matériel roulant",
+   84
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   42
+  ],
+  [
+   "personnel, départs",
+   37
+  ],
+  [
+   "travaux",
+   46
+  ],
+  [
+   "accident de personne",
+   285
+  ],
+  [
+   "matériel roulant",
+   93
+  ],
+  [
+   "signalisation, aiguillages",
+   119
+  ],
+  [
+   "voie, courant, installations",
+   90
+  ],
+  [
+   "personnel, départs",
+   43
+  ],
+  [
+   "voie, courant, installations",
+   118
+  ],
+  [
+   "matériel roulant",
+   44
+  ],
+  [
+   "bagage oublié",
+   60
+  ],
+  [
+   "signalisation, aiguillages",
+   36
+  ],
+  [
+   "voie, courant, installations",
+   61
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   171
+  ],
+  [
+   "autre ou inconnue",
+   84
+  ],
+  [
+   "matériel roulant",
+   83
+  ],
+  [
+   "voyageur (malaise, aide)",
+   68
+  ],
+  [
+   "personnel, départs",
+   59
+  ],
+  [
+   "travaux",
+   133
+  ],
+  [
+   "matériel roulant",
+   50
+  ],
+  [
+   "voyageur (malaise, aide)",
+   23
+  ],
+  [
+   "voyageur (malaise, aide)",
+   110
+  ],
+  [
+   "accident de personne",
+   311
+  ],
+  [
+   "voyageur (malaise, aide)",
+   24
+  ],
+  [
+   "signalisation, aiguillages",
+   104
+  ],
+  [
+   "voie, courant, installations",
+   162
+  ],
+  [
+   "voie, courant, installations",
+   56
+  ],
+  [
+   "matériel roulant",
+   32
+  ],
+  [
+   "matériel roulant",
+   63
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   63
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   137
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   38
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   62
+  ],
+  [
+   "voyageur (malaise, aide)",
+   31
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   221
+  ],
+  [
+   "matériel roulant",
+   154
+  ],
+  [
+   "signalisation, aiguillages",
+   431
+  ],
+  [
+   "matériel roulant",
+   51
+  ],
+  [
+   "signalisation, aiguillages",
+   54
+  ],
+  [
+   "matériel roulant",
+   56
+  ],
+  [
+   "matériel roulant",
+   31
+  ],
+  [
+   "matériel roulant",
+   31
+  ],
+  [
+   "accident de personne",
+   355
+  ],
+  [
+   "voie, courant, installations",
+   82
+  ],
+  [
+   "matériel roulant",
+   55
+  ],
+  [
+   "voyageur (malaise, aide)",
+   25
+  ],
+  [
+   "personnel, départs",
+   79
+  ],
+  [
+   "bagage oublié",
+   55
+  ],
+  [
+   "matériel roulant",
+   194
+  ],
+  [
+   "voyageur (malaise, aide)",
+   28
+  ],
+  [
+   "accident de personne",
+   206
+  ],
+  [
+   "voie, courant, installations",
+   136
+  ],
+  [
+   "matériel roulant",
+   63
+  ],
+  [
+   "voyageur (malaise, aide)",
+   97
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   95
+  ],
+  [
+   "matériel roulant",
+   106
+  ],
+  [
+   "bagage oublié",
+   17
+  ],
+  [
+   "sécurité, incivilités",
+   77
+  ],
+  [
+   "matériel roulant",
+   34
+  ],
+  [
+   "voyageur (malaise, aide)",
+   42
+  ],
+  [
+   "bagage oublié",
+   24
+  ],
+  [
+   "matériel roulant",
+   32
+  ],
+  [
+   "voyageur (malaise, aide)",
+   87
+  ],
+  [
+   "matériel roulant",
+   170
+  ],
+  [
+   "matériel roulant",
+   29
+  ],
+  [
+   "voyageur (malaise, aide)",
+   115
+  ],
+  [
+   "voyageur (malaise, aide)",
+   39
+  ],
+  [
+   "voyageur (malaise, aide)",
+   130
+  ],
+  [
+   "autre ou inconnue",
+   49
+  ],
+  [
+   "bagage oublié",
+   39
+  ],
+  [
+   "matériel roulant",
+   36
+  ],
+  [
+   "signalisation, aiguillages",
+   40
+  ],
+  [
+   "bagage oublié",
+   44
+  ],
+  [
+   "voie, courant, installations",
+   243
+  ],
+  [
+   "accident de personne",
+   239
+  ],
+  [
+   "signalisation, aiguillages",
+   38
+  ],
+  [
+   "voie, courant, installations",
+   47
+  ],
+  [
+   "matériel roulant",
+   28
+  ],
+  [
+   "signal d'alarme, portes",
+   36
+  ],
+  [
+   "signal d'alarme, portes",
+   36
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   37
+  ],
+  [
+   "voie, courant, installations",
+   59
+  ],
+  [
+   "signalisation, aiguillages",
+   270
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   247
+  ],
+  [
+   "voie, courant, installations",
+   169
+  ],
+  [
+   "accident de personne",
+   398
+  ],
+  [
+   "matériel roulant",
+   19
+  ],
+  [
+   "sécurité, incivilités",
+   563
+  ],
+  [
+   "matériel roulant",
+   13
+  ],
+  [
+   "signalisation, aiguillages",
+   48
+  ],
+  [
+   "matériel roulant",
+   30
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   144
+  ],
+  [
+   "voie, courant, installations",
+   57
+  ],
+  [
+   "voie, courant, installations",
+   143
+  ],
+  [
+   "bagage oublié",
+   40
+  ],
+  [
+   "voie, courant, installations",
+   480
+  ],
+  [
+   "voyageur (malaise, aide)",
+   127
+  ],
+  [
+   "voie, courant, installations",
+   92
+  ],
+  [
+   "voyageur (malaise, aide)",
+   97
+  ],
+  [
+   "bagage oublié",
+   59
+  ],
+  [
+   "matériel roulant",
+   102
+  ],
+  [
+   "voyageur (malaise, aide)",
+   144
+  ],
+  [
+   "matériel roulant",
+   53
+  ],
+  [
+   "matériel roulant",
+   189
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   41
+  ],
+  [
+   "matériel roulant",
+   63
+  ],
+  [
+   "matériel roulant",
+   79
+  ],
+  [
+   "matériel roulant",
+   90
+  ],
+  [
+   "matériel roulant",
+   80
+  ],
+  [
+   "matériel roulant",
+   91
+  ],
+  [
+   "voie, courant, installations",
+   128
+  ],
+  [
+   "matériel roulant",
+   36
+  ],
+  [
+   "bagage oublié",
+   32
+  ],
+  [
+   "matériel roulant",
+   81
+  ],
+  [
+   "signal d'alarme, portes",
+   69
+  ],
+  [
+   "bagage oublié",
+   39
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   221
+  ],
+  [
+   "voyageur (malaise, aide)",
+   85
+  ],
+  [
+   "signalisation, aiguillages",
+   57
+  ],
+  [
+   "signalisation, aiguillages",
+   192
+  ],
+  [
+   "bagage oublié",
+   24
+  ],
+  [
+   "accident de personne",
+   38
+  ],
+  [
+   "signalisation, aiguillages",
+   535
+  ],
+  [
+   "matériel roulant",
+   28
+  ],
+  [
+   "signalisation, aiguillages",
+   188
+  ],
+  [
+   "sécurité, incivilités",
+   18
+  ],
+  [
+   "matériel roulant",
+   68
+  ],
+  [
+   "matériel roulant",
+   33
+  ],
+  [
+   "signalisation, aiguillages",
+   83
+  ],
+  [
+   "matériel roulant",
+   129
+  ],
+  [
+   "accident de personne",
+   282
+  ],
+  [
+   "bagage oublié",
+   52
+  ],
+  [
+   "accident de personne",
+   307
+  ],
+  [
+   "bagage oublié",
+   60
+  ],
+  [
+   "autre ou inconnue",
+   8
+  ],
+  [
+   "matériel roulant",
+   46
+  ],
+  [
+   "voie, courant, installations",
+   274
+  ],
+  [
+   "signalisation, aiguillages",
+   423
+  ],
+  [
+   "matériel roulant",
+   46
+  ],
+  [
+   "matériel roulant",
+   95
+  ],
+  [
+   "signalisation, aiguillages",
+   250
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   119
+  ],
+  [
+   "météo, incendie",
+   81
+  ],
+  [
+   "matériel roulant",
+   277
+  ],
+  [
+   "matériel roulant",
+   195
+  ],
+  [
+   "bagage oublié",
+   46
+  ],
+  [
+   "bagage oublié",
+   55
+  ],
+  [
+   "voie, courant, installations",
+   127
+  ],
+  [
+   "matériel roulant",
+   61
+  ],
+  [
+   "matériel roulant",
+   300
+  ],
+  [
+   "voyageur (malaise, aide)",
+   69
+  ],
+  [
+   "voie, courant, installations",
+   210
+  ],
+  [
+   "signalisation, aiguillages",
+   193
+  ],
+  [
+   "matériel roulant",
+   23
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   87
+  ],
+  [
+   "matériel roulant",
+   53
+  ],
+  [
+   "voie, courant, installations",
+   71
+  ],
+  [
+   "matériel roulant",
+   88
+  ],
+  [
+   "matériel roulant",
+   174
+  ],
+  [
+   "signalisation, aiguillages",
+   147
+  ],
+  [
+   "bagage oublié",
+   31
+  ],
+  [
+   "exploitation, régulation",
+   107
+  ],
+  [
+   "travaux",
+   55
+  ],
+  [
+   "bagage oublié",
+   20
+  ],
+  [
+   "matériel roulant",
+   100
+  ],
+  [
+   "voie, courant, installations",
+   175
+  ],
+  [
+   "matériel roulant",
+   212
+  ],
+  [
+   "signalisation, aiguillages",
+   97
+  ],
+  [
+   "voie, courant, installations",
+   815
+  ],
+  [
+   "matériel roulant",
+   21
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   66
+  ],
+  [
+   "signalisation, aiguillages",
+   99
+  ],
+  [
+   "matériel roulant",
+   127
+  ],
+  [
+   "bagage oublié",
+   8
+  ],
+  [
+   "signalisation, aiguillages",
+   241
+  ],
+  [
+   "signalisation, aiguillages",
+   51
+  ],
+  [
+   "signalisation, aiguillages",
+   237
+  ],
+  [
+   "météo, incendie",
+   50
+  ],
+  [
+   "travaux",
+   8
+  ],
+  [
+   "bagage oublié",
+   43
+  ],
+  [
+   "bagage oublié",
+   22
+  ],
+  [
+   "voie, courant, installations",
+   158
+  ],
+  [
+   "signalisation, aiguillages",
+   238
+  ],
+  [
+   "autre ou inconnue",
+   234
+  ],
+  [
+   "matériel roulant",
+   262
+  ],
+  [
+   "voie, courant, installations",
+   138
+  ],
+  [
+   "matériel roulant",
+   104
+  ],
+  [
+   "matériel roulant",
+   112
+  ],
+  [
+   "matériel roulant",
+   116
+  ],
+  [
+   "voyageur (malaise, aide)",
+   183
+  ],
+  [
+   "voie, courant, installations",
+   246
+  ],
+  [
+   "matériel roulant",
+   62
+  ],
+  [
+   "matériel roulant",
+   255
+  ],
+  [
+   "matériel roulant",
+   50
+  ],
+  [
+   "signalisation, aiguillages",
+   270
+  ],
+  [
+   "signalisation, aiguillages",
+   342
+  ],
+  [
+   "matériel roulant",
+   59
+  ],
+  [
+   "voyageur (malaise, aide)",
+   181
+  ],
+  [
+   "accident de personne",
+   419
+  ],
+  [
+   "matériel roulant",
+   185
+  ],
+  [
+   "bagage oublié",
+   53
+  ],
+  [
+   "matériel roulant",
+   113
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   88
+  ],
+  [
+   "signalisation, aiguillages",
+   207
+  ],
+  [
+   "signalisation, aiguillages",
+   266
+  ],
+  [
+   "voie, courant, installations",
+   162
+  ],
+  [
+   "sécurité, incivilités",
+   153
+  ],
+  [
+   "voie, courant, installations",
+   482
+  ],
+  [
+   "bagage oublié",
+   84
+  ],
+  [
+   "voie, courant, installations",
+   32
+  ],
+  [
+   "signalisation, aiguillages",
+   296
+  ],
+  [
+   "signalisation, aiguillages",
+   359
+  ],
+  [
+   "accident de personne",
+   277
+  ],
+  [
+   "sécurité, incivilités",
+   456
+  ],
+  [
+   "voie, courant, installations",
+   357
+  ],
+  [
+   "matériel roulant",
+   220
+  ],
+  [
+   "matériel roulant",
+   114
+  ],
+  [
+   "bagage oublié",
+   58
+  ],
+  [
+   "météo, incendie",
+   37
+  ],
+  [
+   "voie, courant, installations",
+   37
+  ],
+  [
+   "voie, courant, installations",
+   141
+  ],
+  [
+   "voie, courant, installations",
+   290
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   135
+  ],
+  [
+   "voie, courant, installations",
+   105
+  ],
+  [
+   "voie, courant, installations",
+   211
+  ],
+  [
+   "matériel roulant",
+   36
+  ],
+  [
+   "voie, courant, installations",
+   99
+  ],
+  [
+   "accident de personne",
+   482
+  ],
+  [
+   "personnes ou animaux sur les voies",
+   46
+  ],
+  [
+   "exploitation, régulation",
+   511
+  ],
+  [
+   "accident de personne",
+   110
+  ],
+  [
+   "matériel roulant",
+   70
+  ],
+  [
+   "matériel roulant",
+   279
+  ],
+  [
+   "bagage oublié",
+   24
+  ],
+  [
+   "voie, courant, installations",
+   60
+  ],
+  [
+   "bagage oublié",
+   31
+  ],
+  [
+   "signalisation, aiguillages",
+   378
+  ],
+  [
+   "signalisation, aiguillages",
+   1024
+  ],
+  [
+   "bagage oublié",
+   72
+  ],
+  [
+   "matériel roulant",
+   39
+  ],
+  [
+   "voie, courant, installations",
+   403
+  ],
+  [
+   "personnel, départs",
+   106
+  ],
+  [
+   "matériel roulant",
+   103
+  ],
+  [
+   "personnel, départs",
+   108
+  ],
+  [
+   "matériel roulant",
+   36
+  ]
+ ]
+}

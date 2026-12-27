@@ -1,0 +1,722 @@
+[
+ {
+  "jour": "2026-11-03",
+  "heure": "08:16",
+  "genre": "etat",
+  "gare": "Châtelet-les Halles",
+  "vers": "Parc des Expositions",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N1",
+  "texte": "Salut, la ligne B circule-t-elle de Châtelet‑les Halles vers Parc des Expositions ce matin ?"
+ },
+ {
+  "jour": "2026-11-03",
+  "heure": "21:41",
+  "genre": "etat",
+  "gare": "Bures-sur-Yvette",
+  "vers": "Mitry-Claye",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N2",
+  "texte": "C’est chaud à Bures, les trains sont vraiment lents et pas réguliers. Est-ce qu’à Mitry-Claye, on a de la ponctualité ?"
+ },
+ {
+  "jour": "2026-11-03",
+  "heure": "07:54",
+  "genre": "etat",
+  "gare": "Le Bourget",
+  "vers": "Fontaine-Michalon",
+  "envie": "savoir si ça circule",
+  "pseudo": "N3",
+  "texte": "C’est quoi la situation, ça circule ou pas ?"
+ },
+ {
+  "jour": "2026-11-03",
+  "heure": "07:39",
+  "genre": "pourquoi",
+  "gare": "Le Bourget",
+  "vers": "Lozère",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N4",
+  "texte": "On le Bourget, le train vers Lozère est toujours en retard et super lent, tu sais pas pourquoi c’est bloqué ou quoi ?"
+ },
+ {
+  "jour": "2026-11-03",
+  "heure": "09:57",
+  "genre": "quand",
+  "gare": "Gif-sur-Yvette",
+  "vers": "Villepinte",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N5",
+  "texte": "À quel moment la rame devrait revenir à l’intervalle normal ?"
+ },
+ {
+  "jour": "2026-11-03",
+  "heure": "21:32",
+  "genre": "justificatif",
+  "gare": "La Hacquinière",
+  "vers": "Arcueil-Cachan",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N6",
+  "texte": "Les trains sont trop lents et imprévisibles, c’est le 21:32 déjà à La Hacquinière. Vous avez un justificatif de retard à me fournir pour ce trajet vers Arcueil-Cachan ?"
+ },
+ {
+  "jour": "2026-11-03",
+  "heure": "21:33",
+  "genre": "équipement",
+  "gare": "Le Bourget",
+  "vers": "Sevran-Livry",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N7",
+  "texte": "Hey, on est à Le Bourget, les trains traînent comme des tortues. Un ascenseur est en panne ? Où est le prochain point de contact ?"
+ },
+ {
+  "jour": "2026-11-03",
+  "heure": "21:35",
+  "genre": "autre",
+  "gare": "Palaiseau",
+  "vers": "Fontenay-aux-Roses",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N8",
+  "texte": "Palaiseau, 21:35, train qui traîne à fond ; j’attends le prochain ? Ou y a-t-il un bus de remplacement ?"
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "13:43",
+  "genre": "etat",
+  "gare": "Fontenay-aux-Roses",
+  "vers": "Laplace",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N9",
+  "texte": "Qu'est-ce qui se passe de ton côté ? Est-ce qu'il y a du train qui circule de Fontenay-aux-Roses à Laplace maintenant ?"
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "15:59",
+  "genre": "etat",
+  "gare": "Fontenay-aux-Roses",
+  "vers": "Massy-Palaiseau",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N10",
+  "texte": "Yo, à Fontenay-aux-Roses, tout calme sur le quai. Les trains vers Massy-Palaiseau passent-ils à 15:59 ?"
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "09:11",
+  "genre": "etat",
+  "gare": "Arcueil-Cachan",
+  "vers": "Les Baconnets",
+  "envie": "savoir si ça circule",
+  "pseudo": "N11",
+  "texte": "Salut, est-ce que le RER B circule déjà vers Les Baconnets ou est-ce qu'il y a un blocage ?"
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "15:07",
+  "genre": "pourquoi",
+  "gare": "Saint-Rémy-lès-Chevreuse",
+  "vers": "Villepinte",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N12",
+  "texte": "Yo, la rame est bloquée ou en retard ? J’ai rien vu de spécial au quai, mais je ne comprends pas le silence."
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "22:59",
+  "genre": "quand",
+  "gare": "La Plaine Stade de France",
+  "vers": "Villepinte",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N13",
+  "texte": "N13 : à la Plaine, tout OK sur le quai, mais je n’ai pas de repère. Quand est-ce qu’on retrouve le service normal ?"
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "12:19",
+  "genre": "justificatif",
+  "gare": "Lozère",
+  "vers": "Orsay-Ville",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N14",
+  "texte": "Yo, 12:19, je suis à Lozère, direction Orsay‑Ville. Pas de souci sur le quai, mais je veux un justificatif de retard, quelqu’un ?"
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "21:54",
+  "genre": "équipement",
+  "gare": "La Courneuve-Aubervilliers",
+  "vers": "Port-Royal",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N15",
+  "texte": "N15 en train, rien de bizarre sur le quai, mais l’escalator 3 est hors service, est-ce qu’on a un plan de secours pour la montée ?"
+ },
+ {
+  "jour": "2026-11-05",
+  "heure": "07:30",
+  "genre": "autre",
+  "gare": "Orsay-Ville",
+  "vers": "Le Guichet",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N16",
+  "texte": "Quel est le prochain train vers Le Guichet, s'il te plaît ?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "08:27",
+  "genre": "etat",
+  "gare": "Gare du Nord",
+  "vers": "Le Guichet",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N17",
+  "texte": "8h27, à Gare du Nord, j’embarque pour Le Guichet ; les trains sont lents et irréguliers, ça circule encore ? J’ai pas vu de mise à jour ?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "08:28",
+  "genre": "etat",
+  "gare": "Vert-Galant",
+  "vers": "Sevran-Livry",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N18",
+  "texte": "Hey, c’est N18 à Vert-Galant, je suis en retard pour Sevran-Livry, les trains sont vraiment lents et irréguliers. Est-ce qu’ils passent enfin à ma gare ?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "09:26",
+  "genre": "etat",
+  "gare": "Sevran-Beaudottes",
+  "vers": "Orsay-Ville",
+  "envie": "savoir si ça circule",
+  "pseudo": "N19",
+  "texte": "Trop tard, les trains sont encore à l’arrêt, y’a-t‑il un nouveau décalage prévu ?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "09:06",
+  "genre": "pourquoi",
+  "gare": "Le Guichet",
+  "vers": "Le Blanc-Mesnil",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N20",
+  "texte": "Pourquoi ça avance pas, les trains sont lents et irréguliers, c'est bloqué ou quoi ?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "18:41",
+  "genre": "quand",
+  "gare": "La Croix de Berny",
+  "vers": "Villeparisis",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N21",
+  "texte": "Les trains sont encore à la traînée, t'as une idée de quand ça va redevenir régulier ?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "11:01",
+  "genre": "justificatif",
+  "gare": "Courcelle-sur-Yvette",
+  "vers": "Orsay-Ville",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N22",
+  "texte": "Pourquoi les rames sont encore à la traîne aujourd’hui, et comment je fais pour demander un justificatif de retard ?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "22:30",
+  "genre": "équipement",
+  "gare": "Palaiseau-Villebon",
+  "vers": "Parc de Sceaux",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N23",
+  "texte": "Pas de problème de quai, mais l'ascenseur du quai 2 est hors service, je crois. Tu sais où je peux signaler ça?"
+ },
+ {
+  "jour": "2026-11-09",
+  "heure": "21:02",
+  "genre": "autre",
+  "gare": "Parc des Expositions",
+  "vers": "Laplace",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N24",
+  "texte": "Trains lents et irréguliers, t'as un plan pour le prochain départ ? Ou pas, c’est déjà un coup de gueule."
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:38",
+  "genre": "etat",
+  "gare": "Robinson",
+  "vers": "Villepinte",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N25",
+  "texte": "Hey, est‑ce que le train part de Robinson vers Villepinte en ce moment ? Je suis en train de rater mon départ, j’ai besoin de savoir si ça circule."
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:37",
+  "genre": "etat",
+  "gare": "Parc de Sceaux",
+  "vers": "Fontaine-Michalon",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N26",
+  "texte": "Bientôt à Fontaine-Michalon, est-ce qu'il y a encore des trains qui passent à Parc de Sceaux? On dirait qu'il y a un silence bizarre."
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:37",
+  "genre": "etat",
+  "gare": "Le Blanc-Mesnil",
+  "vers": "Parc des Expositions",
+  "envie": "savoir si ça circule",
+  "pseudo": "N27",
+  "texte": "N27, 19:37, Le Blanc‑Mesnil. Rien de bizarre sur le quai, mais est‑ce que la ligne circule vers Parc des Expositions ?"
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:36",
+  "genre": "pourquoi",
+  "gare": "Laplace",
+  "vers": "Les Baconnets",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N28",
+  "texte": "Salut, je viens de prendre la ligne 19:36 depuis Laplace, on dirait que le train est bloqué ou en retard. Vous avez une idée de pourquoi ça ne bouge pas ?"
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:54",
+  "genre": "quand",
+  "gare": "Arcueil-Cachan",
+  "vers": "Fontenay-aux-Roses",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N29",
+  "texte": "T'as vu la prochaine rame normale ? On attend pas une éternité ?"
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:18",
+  "genre": "justificatif",
+  "gare": "Parc de Sceaux",
+  "vers": "Gentilly",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N30",
+  "texte": "Hey, je suis à Parc de Sceaux, 19:18, et je suis en retard. Vous pouvez m'envoyer un justificatif de retard, stp ?"
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:26",
+  "genre": "équipement",
+  "gare": "Arcueil-Cachan",
+  "vers": "Luxembourg",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N31",
+  "texte": "À Arcueil-Cachan, le portique du quai 1 est grillé, pas de passage. Peut‑t‑il y avoir un souci de maintenance?"
+ },
+ {
+  "jour": "2026-11-12",
+  "heure": "19:18",
+  "genre": "autre",
+  "gare": "Bures-sur-Yvette",
+  "vers": "Saint-Michel Notre-Dame",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N32",
+  "texte": "Besoin d'un ticket d'ici, pas de souci de quai, le prochain train, ça part où ?"
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "22:10",
+  "genre": "etat",
+  "gare": "Courcelle-sur-Yvette",
+  "vers": "Gentilly",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N33",
+  "texte": "Salut, je suis à Courcelle-sur-Yvette à 22:10, en direction de Gentilly. Ça circule bien sur le trajet Courcelle→Gentilly ?"
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "15:29",
+  "genre": "etat",
+  "gare": "Sevran-Beaudottes",
+  "vers": "Gif-sur-Yvette",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N34",
+  "texte": "Salut, c'est N34 à Sevran-Beaudottes. Est-ce que les trains vont encore à ma gare aujourd'hui, ou c'est fermé ?"
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "21:30",
+  "genre": "etat",
+  "gare": "Vert-Galant",
+  "vers": "La Hacquinière",
+  "envie": "savoir si ça circule",
+  "pseudo": "N35",
+  "texte": "Salut, la ligne 35 circule toujours vers La Hacquinière? On est à Vert-Galant à 21h30, pas de souci sur le quai. J’ai besoin de savoir si le train part."
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "15:24",
+  "genre": "pourquoi",
+  "gare": "Bures-sur-Yvette",
+  "vers": "Arcueil-Cachan",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N36",
+  "texte": "15h24, N36, Bures-sur-Yvette vers Arcueil-Cachan. Pas de souci sur le quai, mais le train est bloqué ? Pourquoi pas en train maintenant ?"
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "12:16",
+  "genre": "quand",
+  "gare": "La Plaine Stade de France",
+  "vers": "Les Baconnets",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N37",
+  "texte": "Eh ben, rien d'anormal sur le quai, mais tu sais quand ça redevient normal ?"
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "22:13",
+  "genre": "justificatif",
+  "gare": "Bourg-la-Reine",
+  "vers": "Gentilly",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N38",
+  "texte": "N38 à Bourg-la-Reine à 22h13, rien d'anormal sur le quai, j'espère qu'il y a moyen d'obtenir un justificatif de retard pour le trajet vers Gentilly. Vous avez une procédure à me dire ?"
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "06:14",
+  "genre": "équipement",
+  "gare": "Robinson",
+  "vers": "Lozère",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N39",
+  "texte": "À Robinson, rien de bizarre sur le quai, mais l'ascenseur de la plateforme 1 est bloqué, il ne monte pas. Est-ce qu'on peut le faire réparer rapidement ?"
+ },
+ {
+  "jour": "2026-11-16",
+  "heure": "10:02",
+  "genre": "autre",
+  "gare": "Arcueil-Cachan",
+  "vers": "Le Guichet",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N40",
+  "texte": "Alors, quel est le prochain RER B à Arcueil-Cachan pour Le Guichet, s'il te plaît? Pas de train en retard?"
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "23:44",
+  "genre": "etat",
+  "gare": "Villepinte",
+  "vers": "Courcelle-sur-Yvette",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N41",
+  "texte": "Quoi de neuf, la B circule d'ici Villepinte à Courcelle‑sur‑Yvette ce soir ? Je suis en train de partir."
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "22:28",
+  "genre": "etat",
+  "gare": "Fontenay-aux-Roses",
+  "vers": "Saint-Rémy-lès-Chevreuse",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N42",
+  "texte": "N42 ici, à Fontenay-aux-Roses, 22:28. Pas de souci sur le quai, mais vous avez des infos si les trains pour Saint‑Rémy‑lès‑Chevreuse passent encore ?"
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "23:52",
+  "genre": "etat",
+  "gare": "Fontenay-aux-Roses",
+  "vers": "Palaiseau",
+  "envie": "savoir si ça circule",
+  "pseudo": "N43",
+  "texte": "Besoin d'un truc : les trains font encore du marathon, ou on peut enfin se bouger jusqu'à Palaiseau ?"
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "08:22",
+  "genre": "pourquoi",
+  "gare": "La Hacquinière",
+  "vers": "Sevran-Beaudottes",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N44",
+  "texte": "N44 : Arrivé à La Hacquinière, les trains sont super lents et irréguliers. Vous avez une idée de ce qui bloque ou cause ces retards sur la B ?"
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "15:04",
+  "genre": "quand",
+  "gare": "Châtelet-les Halles",
+  "vers": "Fontaine-Michalon",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N45",
+  "texte": "« Quel est le délai pour que la rame passe sans souci ? »"
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "15:47",
+  "genre": "justificatif",
+  "gare": "Aéroport CDG 2",
+  "vers": "La Croix de Berny",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N46",
+  "texte": "N46, CDG2 : pas d’anomalies visibles sur le quai, mais je vais demander un justificatif de retard. Vous avez des infos sur le prochain train ?"
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "08:28",
+  "genre": "équipement",
+  "gare": "Courcelle-sur-Yvette",
+  "vers": "Les Baconnets",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N47",
+  "texte": "Les trains sont lents et pas réguliers, et l’ascenseur du quai 2 est toujours hors service. On peut régler ça ?"
+ },
+ {
+  "jour": "2026-11-18",
+  "heure": "20:10",
+  "genre": "autre",
+  "gare": "Aulnay-sous-Bois",
+  "vers": "Port-Royal",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N48",
+  "texte": "Quel est le prochain train à Port‑Royal, s’il te plaît ? 🙈"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "18:40",
+  "genre": "etat",
+  "gare": "Villeparisis",
+  "vers": "Saint-Michel Notre-Dame",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N49",
+  "texte": "Salut, c'est N49 à Villeparisis : les trains sont super lents et irréguliers. Vous avez une idée si ça circule normalement de Villeparisis à Saint‑Michel‑Notre‑Dame ?"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "19:25",
+  "genre": "etat",
+  "gare": "Bourg-la-Reine",
+  "vers": "Fontaine-Michalon",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N50",
+  "texte": "Bourg-la-Reine, 19:25, je sens que les trains sont trop lents. Est-ce que les prochains trains vont vraiment passer à Fontaine-Michalon ?"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "18:18",
+  "genre": "etat",
+  "gare": "Mitry-Claye",
+  "vers": "Bourg-la-Reine",
+  "envie": "savoir si ça circule",
+  "pseudo": "N51",
+  "texte": "Bientôt à Bourg-la-Reine, les trains sont trop lents et irréguliers, ça circule vraiment ?"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "20:01",
+  "genre": "pourquoi",
+  "gare": "Orsay-Ville",
+  "vers": "Mitry-Claye",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N52",
+  "texte": "N52 : le train est bloqué à Orsay‑Ville, pas de signal, rien sur le quai… pourquoi c’est retardé ?"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "19:51",
+  "genre": "quand",
+  "gare": "Arcueil-Cachan",
+  "vers": "Courcelle-sur-Yvette",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N53",
+  "texte": "Hé, les trains sont vraiment lents et irréguliers ici. Tu sais quand ça va redevenir normal, ou je me retrouve encore dans la file ?"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "07:33",
+  "genre": "justificatif",
+  "gare": "Parc des Expositions",
+  "vers": "Châtelet-les Halles",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N54",
+  "texte": "Les trains sont vraiment lents, et je n’arrive plus à suivre le planning. Est‑ce qu’on peut récupérer un justificatif de retard ?"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "17:58",
+  "genre": "équipement",
+  "gare": "Bourg-la-Reine",
+  "vers": "Le Bourget",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N55",
+  "texte": "Ascenseur du quai 2 à Bourg‑la‑Reine est bloqué, pas de remontée. Pouvez‑vous régler ça?"
+ },
+ {
+  "jour": "2026-11-20",
+  "heure": "07:14",
+  "genre": "autre",
+  "gare": "Sevran-Livry",
+  "vers": "Palaiseau-Villebon",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N56",
+  "texte": "Comment on sait quand sera le prochain RER B pour Palaiseau ? Ce train est trop lent aujourd’hui."
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "09:35",
+  "genre": "etat",
+  "gare": "Aulnay-sous-Bois",
+  "vers": "Bagneux",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N57",
+  "texte": "Salut, ça roule sur le trajet Aulnay‑sous‑Bois vers Bagneux ? Pas de blocage à la B?"
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "22:53",
+  "genre": "etat",
+  "gare": "Fontaine-Michalon",
+  "vers": "Gif-sur-Yvette",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N58",
+  "texte": "Y'a pas de train qui passe à Fontaine-Michalon à 22:53, tu veux dire?"
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "09:12",
+  "genre": "etat",
+  "gare": "Gentilly",
+  "vers": "Le Blanc-Mesnil",
+  "envie": "savoir si ça circule",
+  "pseudo": "N59",
+  "texte": "Eh ben, il y a du retard à Gentilly, tu sais si le train va quand même passer vers Le Blanc‑Mesnil ?"
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "10:37",
+  "genre": "pourquoi",
+  "gare": "Robinson",
+  "vers": "Villeparisis",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N60",
+  "texte": "N60 à Robinson 10:37 : rien de bizarre sur le quai. Pourquoi le train est bloqué ou en retard ?"
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "18:13",
+  "genre": "quand",
+  "gare": "Parc de Sceaux",
+  "vers": "Bourg-la-Reine",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N61",
+  "texte": "À 18h13 à Parc de Sceaux, les trains sont super irréguliers, quand est-ce que ça redevient normal pour Bourg‑la‑Reine?"
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "18:14",
+  "genre": "justificatif",
+  "gare": "Cité Universitaire",
+  "vers": "Châtelet-les Halles",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N62",
+  "texte": "Les trains sont vraiment irréguliers, c’est le 18h14 à Cité Universitaire et je suis déjà en retard pour Châtelet‑les Halles. Vous pouvez m’envoyer un justificatif de retard, s’il vous plaît ?"
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "18:41",
+  "genre": "équipement",
+  "gare": "Parc de Sceaux",
+  "vers": "Fontenay-aux-Roses",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N63",
+  "texte": "Un train à 18:41 à Parc de Sceaux est vraiment pas régulier, ça fait attendre. L'ascenseur du 1er étage est bloqué, faut le faire voir. Vous avez des infos sur l'état des équipements ?"
+ },
+ {
+  "jour": "2026-11-23",
+  "heure": "09:18",
+  "genre": "autre",
+  "gare": "La Courneuve-Aubervilliers",
+  "vers": "Parc des Expositions",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N64",
+  "texte": "Hé, où est le prochain train vers Parc des Expositions ? On est à La Courneuve-Aubervilliers, c’est quoi le plan de remplacement ?"
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "15:00",
+  "genre": "etat",
+  "gare": "Gif-sur-Yvette",
+  "vers": "Bourg-la-Reine",
+  "envie": "savoir si ça circule sur ton trajet, en citant d'où tu pars et où tu vas",
+  "pseudo": "N65",
+  "texte": "Y'a pas de blocage entre Gif-sur-Yvette et Bourg-la-Reine, c'est OK ?"
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "22:29",
+  "genre": "etat",
+  "gare": "Saint-Michel Notre-Dame",
+  "vers": "Sevran-Beaudottes",
+  "envie": "savoir si les trains passent à ta gare",
+  "pseudo": "N66",
+  "texte": "À Saint-Michel, les trains sont à l'heure ? Les prochains trains à Sevran‑Beaudottes, c’est pas trop tard ?"
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "22:31",
+  "genre": "etat",
+  "gare": "Aulnay-sous-Bois",
+  "vers": "Drancy",
+  "envie": "savoir si ça circule",
+  "pseudo": "N67",
+  "texte": "Hey, je suis à Aulnay à 22:31, ça circule encore vers Drancy ou la rame est bloquée ?"
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "10:12",
+  "genre": "pourquoi",
+  "gare": "Luxembourg",
+  "vers": "Courcelle-sur-Yvette",
+  "envie": "savoir pourquoi c'est bloqué ou en retard",
+  "pseudo": "N68",
+  "texte": "Salut, je suis à Luxembourg à 10:12, direction Courcelle. Pas de souci visible sur le quai, mais le train est bloqué/retardé. Pourquoi ça fait si longtemps ?"
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "18:51",
+  "genre": "quand",
+  "gare": "Bourg-la-Reine",
+  "vers": "Lozère",
+  "envie": "savoir quand ça redevient normal",
+  "pseudo": "N69",
+  "texte": "Bourg-la-Reine, 18:51 : tout est calme sur le quai, mais la ligne B est encore bloquée. Quand est‑ce qu’elle repart ?"
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "22:38",
+  "genre": "justificatif",
+  "gare": "Palaiseau-Villebon",
+  "vers": "La Courneuve-Aubervilliers",
+  "envie": "obtenir un justificatif de retard",
+  "pseudo": "N70",
+  "texte": "Est-ce qu’on peut avoir un justificatif de retard ? Les trains sont super lents et pas du tout réguliers."
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "09:35",
+  "genre": "équipement",
+  "gare": "Fontaine-Michalon",
+  "vers": "Sceaux",
+  "envie": "signaler un ascenseur, un escalator ou un portique en panne",
+  "pseudo": "N71",
+  "texte": "Salut, à Fontaine-Michalon, l'escalator du portique 3 est hors service, ça bloque l'accès au niveau 2. Peut-on le faire réparer rapidement ?"
+ },
+ {
+  "jour": "2026-11-26",
+  "heure": "22:41",
+  "genre": "autre",
+  "gare": "La Courneuve-Aubervilliers",
+  "vers": "Villepinte",
+  "envie": "autre chose : prochain train, bus de remplacement, ticket, remboursement ou coup de gueule",
+  "pseudo": "N72",
+  "texte": "Bientôt le prochain train ? Ça fait loupé déjà 3 arrêts, c’est vraiment pas normal."
+ }
+]

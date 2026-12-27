@@ -1,0 +1,142 @@
+{
+ "autre": {
+  "duree_habituelle": 0,
+  "etat_trafic": 45,
+  "messages": 52
+ },
+ "autre/0": {
+  "duree_habituelle": 0,
+  "etat_trafic": 29,
+  "messages": 36
+ },
+ "autre/1": {
+  "duree_habituelle": 0,
+  "etat_trafic": 6,
+  "messages": 6
+ },
+ "autre/2": {
+  "duree_habituelle": 0,
+  "etat_trafic": 10,
+  "messages": 10
+ },
+ "equipement": {
+  "duree_habituelle": 0,
+  "etat_trafic": 8,
+  "messages": 23
+ },
+ "equipement/0": {
+  "duree_habituelle": 0,
+  "etat_trafic": 5,
+  "messages": 16
+ },
+ "equipement/1": {
+  "duree_habituelle": 0,
+  "etat_trafic": 3,
+  "messages": 7
+ },
+ "etat": {
+  "duree_habituelle": 0,
+  "etat_trafic": 36,
+  "messages": 36
+ },
+ "etat/0": {
+  "duree_habituelle": 0,
+  "etat_trafic": 4,
+  "messages": 4
+ },
+ "etat/1": {
+  "duree_habituelle": 0,
+  "etat_trafic": 10,
+  "messages": 10
+ },
+ "etat/2": {
+  "duree_habituelle": 0,
+  "etat_trafic": 22,
+  "messages": 22
+ },
+ "inconnu": {
+  "duree_habituelle": 0,
+  "etat_trafic": 90,
+  "messages": 106
+ },
+ "inconnu/0": {
+  "duree_habituelle": 0,
+  "etat_trafic": 38,
+  "messages": 46
+ },
+ "inconnu/1": {
+  "duree_habituelle": 0,
+  "etat_trafic": 28,
+  "messages": 33
+ },
+ "inconnu/2": {
+  "duree_habituelle": 0,
+  "etat_trafic": 24,
+  "messages": 27
+ },
+ "justificatif": {
+  "duree_habituelle": 0,
+  "etat_trafic": 17,
+  "messages": 37
+ },
+ "justificatif/0": {
+  "duree_habituelle": 0,
+  "etat_trafic": 9,
+  "messages": 24
+ },
+ "justificatif/1": {
+  "duree_habituelle": 0,
+  "etat_trafic": 2,
+  "messages": 6
+ },
+ "justificatif/2": {
+  "duree_habituelle": 0,
+  "etat_trafic": 6,
+  "messages": 7
+ },
+ "pourquoi": {
+  "duree_habituelle": 0,
+  "etat_trafic": 36,
+  "messages": 43
+ },
+ "pourquoi/0": {
+  "duree_habituelle": 0,
+  "etat_trafic": 12,
+  "messages": 16
+ },
+ "pourquoi/1": {
+  "duree_habituelle": 0,
+  "etat_trafic": 19,
+  "messages": 22
+ },
+ "pourquoi/2": {
+  "duree_habituelle": 0,
+  "etat_trafic": 5,
+  "messages": 5
+ },
+ "quand": {
+  "duree_habituelle": 7,
+  "etat_trafic": 32,
+  "messages": 36
+ },
+ "quand/0": {
+  "duree_habituelle": 7,
+  "etat_trafic": 22,
+  "messages": 23
+ },
+ "quand/1": {
+  "duree_habituelle": 0,
+  "etat_trafic": 5,
+  "messages": 7
+ },
+ "quand/2": {
+  "duree_habituelle": 0,
+  "etat_trafic": 5,
+  "messages": 6
+ },
+ "tous": {
+  "duree_habituelle": 7,
+  "etat_trafic": 264,
+  "messages": 333
+ }
+}

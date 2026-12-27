@@ -1,0 +1,289 @@
+{
+ "premier_releve": {
+  "retenu": "arbre",
+  "reglages": {
+   "max_depth": 6,
+   "min_samples_leaf": 50
+  },
+  "marge": 0.137,
+  "réseau": {
+   "n": 6292,
+   "methode_simple": 17.5,
+   "methode_simple_bornee": 17.4,
+   "modeles": {
+    "arbre": 15.2,
+    "forêt": 15.6,
+    "sklearn boosting": 15.4,
+    "lightgbm": 15.5
+   },
+   "gain_et_intervalle_95": [
+    2.3,
+    [
+     1.5,
+     3.0
+    ]
+   ],
+   "erreur_moyenne_simple_modele": [
+    43.4,
+    41.9
+   ],
+   "biais_simple_modele": [
+    -0.7,
+    0.5
+   ],
+   "modele_plus_proche_pct": 51,
+   "dans_la_fourchette_pct": 78.4,
+   "largeur_mediane_fourchette": 93
+  },
+  "RER B": {
+   "n": 169,
+   "methode_simple": 48.4,
+   "methode_simple_bornee": 48.4,
+   "modeles": {
+    "arbre": 43.5,
+    "forêt": 40.4,
+    "sklearn boosting": 38.7,
+    "lightgbm": 38.3
+   },
+   "gain_et_intervalle_95": [
+    4.9,
+    [
+     -7.3,
+     17.1
+    ]
+   ],
+   "erreur_moyenne_simple_modele": [
+    99.7,
+    94.5
+   ],
+   "biais_simple_modele": [
+    -32.0,
+    -11.9
+   ],
+   "modele_plus_proche_pct": 54,
+   "dans_la_fourchette_pct": 82.2,
+   "largeur_mediane_fourchette": 194
+  },
+  "controles": {
+   "sans_une_variable": {
+    "sans la fin annoncée": [
+     16.15,
+     45.8
+    ],
+    "sans le retard de signalement": [
+     15.22,
+     43.5
+    ],
+    "sans le titre du message": [
+     15.22,
+     44.1
+    ],
+    "sans l'état du réseau": [
+     15.73,
+     40.9
+    ],
+    "sans la date et l'heure": [
+     15.27,
+     42.5
+    ]
+   },
+   "avec_fins_annoncees": {
+    "réseau": {
+     "ajoutés_à_l_apprentissage": 16099,
+     "erreur_modele_sans_avec": [
+      15.2,
+      17.8
+     ],
+     "erreur_simple_avec": 18.3,
+     "prediction_mediane_sans_avec": [
+      25,
+      24
+     ]
+    },
+    "RER B": {
+     "ajoutés_à_l_apprentissage": 142,
+     "erreur_modele_sans_avec": [
+      43.5,
+      53.8
+     ],
+     "erreur_simple_avec": 44.9,
+     "prediction_mediane_sans_avec": [
+      100,
+      117
+     ]
+    }
+   },
+   "incidents_sans_fin_observee_depuis_juillet": {
+    "réseau": {
+     "n": 3421,
+     "duree_annoncee_mediane": 91,
+     "prediction_mediane": 58
+    },
+    "RER B": {
+     "n": 19,
+     "duree_annoncee_mediane": 295,
+     "prediction_mediane": 100
+    }
+   }
+  },
+  "exemples_rer_b": [
+   {
+    "debut": "2026-07-03 19:47",
+    "titre": "RER B : trafic perturbé sur toute la ligne",
+    "motif": "individus sur les voies",
+    "reel": 119,
+    "simple": 74,
+    "modele": 100,
+    "fourchette": [
+     34,
+     234
+    ]
+   },
+   {
+    "debut": "2026-09-25 17:27",
+    "titre": "RER B : perturbations",
+    "motif": "malaise voyageur",
+    "reel": 181,
+    "simple": 75,
+    "modele": 100,
+    "fourchette": [
+     25,
+     162
+    ]
+   },
+   {
+    "debut": "2026-11-23 17:46",
+    "titre": "RER B : Le Bourget non desservie",
+    "motif": "panne électrique",
+    "reel": 99,
+    "simple": 123,
+    "modele": 100,
+    "fourchette": [
+     27,
+     322
+    ]
+   },
+   {
+    "debut": "2026-12-23 16:51",
+    "titre": "RER B : Aulnay-sous-Bois <-> Châtelet Les H. trafic perturbé",
+    "motif": "individus sur les voies",
+    "reel": 79,
+    "simple": 74,
+    "modele": 51,
+    "fourchette": [
+     26,
+     197
+    ]
+   }
+  ]
+ },
+ "en_cours": {
+  "retenu": "forêt",
+  "reglages": {
+   "min_samples_leaf": 5,
+   "max_features": 0.5,
+   "n_estimators": 300
+  },
+  "marge": 0.212,
+  "réseau": {
+   "n": 10354,
+   "methode_simple": 34.5,
+   "methode_simple_bornee": 34.5,
+   "modeles": {
+    "arbre": 26.2,
+    "forêt": 24.6,
+    "sklearn boosting": 26.5,
+    "lightgbm": 26.5
+   },
+   "gain_et_intervalle_95": [
+    9.8,
+    [
+     8.7,
+     10.9
+    ]
+   ],
+   "erreur_moyenne_simple_modele": [
+    63.7,
+    57.5
+   ],
+   "biais_simple_modele": [
+    11.7,
+    -7.5
+   ],
+   "modele_plus_proche_pct": 56,
+   "dans_la_fourchette_pct": 81.3,
+   "largeur_mediane_fourchette": 150
+  },
+  "RER B": {
+   "n": 507,
+   "methode_simple": 48.8,
+   "methode_simple_bornee": 48.8,
+   "modeles": {
+    "arbre": 50.7,
+    "forêt": 47.1,
+    "sklearn boosting": 41.8,
+    "lightgbm": 41.2
+   },
+   "gain_et_intervalle_95": [
+    1.6,
+    [
+     -8.9,
+     15.5
+    ]
+   ],
+   "erreur_moyenne_simple_modele": [
+    97.6,
+    99.0
+   ],
+   "biais_simple_modele": [
+    -12.2,
+    -32.7
+   ],
+   "modele_plus_proche_pct": 48,
+   "dans_la_fourchette_pct": 79.5,
+   "largeur_mediane_fourchette": 212
+  },
+  "par_temps_ecoule": {
+   "réseau 15 min": [
+    4170,
+    30.6,
+    20.3
+   ],
+   "réseau 30 min": [
+    3303,
+    32.9,
+    24.4
+   ],
+   "réseau 60 min": [
+    1998,
+    40.0,
+    29.4
+   ],
+   "réseau 120 min": [
+    883,
+    53.7,
+    39.0
+   ],
+   "RER B 15 min": [
+    161,
+    44.9,
+    40.7
+   ],
+   "RER B 30 min": [
+    157,
+    45.0,
+    47.1
+   ],
+   "RER B 60 min": [
+    120,
+    54.9,
+    48.1
+   ],
+   "RER B 120 min": [
+    69,
+    53.4,
+    53.2
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.env
+agent/sortie/*
+!agent/sortie/.gitkeep
+reconstruction/sortie/
+reconstruction/periode/
+*.csv
+.venv/
+modele/mlflow.db
+modele/mlruns/

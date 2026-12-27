@@ -1,0 +1,77 @@
+{
+ "releves_du": "20261024",
+ "releves_au": "20261130",
+ "annonces": [
+  {
+   "vu_a": "2026-10-31 02:02:01",
+   "titre": "RER B : mouvement social local les 31/10 et 01/11/2026",
+   "texte": "Date: Samedi 31 octobre et Dimanche 1er novembre Période: Toute la journée Trafic perturbé coté Nord (2 trains sur 3) et trafic quasi normal coté Sud sur la ligne B. Un changement de train sera nécessaire à Gare du Nord. Dans la mesure du possible, nous vous recommandons de limiter lors de vos déplacements. Motif : Mouvement social local",
+   "jours": [
+    "2026-10-31",
+    "2026-11-01"
+   ]
+  },
+  {
+   "vu_a": "2026-11-05 02:02:01",
+   "titre": "RER B : mouvement social national interprofessionnel le 05/11",
+   "texte": "Jeudi 5 novembre : Trafic perturbé. Prévoir 1 train sur 2 sur la partie Nord de la ligne et 2 trains sur 3 sur la partie Sud. Pas de changement de train à Gare du Nord. Motif : mouvement social national interprofessionnel.",
+   "jours": [
+    "2026-11-05"
+   ]
+  },
+  {
+   "vu_a": "2026-11-05 16:02:01",
+   "titre": "RER B: Trafic perturbé Samedi 7 et Dimanche 8 novembre",
+   "texte": "Date: Samedi 7 et dimanche 8 novembre 2026 Période: Toute la journée Trafic perturbé coté Nord et quasi normal coté Sud. Changement de train à Gare du nord. Motif: Mouvement Social Local",
+   "jours": [
+    "2026-11-07",
+    "2026-11-08"
+   ]
+  },
+  {
+   "vu_a": "2026-11-06 08:18:01",
+   "titre": "RER B: le Samedi 7 et Dimanche 8 novembre",
+   "texte": "Samedi 7 et Dimanche 8 novembre Mouvement Social Local. Trafic perturbé côté Nord et quasi normal côté Sud. Changement de train à Gare du nord.",
+   "jours": [
+    "2026-11-07",
+    "2026-11-08"
+   ]
+  },
+  {
+   "vu_a": "2026-11-06 08:52:01",
+   "titre": "RER B: Mouvement social local le samedi 7 et dimanche 8 novembre",
+   "texte": "Samedi 7 et Dimanche 8 novembre Trafic perturbé côté Nord et quasi normal côté Sud. Changement de train à Gare du nord. Motif : mouvement social local",
+   "jours": [
+    "2026-11-07",
+    "2026-11-08"
+   ]
+  },
+  {
+   "vu_a": "2026-11-06 13:06:01",
+   "titre": "RER B: Mouvement social local le samedi 7 et dimanche 8 novembre",
+   "texte": "Samedi 7 et Dimanche 8 novembre Trafic perturbé côté Nord (2 trains sur 3) et normal côté Sud. Un changement de train sera nécessaire à Gare du nord. Motif : mouvement social local",
+   "jours": [
+    "2026-11-07",
+    "2026-11-08"
+   ]
+  },
+  {
+   "vu_a": "2026-11-14 02:02:01",
+   "titre": "RER B: le Samedi 14 et Dimanche 15 novembre.",
+   "texte": "Samedi 14 et Dimanche 15 novembre Trafic perturbé coté Nord (3 trains sur 4) et quasi normal coté Sud. Pas de changement à Gare du Nord Motif : Mouvement Social Local.",
+   "jours": [
+    "2026-11-14",
+    "2026-11-15"
+   ]
+  },
+  {
+   "vu_a": "2026-11-28 02:02:02",
+   "titre": "RER B: Samedi 28 et dimanche 29 novembre",
+   "texte": "Date: Samedi 28 et dimanche 29 novembre Période: Toute la journée Trafic perturbé coté Nord (prévoir 3 trains sur 4) et quasi normal coté Sud. Motif : Mouvement Social Local.",
+   "jours": [
+    "2026-11-28",
+    "2026-11-29"
+   ]
+  }
+ ]
+}

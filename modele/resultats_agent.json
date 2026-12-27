@@ -1,0 +1,91 @@
+{
+ "largeur_max": 120,
+ "validation (juillet 2025 à juin 2026)": {
+  "sans_regle": {
+   "premier relevé": {
+    "cas": 310,
+    "repond_pct": 100,
+    "erreur_mediane_quand_il_repond": 36.0,
+    "dans_la_fourchette_pct": 52,
+    "plus_long_que_la_fourchette_pct": 24
+   },
+   "en cours": {
+    "cas": 833,
+    "repond_pct": 100,
+    "erreur_mediane_quand_il_repond": 44.3,
+    "dans_la_fourchette_pct": 50,
+    "plus_long_que_la_fourchette_pct": 24
+   }
+  },
+  "seuils": {
+   "90": {
+    "cas": 1143,
+    "repond_pct": 33,
+    "erreur_mediane_quand_il_repond": 30.0,
+    "dans_la_fourchette_pct": 49,
+    "plus_long_que_la_fourchette_pct": 23,
+    "erreur_mediane_quand_il_se_tait": 52.2
+   },
+   "120": {
+    "cas": 1143,
+    "repond_pct": 60,
+    "erreur_mediane_quand_il_repond": 33.0,
+    "dans_la_fourchette_pct": 50,
+    "plus_long_que_la_fourchette_pct": 21,
+    "erreur_mediane_quand_il_se_tait": 63.7
+   },
+   "150": {
+    "cas": 1143,
+    "repond_pct": 81,
+    "erreur_mediane_quand_il_repond": 37.2,
+    "dans_la_fourchette_pct": 51,
+    "plus_long_que_la_fourchette_pct": 23,
+    "erreur_mediane_quand_il_se_tait": 73.8
+   }
+  }
+ },
+ "test (depuis juillet 2026)": {
+  "sans_regle": {
+   "premier relevé": {
+    "cas": 169,
+    "repond_pct": 100,
+    "erreur_mediane_quand_il_repond": 42.0,
+    "dans_la_fourchette_pct": 53,
+    "plus_long_que_la_fourchette_pct": 33
+   },
+   "en cours": {
+    "cas": 507,
+    "repond_pct": 100,
+    "erreur_mediane_quand_il_repond": 47.2,
+    "dans_la_fourchette_pct": 50,
+    "plus_long_que_la_fourchette_pct": 33
+   }
+  },
+  "seuils": {
+   "90": {
+    "cas": 676,
+    "repond_pct": 48,
+    "erreur_mediane_quand_il_repond": 33.9,
+    "dans_la_fourchette_pct": 51,
+    "plus_long_que_la_fourchette_pct": 33,
+    "erreur_mediane_quand_il_se_tait": 63.4
+   },
+   "120": {
+    "cas": 676,
+    "repond_pct": 60,
+    "erreur_mediane_quand_il_repond": 33.5,
+    "dans_la_fourchette_pct": 53,
+    "plus_long_que_la_fourchette_pct": 31,
+    "erreur_mediane_quand_il_se_tait": 72.3
+   },
+   "150": {
+    "cas": 676,
+    "repond_pct": 71,
+    "erreur_mediane_quand_il_repond": 35.6,
+    "dans_la_fourchette_pct": 51,
+    "plus_long_que_la_fourchette_pct": 31,
+    "erreur_mediane_quand_il_se_tait": 78.4
+   }
+  }
+ }
+}
