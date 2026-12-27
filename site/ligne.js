@@ -259,6 +259,19 @@ function textesLigne(t) {
     PLANS.forEach((p, i) => { const v = i ? u > .005 : u < .995; if (v && !p.visible && !pause) p.t = p.debut; p.visible = v; }); // une vue qui revient à l'écran repart de son début
     if (n !== actif) ferme(); actif = n; bt.forEach((b, i) => b.setAttribute('aria-current', i === n)); fl[0].hidden = n === 0; fl[1].hidden = n === 1; };
   piste.addEventListener('scroll', suit, { passive: true }); addEventListener('resize', () => { piste.scrollLeft = actif * piste.clientWidth; suit(); }); suit();
+  // pavé tactile et molette horizontale : un geste, une vue. L'axe se décide sur le début du geste, pour que
+  // le tremblement vertical ne fasse pas partir la page, et l'élan qui suit est avalé
+  let geste = null, fin = 0; piste.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;
+    const u = e.deltaMode === 1 ? 40 : 1, dy = e.deltaY * u, dx = e.deltaX * u, a = Math.abs(dx), now = performance.now();
+    clearTimeout(fin); fin = setTimeout(() => geste = null, 180);
+    if (geste && (geste.axe === 'y' ? a > 20 && a > 3 * Math.abs(dy) : geste.sens && (dx * geste.sens < 0 && a > 8 || now - geste.depuis > 500 && a > 20 && a > geste.dernier * 1.6))) geste = null; // un nouveau geste pendant l'élan
+    geste ||= { x: 0, y: 0, axe: '', sens: 0, depuis: now, dernier: 0 };
+    if (!geste.axe) { geste.x += dx; geste.y += dy; if (Math.abs(geste.x) + Math.abs(geste.y) >= 24) geste.axe = Math.abs(geste.x) >= Math.abs(geste.y) * .8 ? 'x' : 'y'; }
+    if (geste.axe === 'y') return; // la page s'en charge
+    e.preventDefault(); e.stopPropagation(); geste.dernier = a;
+    if (geste.axe === 'x' && !geste.sens) { geste.sens = Math.sign(geste.x); geste.depuis = now; va(geste.sens > 0 ? 1 : 0); }
+  }, { passive: false });
   piste.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); va(e.key === 'ArrowRight' ? 1 : 0); } };
   // à la souris, on attrape la scène et on la tire ; un simple clic ouvre toujours un message
   let prise = null, tire = false; piste.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) { prise = [e.clientX, piste.scrollLeft]; tire = false; } });
