@@ -6,7 +6,9 @@ Un agent IA qui répond aux voyageurs du RER B, et transforme les questions rép
 
 Fait par [Mathis](https://github.com/mathis-tl).
 
-![La scène du site : une gare inventée et la salle de contrôle où arrivent les messages](docs/apercu.png)
+[![Extrait de la démo : une question arrive en gare, l’agent IA répond](docs/demo.gif)](https://moddo-eight.vercel.app/demo.mp4)
+
+▶ [La vidéo démo (1 min, sans son)](https://moddo-eight.vercel.app/demo.mp4)
 
 Les pannes viennent de journées passées, rejouées. Les voyageurs sont fictifs, joués par une IA.
 **Projet personnel, non officiel** : aucun lien avec la RATP, la SNCF ou Île-de-France Mobilités.
