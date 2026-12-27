@@ -264,10 +264,10 @@ function compteurs(L) { const x = L.some(([n]) => n > 9) ? 1190 : 1168; L.forEac
 function textes(t) {
   // repères, dans les vides de la composition
   dateVue('Mercredi 18 novembre 2026', 20, 652); ecrit(heure(t), 16, 716, 58);
-  ecrit(enPanne(t) ? t < PERTURBE + .1 ? 'RER B : trafic interrompu' : 'RER B : trafic très perturbé' : t >= RETOUR ? 'RER B : trafic rétabli' : 'RER B : trafic normal', 16, 752, 27, enPanne(t) ? ROUGE : VERT);
+  ecrit(enPanne(t) ? t < PERTURBE + .1 ? 'RER B : trafic interrompu' : 'RER B : trafic très perturbé' : t >= RETOUR ? 'RER B : trafic rétabli' : 'RER B : aucun incident signalé', 16, 752, 27, enPanne(t) ? ROUGE : VERT);
   ecrit('Salle de contrôle', 880, 58, 30); trait([[878, 66], [1062, 64]], .5, 1.4, 9);
   const etiq = (x, y, z, nom, sous, c, dx, dy) => { const [a, b] = Sp(x, y, z); trait([[a, b], [dx, dy + 11]], .5, 1.3, x * 11, 2); ecrit(sous, dx, dy + 2, 17, ENCRE, 'center'); ecrit(nom, dx, dy - 20, 25, c, 'center'); };
-  etiq(3, 2.95, 1.55, 'Agent IA', 'lit et répond', BLEU, 1190, 48); etiq(6.15, 2.95, 1.75, 'Routine', t >= APPRIS ? 'sans IA' : 'pas encore créée', VERT, 1328, 118);
+  etiq(3, 2.95, 1.55, 'Agent IA', 'écrit la réponse', BLEU, 1190, 48); etiq(6.15, 2.95, 1.75, 'Routine', t >= APPRIS ? 'sans IA' : 'pas encore créée', VERT, 1328, 118);
   const agent = Sp(3.3, 1.7, 1.4), rout = Sp(5.7, 1.7, 1.4), annonce = Gp(20, 8, -1); avion(agent, annonce, (t - CONNUE) / 1.8, ROUGE); avion(agent, annonce, (t - RETOUR - .4) / 1.8, VERT);
   for (const q of Q) { const d = t - q.t; if (d < 0 || d > delai(q) + lire(q)) continue; const tel = Gp(q.x, q.y, QZ + 1.9), dest = q.par === 'ia' ? agent : rout, c = q.par === 'ia' ? BLEU : VERT, D = delai(q);
     avion(tel, dest, d / 1.3, '#' + q.T.a.haut.toString(16).padStart(6, '0')); avion(dest, tel, d - D + 1, c);
