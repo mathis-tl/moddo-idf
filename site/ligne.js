@@ -1,102 +1,109 @@
-// La vue « ligne vivante » : les cinq RER à plat, le matin du 9 janvier 2026 (tempête Goretti).
+// La vue « ligne vivante » : le RER B rejoué, le mercredi 18 novembre 2026.
 // Se branche après scene.js : elle ajoute un second canvas et le glissement de l'une à l'autre.
-// Réel : incidents, zones et heures (messages publiés, lus dans l'export de RATPstatus).
-// Simulé : position des trains, voyageurs, messages. Tracé simplifié, dessiné par nous.
-const M0 = 4 * 60 + 30, M1 = 12 * 60 + 45; // 4:30 à 12:45, à vitesse constante
-const DUREE_L = 104, APPRIS_L = 61.5, DEBUT_L = 12; // sa propre boucle : une seule bulle à la fois, chacune le temps d'être lue
-const aT = h => { const [a, b] = h.split(':'); return (a * 60 + +b - M0) / (M1 - M0) * DUREE_L; };
-const heureL = t => { const m = Math.floor(M0 + t / DUREE_L * (M1 - M0) + .001); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
-const JAUNE_GENE = '#A86A08';
+// Réel : incidents et heures (messages publiés), horaires prévus des trains ce jour-là (Île-de-France Mobilités,
+//   GTFS théorique, Licence Mobilités), réponses de l'agent et de la routine (site/reponses-ligne.json).
+// Simulé : voyageurs et questions ; trains arrêtés pendant la coupure (leurs vraies positions et leurs retards ne sont
+//   pas connus). Tracé simplifié, dessiné par nous.
+const JAUNE_GENE = '#A86A08', insec = s => s.replace(/ ([?!:;])/g, '\u00a0$1');
+const deH = h => { const [a, b] = h.split(':'); return a * 60 + +b; };
+
+// ---------- messages : questions inventées, vraies réponses rejouées à l'heure dite ----------
+const LM = [
+  { h: '07:46', lieu: 'Denfert', c: 0xE2578F, nom: 'Léa', par: 'ia', outil: 'etat_trafic', q: "Pourquoi ça roule au ralenti à Port-Royal ?", r: "Bonjour Léa, le trafic est perturbé sur toute la ligne depuis 07:18 à cause d'une intervention technique à Port-Royal, fin affichée par l'opérateur à 10:30.", der: 'L’agent lit l’état du trafic : la cause, l’heure de début et la fin affichée.' },
+  { h: '08:50', lieu: 'Drancy', c: 0x2FA8C9, nom: 'Nadia', par: 'routine', outil: 'etat_trafic', q: "Ça circule de Drancy à Châtelet ?", r: "Bonjour, de Drancy à Châtelet-les Halles, le trafic est perturbé depuis 08:17 (malaise voyageur au Bourget). L'opérateur affiche une fin d'incident à 10:30, sans garantie.", der: 'La routine reconnaît « de X à Y », vérifie le trajet et remplit une phrase écrite d’avance.' },
+  { h: '12:30', lieu: 'Massy', c: 0xF2B42E, nom: 'Marc', par: 'routine', outil: 'etat_trafic', q: "Ça roule de Massy à Gare du Nord ?", r: "Bonjour, de Massy-Palaiseau à Gare du Nord, je n'ai aucun incident signalé à 12:30.", der: 'Même routine. Elle dit « aucun incident signalé », elle ne promet pas que tout roule.' },
+  { h: '16:44', lieu: 'Châtelet', c: 0xA55BC9, nom: 'Zoé', par: 'ia', outil: 'etat_trafic', q: "Il y a un train de Châtelet à l’aéroport ?", r: "Le trafic est interrompu entre Aulnay-sous-Bois et Paris Gare du Nord dans les 2 sens jusqu'à 17h15, perturbé sur le reste de la ligne.", der: 'La question ne donne pas deux gares claires : la routine laisse la main à l’agent.' },
+  { h: '16:56', lieu: 'Aulnay', c: 0x3E7CB1, nom: 'Hugo', par: 'ia', outil: 'etat_trafic, puis duree_habituelle', q: "Bloqué à Aulnay, ça reprend quand ?", r: "Bonjour Hugo, l'interruption Aulnay ↔ Paris Nord est annoncée jusqu'à 17h15, fin d'incident affichée à 23h00, sans garantie de reprise.", der: 'L’agent lit la fin affichée, puis cherche la durée habituelle. Elle est trop incertaine : il ne la donne pas.' },
+  { h: '17:32', lieu: 'La Courneuve', c: 0xD9574A, nom: 'Awa', par: 'ia', outil: 'etat_trafic', q: "C’est réparé à La Courneuve ?", r: "Non, pas encore : la panne de signalisation à La Courneuve Aubervilliers perturbe encore toute la ligne, fin affichée par l'opérateur à 23:00.", der: 'La coupure est finie, pas la panne : l’agent fait la différence.' },
+  { h: '21:30', lieu: 'Antony', c: 0x4E9A6A, nom: 'Inès', par: 'ia', outil: 'etat_trafic', q: "Tout est rentré dans l’ordre ?", r: "Oui, rien de signalé en ce moment. La panne de signalisation à La Courneuve Aubervilliers est terminée depuis 21:06.", der: 'L’incident a été retiré à 21:06 : l’agent en parle au passé.' },
+  { h: '23:20', lieu: 'Bourg-la-Reine', c: 0xE8A33C, nom: 'Théo', par: 'routine', outil: 'etat_trafic', q: "Ça circule de Bourg-la-Reine à Robinson ?", r: "Bonjour, de Bourg-la-Reine à Robinson, le trafic est perturbé depuis 22:56 (panne d'un train à Bourg-la-Reine). L'opérateur affiche une fin d'incident à 00:00, sans garantie.", der: 'La routine lit la même source que l’agent.' },
+].map(m => ({ ...m, h: deH(m.h), q: insec(m.q), r: insec(m.r), lit: Math.max(6, m.r.length / 20) }));
+
+// ---------- l'horloge : elle ralentit autour de chaque message et saute les heures calmes ----------
+const HL = [[0, deH('7:33')]], SAUTS = [], CADENCE = 1.6, AVANT = { Zoé: [8, 17], Théo: [6.5, 17] }; // avant un message : [secondes, minutes]
+LM.forEach((m, i) => { const [ta, ha] = HL.at(-1), fini = () => m.t + delai(m) + m.lit;
+  if (!i) m.t = 7; else if (m.nom === 'Hugo') m.t = ta + .8; else { const [s, mi] = AVANT[m.nom] || [1.8, 3]; SAUTS.push([ta, ta + 2]); HL.push([ta + 2, m.h - mi]); m.t = ta + 2 + s; }
+  HL.push([m.t, m.h]);
+  if (m.nom === 'Zoé') HL.push([fini(), deH('16:55')]); else if (m.nom === 'Hugo') HL.push([fini() - .6, deH('17:05')], [fini() + 2.4, deH('17:10')]); else HL.push([fini() + .6, m.h + (fini() - m.t) * CADENCE]); });
+const DUREE_L = HL.at(-1)[0] + 1.5, DEBUT_L = .9; HL.push([DUREE_L, HL.at(-1)[1] + 2]);
+const suivant = (v, k) => { let i = 0; while (i < HL.length - 2 && v >= HL[i + 1][k]) i++; return i; };
+const minute = t => { const i = suivant(t, 0), [a, x] = HL[i], [b, y] = HL[i + 1]; return mix(x, y, borne((t - a) / (b - a))); };
+const tA = h => { const v = deH(h), i = suivant(v, 1), [a, x] = HL[i], [b, y] = HL[i + 1]; return mix(a, b, (v - x) / (y - x)); };
+const heureL = t => { const m = Math.floor(minute(t) + .001); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+const saut = t => SAUTS.find(([a, b]) => t > a && t < b);
+// pendant un saut, les trains ne filent pas : ils s'effacent, puis ceux de l'heure suivante apparaissent
+function minuteTrains(t) { const s = saut(t); if (!s) return [minute(t), Math.max(1 - t / .8, (t - DUREE_L + .8) / .8, 0)]; const [a, b] = s, c = (a + b) / 2; return t < c ? [minute(a) + (t - a) * CADENCE, borne((t - a) / .7)] : [minute(b) - (b - t) * CADENCE, borne((b - t) / .7)]; }
 
 // ---------- le réseau (repère du texte : 1408 x 784) ----------
-const TEINTE = { A: '#D8705C', B: '#4E8FC4', C: '#E3B324', D: '#4F9A6B', E: '#A678BE' };
-// nom : [x, y, texte dx, dy, alignement, bonhomme dx, dy]
-const HAUTN = [0, -78, 'center'], BASN = [0, 31, 'center'], DROITE = [20, 6, 'left'], GAUCHE = [-20, 6, 'right'];
+const TEINTE = { A: '#D8705C', B: '#4E8FC4' };
+// nom : [x, y, texte dx, dy, alignement]
+const HAUTN = [0, -19, 'center'], BASN = [0, 31, 'center'];
 const ARRETS = {
-  'Cergy': [90, 221, ...BASN], 'Poissy': [90, 341, ...BASN], 'Nanterre': [330, 330, 0, 40, 'center'], 'La Défense': [440, 330, 0, 40, 'center'], 'Saint-Lazare': [560, 330, -4, 42, 'center'],
-  'Châtelet': [700, 370, 24, -6, 'left'], 'Gare de Lyon': [800, 430, 22, 24, 'left'], 'Vincennes': [940, 419, -16, -12, 'right'], 'Val de Fontenay': [990, 380, 24, 5, 'left'], 'Boissy': [1130, 500, ...BASN], 'Marne-la-Vallée': [1290, 300, ...BASN],
-  'Saint-Rémy': [190, 560, ...BASN], 'Gif': [330, 560, ...BASN], 'Massy': [470, 560, ...BASN], 'Saint-Michel': [650, 450, 22, 30, 'left'], 'Gare du Nord': [700, 260, 24, 26, 'left'], 'Aulnay': [880, 170, ...BASN], 'Aéroport CDG': [1080, 80, ...BASN], 'Mitry': [1080, 170, ...BASN],
-  'Pontoise': [170, 95, ...BASN], 'Montigny': [310, 95, ...BASN], 'Versailles': [320, 450, ...BASN], 'Juvisy': [800, 600, -26, -2, 'right'], 'Brétigny': [690, 645, 0, 31, 'center'], 'Dourdan': [520, 645, -22, 6, 'right'], 'Étampes': [520, 718, -22, 6, 'right'],
-  'Creil': [711, 40, 22, 4, 'left'], 'Orry': [711, 130, 22, 4, 'left'], 'Corbeil': [900, 680, 14, 30, 'left'], 'Malesherbes': [900, 752, 22, 6, 'left'], 'Melun': [1085, 625, 0, 31, 'center'],
-  'Villiers': [1165, 410, ...BASN], 'Tournan': [1290, 410, ...BASN],
+  'Saint-Rémy': [76, 560, ...BASN], 'Gif': [180, 560, ...BASN], 'Orsay': [270, 560, ...BASN], 'Massy': [385, 560, ...BASN], 'Antony': [482, 560, ...BASN], 'Bourg-la-Reine': [595, 560, 10, 31, 'center'], 'Robinson': [476, 640, ...BASN],
+  'Cité Universitaire': [706, 505, 20, 14, 'left'], 'Denfert': [760, 440, 22, 6, 'left'], 'Saint-Michel': [760, 380, 22, 6, 'left'], 'Châtelet': [760, 316, 24, -10, 'left'], 'Gare du Nord': [760, 226, 22, 8, 'left'],
+  'La Plaine': [846, 160, ...HAUTN], 'La Courneuve': [912, 160, ...BASN], 'Le Bourget': [976, 160, ...HAUTN], 'Drancy': [1036, 160, ...BASN], 'Aulnay': [1118, 160, ...BASN], 'Aéroport CDG': [1322, 92, ...BASN], 'Mitry': [1322, 228, ...BASN],
 };
-const PLUSIEURS = { 'Nanterre': 1, 'La Défense': 1, 'Saint-Lazare': 1, 'Châtelet': 2, 'Gare du Nord': 2, 'Gare de Lyon': 3 }; // 1 : pastille verticale, 2 : horizontale, 3 : en biais
-// tronçons par ligne : [de, à, points] ; les noms absents d'ARRETS sont des bifurcations ou des limites d'incident, non affichées
-const RESEAU = {
-  A: [['Cergy', 'Maisons', [[90, 221], [210, 341]]], ['Poissy', 'Maisons', [[90, 341], [210, 341]]], ['Maisons', 'Nanterre', [[210, 341], [330, 341]]], ['Nanterre', 'La Défense', [[330, 341], [440, 341]]], ['La Défense', 'Saint-Lazare', [[440, 341], [560, 341]]], ['Saint-Lazare', 'Châtelet', [[560, 341], [589, 370], [700, 370]]], ['Châtelet', 'Gare de Lyon', [[700, 370], [751, 370], [800, 419]]], ['Gare de Lyon', 'Vincennes', [[800, 419], [940, 419]]],
-    ['Vincennes', 'Val de Fontenay', [[940, 419], [951, 419], [990, 380]]], ['Val de Fontenay', 'Marne-la-Vallée', [[990, 380], [1070, 300], [1290, 300]]], ['Vincennes', 'F1', [[940, 419], [965, 444]]], ['F1', 'F2', [[965, 444], [1021, 500], [1070, 500]]], ['F2', 'Boissy', [[1070, 500], [1130, 500]]]],
-  B: [['Saint-Rémy', 'Gif', [[190, 560], [330, 560]]], ['Gif', 'Massy', [[330, 560], [470, 560]]], ['Massy', 'Saint-Michel', [[470, 560], [570, 560], [650, 480], [650, 450]]], ['Saint-Michel', 'Châtelet', [[650, 450], [689, 411], [689, 370]]], ['Châtelet', 'Gare du Nord', [[689, 370], [689, 260]]], ['Gare du Nord', 'Aulnay', [[689, 260], [689, 235], [754, 170], [880, 170]]], ['Aulnay', 'BB', [[880, 170], [950, 170]]], ['BB', 'Mitry', [[950, 170], [1080, 170]]], ['BB', 'Aéroport CDG', [[950, 170], [1040, 80], [1080, 80]]]],
-  C: [['Pontoise', 'Montigny', [[170, 95], [310, 95]]], ['Montigny', 'Ermont', [[310, 95], [380, 95]]], ['Ermont', 'BC', [[380, 95], [500, 215], [500, 400], [550, 450]]], ['Versailles', 'BC', [[320, 450], [550, 450]]], ['BC', 'Saint-Michel', [[550, 450], [650, 450]]], ['Saint-Michel', 'Choisy', [[650, 450], [720, 450], [789, 519], [789, 545]]], ['Choisy', 'Juvisy', [[789, 545], [789, 600]]], ['Juvisy', 'Brétigny', [[789, 600], [744, 645], [690, 645]]], ['Brétigny', 'Dourdan', [[690, 645], [520, 645]]], ['Brétigny', 'Étampes', [[690, 645], [617, 718], [520, 718]]]],
-  D: [['Creil', 'Orry', [[711, 40], [711, 130]]], ['Orry', 'Gare du Nord', [[711, 130], [711, 260]]], ['Gare du Nord', 'Châtelet', [[711, 260], [711, 370]]], ['Châtelet', 'Gare de Lyon', [[711, 370], [782, 441], [800, 441]]], ['Gare de Lyon', 'BD', [[800, 441], [850, 491], [850, 510]]], ['BD', 'Juvisy', [[850, 510], [850, 561], [811, 600]]], ['BD', 'Melun', [[850, 510], [965, 625], [1085, 625]]], ['Juvisy', 'Corbeil', [[811, 600], [811, 605], [886, 680], [900, 680]]], ['Corbeil', 'Melun', [[900, 680], [1030, 680], [1085, 625]]], ['Corbeil', 'Malesherbes', [[900, 680], [900, 752]]]],
-  E: [['Nanterre', 'La Défense', [[330, 319], [440, 319]]], ['La Défense', 'Saint-Lazare', [[440, 319], [560, 319]]], ['Saint-Lazare', 'Gare du Nord', [[560, 319], [620, 319], [679, 260], [700, 260]]], ['Gare du Nord', 'Val de Fontenay', [[700, 260], [870, 260], [990, 380]]], ['Val de Fontenay', 'Nogent', [[990, 380], [1020, 410], [1065, 410]]], ['Nogent', 'Villiers', [[1065, 410], [1165, 410]]], ['Villiers', 'Tournan', [[1165, 410], [1290, 410]]]],
-};
+const PLUSIEURS = { 'Châtelet': 2 }; // 2 : pastille horizontale
+// tronçons : [de, à, points] ; BB est la bifurcation d'Aulnay, non affichée
+const RESEAU = { B: [['Saint-Rémy', 'Gif', [[76, 560], [180, 560]]], ['Gif', 'Orsay', [[180, 560], [270, 560]]], ['Orsay', 'Massy', [[270, 560], [385, 560]]], ['Massy', 'Antony', [[385, 560], [482, 560]]], ['Antony', 'Bourg-la-Reine', [[482, 560], [595, 560]]],
+  ['Robinson', 'Bourg-la-Reine', [[476, 640], [500, 640], [580, 560], [595, 560]]], ['Bourg-la-Reine', 'Cité Universitaire', [[595, 560], [651, 560], [706, 505]]], ['Cité Universitaire', 'Denfert', [[706, 505], [760, 451], [760, 440]]], ['Denfert', 'Saint-Michel', [[760, 440], [760, 380]]], ['Saint-Michel', 'Châtelet', [[760, 380], [760, 316]]], ['Châtelet', 'Gare du Nord', [[760, 316], [760, 226]]],
+  ['Gare du Nord', 'La Plaine', [[760, 226], [760, 213], [813, 160], [846, 160]]], ['La Plaine', 'La Courneuve', [[846, 160], [912, 160]]], ['La Courneuve', 'Le Bourget', [[912, 160], [976, 160]]], ['Le Bourget', 'Drancy', [[976, 160], [1036, 160]]], ['Drancy', 'Aulnay', [[1036, 160], [1118, 160]]],
+  ['Aulnay', 'BB', [[1118, 160], [1146, 160]]], ['BB', 'Aéroport CDG', [[1146, 160], [1214, 92], [1322, 92]]], ['BB', 'Mitry', [[1146, 160], [1214, 228], [1322, 228]]]] };
+// le RER A, pas encore branché : un tracé au crayon, sans trains
+const CHANTIER = [[[120, 200], [236, 316]], [[120, 316], [760, 316], [800, 316], [862, 378], [960, 378]], [[960, 378], [1038, 300], [1322, 300]], [[960, 378], [1020, 438], [1100, 438]]];
 const ecart = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 function arrondi(P, r = 16) { const o = [P[0]]; for (let i = 1; i < P.length - 1; i++) { const a = P[i - 1], b = P[i], c = P[i + 1], u = Math.min(r, ecart(a, b) / 2), v = Math.min(r, ecart(b, c) / 2), p = [mix(b[0], a[0], u / ecart(a, b)), mix(b[1], a[1], u / ecart(a, b))], q = [mix(b[0], c[0], v / ecart(b, c)), mix(b[1], c[1], v / ecart(b, c))]; for (let k = 0; k <= 5; k++) { const w = k / 5; o.push([(1 - w) ** 2 * p[0] + 2 * w * (1 - w) * b[0] + w * w * q[0], (1 - w) ** 2 * p[1] + 2 * w * (1 - w) * b[1] + w * w * q[1]]); } } o.push(P.at(-1)); return o; }
 const TRONCONS = []; for (const l in RESEAU) for (const [a, b, p] of RESEAU[l]) TRONCONS.push({ l, a, b, p: arrondi(p), id: `${l}:${a}>${b}` });
 const troncon = (l, a, b) => TRONCONS.find(z => z.l === l && ((z.a === a && z.b === b) || (z.a === b && z.b === a)));
 function suite(l, noms) { return noms.slice(1).map((n, i) => { const z = troncon(l, noms[i], n); if (!z) throw Error(`tronçon absent : ${l} ${noms[i]} ${n}`); return z; }); }
 
-// ---------- les vrais incidents ----------
-// heures de publication des messages, puis de leur remplacement ou de leur retrait
+// ---------- les vrais incidents : heures de publication des messages, puis de leur remplacement ou de leur retrait ----------
+const CENTRE_B = ['Bourg-la-Reine', 'Cité Universitaire', 'Denfert', 'Saint-Michel', 'Châtelet', 'Gare du Nord', 'La Plaine', 'La Courneuve', 'Le Bourget', 'Drancy', 'Aulnay'];
 const INCIDENTS = [
-  ['A', 'gene', '4:30', '5:35', [['Cergy', 'Maisons'], ['Poissy', 'Maisons']]], ['A', 'gene', '5:35', '12:36', 'tout'],
-  ['A', 'coupe', '5:49', '6:25', [['Cergy', 'Maisons']], 'coupé vers Cergy'], ['A', 'coupe', '6:25', '8:57', [['Cergy', 'Maisons', 'Nanterre'], ['Poissy', 'Maisons']], 'coupé à l’ouest de Nanterre'], ['A', 'coupe', '6:06', '10:34', [['F1', 'F2']], 'coupé vers Boissy'],
-  ['B', 'gene', '7:32', '9:02', [['Saint-Rémy', 'Gif']]], ['B', 'gene', '9:15', '9:30', [['Saint-Rémy', 'Gif', 'Massy', 'Saint-Michel', 'Châtelet', 'Gare du Nord']]], ['B', 'coupe', '10:29', '11:14', [['Saint-Rémy', 'Gif']], 'coupé vers Saint-Rémy'],
-  ['C', 'gene', '4:30', '5:42', [['Dourdan', 'Brétigny']]], ['C', 'gene', '5:42', '7:06', [['Dourdan', 'Brétigny', 'Juvisy', 'Choisy', 'Saint-Michel', 'BC']]], ['C', 'coupe', '5:42', '6:51', [['Dourdan', 'Brétigny']], 'coupé vers Dourdan'],
-  ['C', 'coupe', '5:33', '6:45', [['Pontoise', 'Montigny', 'Ermont']], 'coupé vers Pontoise'], ['C', 'coupe', '6:45', '7:42', [['Pontoise', 'Montigny']], 'coupé vers Pontoise'], ['C', 'gene', '6:45', '9:00', [['Pontoise', 'Montigny', 'Ermont', 'BC', 'Saint-Michel', 'Choisy']]],
-  ['D', 'coupe', '4:30', '12:46', [['Corbeil', 'Melun']], 'coupé entre Corbeil et Melun'], ['D', 'coupe', '4:30', '11:34', [['Corbeil', 'Malesherbes']], 'coupé au sud de Corbeil'], ['D', 'gene', '11:34', '12:46', [['Juvisy', 'Corbeil', 'Malesherbes']]],
-  ['D', 'gene', '6:25', '8:19', [['Orry', 'Gare du Nord', 'Châtelet', 'Gare de Lyon']]], ['D', 'coupe', '6:37', '6:49', [['Creil', 'Orry']], 'coupé vers Creil et Corbeil'], ['D', 'gene', '8:19', '11:26', [['Gare de Lyon', 'BD', 'Juvisy', 'Corbeil']]],
-  ['E', 'gene', '5:12', '11:32', 'tout'], ['E', 'coupe', '5:44', '6:11', [['Nogent', 'Villiers', 'Tournan']], 'coupé vers Tournan'], ['E', 'coupe', '6:11', '8:13', [['Villiers', 'Tournan']], 'coupé vers Tournan'],
-].map(([l, type, a, b, ou, dit]) => ({ l, type, a: aT(a), b: aT(b), dit, z: new Set((ou === 'tout' ? TRONCONS.filter(z => z.l === l) : ou.flatMap(n => suite(l, n))).map(z => z.id)) }));
-const enCours = t => INCIDENTS.filter(i => t >= i.a && t < i.b);
-const etatTroncon = (id, t) => { let e = ''; for (const i of INCIDENTS) if (t >= i.a && t < i.b && i.z.has(id)) { if (i.type === 'coupe') return 'coupe'; e = 'gene'; } return e; };
-const etatPlan = t => { let c = ''; INCIDENTS.forEach((i, n) => { if (t >= i.a && t < i.b) c += n + ','; }); return c; };
-const etatLigneL = (l, t) => { const L = enCours(t).filter(i => i.l === l), c = L.filter(i => i.type === 'coupe'); if (c.length) return [2, l === 'A' && c.length > 1 ? 'coupé à l’ouest et vers Boissy' : l === 'D' && c.length > 2 ? 'coupé vers Creil et au sud' : l === 'D' && c.length > 1 ? 'coupé au sud de Corbeil' : l === 'C' && c.length > 1 ? 'coupé vers Pontoise et Dourdan' : c[0].dit]; return L.length ? [1, 'perturbé'] : [0, 'aucune perturbation']; };
+  ['gene', '7:36', '8:22', 'tout', 'trafic perturbé', 'équipes techniques à Port-Royal'],
+  ['gene', '8:22', '10:08', 'tout', 'trafic perturbé', 'malaise voyageur au Bourget'],
+  ['coupe', '16:30', '16:38', [CENTRE_B.slice(6)], 'trafic interrompu', 'signalisation à La Courneuve'],
+  ['coupe', '16:38', '17:06', [CENTRE_B.slice(5)], 'trafic interrompu', 'signalisation à La Courneuve'],
+  ['gene', '16:30', '17:06', 'tout', '', ''],
+  ['gene', '17:06', '17:20', 'tout', 'trafic perturbé', 'signalisation à La Courneuve'],
+  ['gene', '17:20', '19:32', 'tout', 'trafic très perturbé', 'signalisation à La Courneuve'],
+  ['gene', '19:32', '21:06', 'tout', 'trafic perturbé', 'signalisation à La Courneuve'],
+  ['gene', '23:06', '23:58', [['Robinson', 'Bourg-la-Reine']], 'perturbé vers Robinson', 'train en panne à Bourg-la-Reine'],
+].map(([type, a, b, ou, dit, cause]) => ({ type, a: deH(a), b: deH(b), dit, cause, z: new Set((ou === 'tout' ? TRONCONS : ou.flatMap(n => suite('B', n))).map(z => z.id)) }));
+const enCours = t => { const m = minute(t); return INCIDENTS.filter(i => m >= i.a && m < i.b); };
+const etatTroncon = (id, t) => { let e = ''; for (const i of enCours(t)) if (i.z.has(id)) { if (i.type === 'coupe') return 'coupe'; e = 'gene'; } return e; };
+const etatPlan = t => enCours(t).map(i => INCIDENTS.indexOf(i)).join();
+const etatLigneL = t => { const i = enCours(t)[0]; return i ? [i.type === 'coupe' ? ROUGE : JAUNE_GENE, i.dit, i.cause] : [VERT, 'trafic normal', '']; };
 const etatGare = (n, t) => { let m = 0; for (const z of TRONCONS) if (z.a === n || z.b === n) { const e = etatTroncon(z.id, t); if (e === 'coupe') return 2; if (e) m = 1; } return m; };
-// arbres tombés : seulement là où un message de la matinée en parle
-const ARBRES = [{ x: 210, y: 341, a: aT('6:25'), b: aT('8:57') }, { x: 1006, y: 487, a: aT('6:06'), b: aT('10:34') }];
 
-// ---------- trains : ils avancent d'une gare à l'autre, et font demi-tour devant une coupure ----------
-const PARCOURS = [['A', 'Cergy', 'Maisons', 'Nanterre', 'La Défense', 'Saint-Lazare', 'Châtelet', 'Gare de Lyon', 'Vincennes', 'Val de Fontenay', 'Marne-la-Vallée'], ['A', 'Poissy', 'Maisons', 'Nanterre', 'La Défense', 'Saint-Lazare', 'Châtelet', 'Gare de Lyon', 'Vincennes', 'F1', 'F2', 'Boissy'],
-  ['B', 'Saint-Rémy', 'Gif', 'Massy', 'Saint-Michel', 'Châtelet', 'Gare du Nord', 'Aulnay', 'BB', 'Aéroport CDG'], ['B', 'Massy', 'Saint-Michel', 'Châtelet', 'Gare du Nord', 'Aulnay', 'BB', 'Mitry'],
-  ['C', 'Pontoise', 'Montigny', 'Ermont', 'BC', 'Saint-Michel', 'Choisy', 'Juvisy', 'Brétigny', 'Étampes'], ['C', 'Versailles', 'BC', 'Saint-Michel', 'Choisy', 'Juvisy', 'Brétigny', 'Dourdan'],
-  ['D', 'Creil', 'Orry', 'Gare du Nord', 'Châtelet', 'Gare de Lyon', 'BD', 'Melun'], ['D', 'Orry', 'Gare du Nord', 'Châtelet', 'Gare de Lyon', 'BD', 'Juvisy', 'Corbeil'], ['D', 'Corbeil', 'Malesherbes'], ['D', 'Melun', 'Corbeil'],
-  ['E', 'Nanterre', 'La Défense', 'Saint-Lazare', 'Gare du Nord', 'Val de Fontenay', 'Nogent', 'Villiers', 'Tournan']].map(([l, ...noms]) => {
-    const P = [], bornes = [0], ids = []; let L = 0; suite(l, noms).forEach((z, i) => { const p = z.a === noms[i] ? z.p : z.p.slice().reverse(); p.forEach((q, j) => { if (!j && P.length) return; if (P.length) L += ecart(P.at(-1), q); P.push([...q, L]); }); bornes.push(L); ids.push(z.id); });
-    return { l, noms, P, L, bornes, ids, gares: noms.map((n, i) => ARRETS[n] ? bornes[i] : -1).filter(s => s >= 0) }; });
+// ---------- trains : les 542 trajets prévus ce jour-là, retrouvés de départ en départ ----------
+// un trajet : itinéraire, première gare, sens, minute de départ, puis minutes de gare en gare (seulement ceux des moments montrés)
+const PARCOURS = [['Saint-Rémy', 'Gif', 'Orsay', 'Massy', 'Antony'], ['Robinson']].flatMap(d => ['Aéroport CDG', 'Mitry'].map(f => [...d, ...CENTRE_B, 'BB', f])).map(noms => {
+  const P = [], bornes = [0]; let L = 0; suite('B', noms).forEach((z, i) => { const p = z.a === noms[i] ? z.p : z.p.slice().reverse(); p.forEach((q, j) => { if (!j && P.length) return; if (P.length) L += ecart(P.at(-1), q); P.push([...q, L]); }); bornes.push(L); });
+  return { l: 'B', noms, P, L, gares: noms.map((n, i) => bornes[i]).filter((_, i) => noms[i] !== 'BB') }; });
 function pointSur(R, s) { const P = R.P; let i = 0; const u = borne(s, 0, R.L); while (i < P.length - 2 && u > P[i + 1][2]) i++; const a = P[i], b = P[i + 1], n = (b[2] - a[2]) || 1, dx = (b[0] - a[0]) / n, dy = (b[1] - a[1]) / n; return [a[0] + dx * (s - a[2]), a[1] + dy * (s - a[2]), dx, dy]; }
-const VOIE = 5, VOIT = 15, FLOTTE = [[0, .02, 1], [0, .36, 1], [0, .62, -1], [0, .97, -1], [1, .03, 1], [1, .5, 1], [1, .8, -1], [2, .02, 1], [2, .4, 1], [2, .72, -1], [3, .98, -1], [3, .25, 1], [4, .03, 1], [4, .5, 1], [4, .96, -1], [5, .02, 1], [5, .92, -1], [6, .03, 1], [6, .72, 1], [6, .97, -1], [7, .4, -1], [7, .75, 1], [8, 1, -1], [10, .02, 1], [10, .33, 1], [10, .62, -1], [10, .9, -1]];
-const PAS = .1; let MOUV = null;
+const VOIE = 5, VOIT = 15;
 const voitures = (R, s, lat, n) => Array.from({ length: n }, (_, i) => { const u = s + (i - (n - 1) / 2) * VOIT, a = pointSur(R, u - 5), b = pointSur(R, u + 5), m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, dx = (b[0] - a[0]) / m, dy = (b[1] - a[1]) / m; return [(a[0] + b[0]) / 2 - dy * lat, (a[1] + b[1]) / 2 + dx * lat, dx, dy]; });
-function simuleTrains() {
-  const T = FLOTTE.map(([r, k, d], i) => { const R = PARCOURS[r], s = R.gares.reduce((a, b) => Math.abs(b - k * R.L) < Math.abs(a - k * R.L) ? b : a); return { i, R, s, d, lat: d * VOIE, v: 0, arret: 1 + alea(i) * 2, pos: null, attend: -1, cede: 0 }; });
-  const traces = T.map(() => []), caisses = o => o.pos ??= voitures(o.R, o.s, o.lat, 3);
-  const libre = (o, s, d, lat, t) => { // rien devant sur ma voie, ni en travers à un croisement ?
-    const pts = [18, 30, 42].map(e => { const p = pointSur(o.R, borne(s + d * e, 0, o.R.L)); return [p[0] - p[3] * lat, p[1] + p[2] * lat, p[2] * d, p[3] * d]; });
-    for (const q of T) { if (q === o || (q.attend === o.i && o.i < q.i) || (q.R.l !== o.R.l && o.cede > 1.5)) continue; for (const c of caisses(q)) for (const p of pts) if (Math.abs(c[0] - p[0]) < 20 && Math.abs(c[1] - p[1]) < 20 && Math.hypot(c[0] - p[0], c[1] - p[1]) < (q.R.l === o.R.l ? 9 : 13)) { o.attend = q.i; if (q.R.l !== o.R.l) o.cede += PAS; return false; } } o.attend = -1; o.cede = o.cede > 1.5 ? o.cede - .03 : 0; return true; };
-  // le prochain embranchement devant un train : [nom, distance, tronçon d'arrivée, tronçon de sortie]
-  const jonction = o => { const R = o.R; let m = null; for (let i = 1; i < R.noms.length - 1; i++) { const e = (R.bornes[i] - o.s) * o.d; if (e > .01 && e < 70 && (!m || e < m[1])) m = [R.noms[i], e, R.ids[o.d > 0 ? i - 1 : i], R.ids[o.d > 0 ? i : i - 1]]; } return m; };
-  // deux trains qui arrivent de branches différentes vers la même voie : le plus proche passe
-  const priorite = o => { const a = jonction(o); return !a || !T.some(q => { if (q === o || q.R.l !== o.R.l) return false; const b = jonction(q); return b && b[0] === a[0] && b[2] !== a[2] && b[3] === a[3] && (b[1] < a[1] - .01 || (Math.abs(b[1] - a[1]) <= .01 && q.i < o.i)); }); };
-  for (let n = -250; n < DUREE_L / PAS + 1; n++) { const t = n * PAS, T0 = Math.max(0, t);
-    for (const o of T) { const R = o.R; let bouge = 0;
-      if (Math.abs(o.lat - o.d * VOIE) > .01) { o.lat += Math.sign(o.d * VOIE - o.lat) * Math.min(.8, Math.abs(o.d * VOIE - o.lat)); }
-      const g = R.gares.findIndex(s => Math.abs(s - o.s) < .01);
-      const k = R.bornes.findIndex((b, i) => i < R.ids.length && (o.d > 0 ? o.s >= b - .01 && o.s < R.bornes[i + 1] - .01 : o.s > b + .01 && o.s <= R.bornes[i + 1] + .01)); // tronçon devant soi
-      const ici = k < 0 ? '' : etatTroncon(R.ids[k], T0);
-      if (g >= 0 && o.arret > 0) { o.arret -= PAS; }
-      else if (g >= 0) { const suivante = R.gares[g + o.d]; let ferme = suivante === undefined; if (!ferme) for (let i = 0; i < R.ids.length; i++) { const a = Math.min(o.s, suivante), b = Math.max(o.s, suivante); if (R.bornes[i] >= a - .01 && R.bornes[i + 1] <= b + .01 && etatTroncon(R.ids[i], T0) === 'coupe') ferme = true; }
-        if (ferme) { const autre = R.gares[g - o.d]; let aussi = autre === undefined; if (!aussi) for (let i = 0; i < R.ids.length; i++) { const a = Math.min(o.s, autre), b = Math.max(o.s, autre); if (R.bornes[i] >= a - .01 && R.bornes[i + 1] <= b + .01 && etatTroncon(R.ids[i], T0) === 'coupe') aussi = true; }
-          if (!aussi) { const p = pointSur(R, o.s), y = [p[0] + p[3] * o.d * VOIE, p[1] - p[2] * o.d * VOIE]; if (!T.some(q => q !== o && caisses(q).some(c => ecart(c, y) < 36 && Math.abs((c[0] - y[0]) * p[3] - (c[1] - y[1]) * p[2]) < 7))) { o.d = -o.d; o.arret = 1.2; } } }
-        else if (priorite(o) && libre(o, o.s, o.d, o.d * VOIE)) bouge = 1; }
-      else if (ici !== 'coupe' && priorite(o) && libre(o, o.s, o.d, o.d * VOIE)) { bouge = 1; const lim = o.d > 0 ? R.bornes[k + 1] : R.bornes[k]; if (Math.abs(lim - o.s) < 34 && R.ids[k + o.d] && !R.gares.some(s => Math.abs(s - lim) < .01) && etatTroncon(R.ids[k + o.d], T0) === 'coupe') bouge = 0; }
-      const max = ici === 'gene' ? 34 : 58; o.v = bouge ? Math.min(max, o.v + 9) : 0;
-      if (o.v) { const but = R.gares.filter(s => (s - o.s) * o.d > .01).reduce((a, b) => Math.abs(b - o.s) < Math.abs(a - o.s) ? b : a, 1e9), reste = Math.abs(but - o.s), e = Math.min(o.v * PAS, reste, Math.max(.5, reste * .16)); o.s = reste - e < .02 ? but : o.s + o.d * e; if (o.s === but) { o.v = 0; o.arret = ici === 'gene' ? 1.5 : .9; } o.pos = null; }
-      if (Math.abs(o.lat - o.d * VOIE) > .01) o.pos = null;
-      if (n >= 0) traces[o.i].push([o.s, o.lat, o.d, ici === 'coupe' ? 1 : 0]); } }
-  return traces;
+const TRAJETS_B = '1 0 1 365 7 6 11 5 4 10 3 6 2 4 5 2 3 3 5 12/0 0 1 377 7 6 11 5 4 10 3 6 2 4 5 2 3 3 5/1 0 1 383 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 395 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 407 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 419 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 431 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 443 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 455 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 467 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 479 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 491 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 503 7 6 10 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 518 7 6 12 8 6 10 3 5 3 4 5 2 3 3 5 12/0 0 1 531 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 546 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 666 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 681 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 696 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 711 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 726 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 741 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 756 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 771 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 891 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 19/0 0 1 906 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 17/0 0 1 921 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 20/0 0 1 936 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 17/1 0 1 949 7 6 12 5 7 10 3 5 3 4 5 2 3 3 5 12/0 0 1 966 7 6 11 5 6 10 3 5 3 4 5 2 3 3 5 17/1 0 1 979 7 6 12 5 7 10 3 5 3 4 5 2 3 3 5 12/1 0 1 991 7 6 12 5 7 10 3 5 3 4 5 2 3 3 5 12/1 0 1 1001 7 6 12 8 6 10 3 5 3 4 5 2 3 3 5 12/1 0 1 1015 7 6 8 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 1027 7 6 8 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 1039 7 6 8 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 1051 7 6 8 5 5 10 3 5 3 4 5 2 3 3 5 12/1 0 1 1063 7 6 8 5 5 10 3 5 3 4 5 2 3 3 5 12/0 0 1 1203 7 6 11 7 5 6 3 6 2 4 5 2 3 3 5 16/0 0 1 1221 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 1236 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 1251 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 1266 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 1281 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 1296 7 6 11 5 4 6 3 6 2 4 5 2 3 3 5 16/0 0 1 1353 6 7 11 7 5 6 3 6 2/0 0 1 1383 6 7 11 7 5 6 3 6 2/0 0 1 1420 6 6 11 8 5 6 2 6 2/0 2 1 402 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 414 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 426 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 438 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 450 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 462 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 474 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 486 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 498 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 510 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 522 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 1020 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 1032 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 1044 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 1056 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 2 1 1068 11 7 5 10 3 5 3 4 5 2 3 3 5 17/0 3 1 381 8 6 10 3 6 2 4 5 2 3 3 5 17/0 3 1 393 8 6 10 3 6 2 4 5 2 3 3 5 17/0 3 1 408 8 6 10 3 6 2 4 5 2 3 3 5/0 3 1 421 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 433 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 445 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 457 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 469 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 481 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 493 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 505 7 6 10 3 5 3 4 5 2 3 3 5/0 3 1 517 7 6 10 3 5 3 4 5 2 3 3 5/1 3 1 529 7 6 10 3 5 3 4 5 2 3 3 5 12/0 3 1 559 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 679 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 694 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 709 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 724 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 739 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 754 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 769 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 919 8 5 10 3 6 2 4 4 2 2 3 4 17/0 3 1 934 8 5 10 3 6 2 4 4 2 2 3 4 14/0 3 1 949 8 5 10 3 6 2 4 4 2 2 3 4 17/0 3 1 963 8 6 10 3 5 3 4 5 2 3 3 5 17/1 3 1 978 8 6 10 3 5 3 4 5 2 3 3 5 12/0 3 1 993 8 6 10 3 5 3 4 5 2 3 3 5 17/0 3 1 1005 8 6 10 3 5 3 4 5 2 3 3 5 17/0 3 1 1017 8 6 10 3 5 3 4 5 2 3 3 5 17/1 3 1 1039 7 6 10 3 5 3 4 5 2 3 3 5 12/1 3 1 1051 7 6 10 3 5 3 4 5 2 3 3 5 12/1 3 1 1063 7 6 10 3 5 3 4 5 2 3 3 5 12/0 3 1 1234 8 5 10 3 6 2 4 4 2 2 3 4/0 3 1 1249 8 5 10 3 6 2 4 4 2 2 3 4/0 3 1 1264 8 5 10 3 6 2 4 4 2 2 3 4/0 3 1 1279 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 1294 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 1309 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 1324 8 5 10 3 6 2 4 4 2 2 3 4 15/0 3 1 1331 8 5 6 3 6 2 4 5 2 3 3 5 16/0 3 1 1361 8 5 6 3 6 2/0 3 1 1391 8 5 6 3 6 2/0 3 1 1421 8 7 10 3 6 2/2 0 1 383 6 10 3 6 2 4 5 2 3 3 5 17/2 0 1 412 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 424 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 436 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 448 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 460 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 472 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 484 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 496 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 508 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 520 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 532 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 544 7 10 3 5 3 4 5 2 3 3 5 17/3 0 1 680 6 10 3 6 2 4 5 2 3 3 5 13/3 0 1 695 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 710 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 725 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 740 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 755 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 770 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 920 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 935 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 950 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 965 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 979 5 6 3 5 3 4 5 2 3 3 5 12/2 0 1 994 5 6 3 6 2 4 5 2 3 3 5 17/3 0 1 1009 5 6 3 5 3 4 5 2 3 3 5 12/3 0 1 1021 5 6 3 5 3 4 5 2 3 3 5 12/2 0 1 1030 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 1042 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 1054 7 10 3 5 3 4 5 2 3 3 5 17/2 0 1 1066 7 10 3 5 3 4 5 2 3 3 5 17/3 0 1 1235 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 1250 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 1265 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 1280 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 1295 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 1310 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 1325 6 10 3 6 2 4 5 2 3 3 5 12/3 0 1 1340 6 10 3 6 2 4 5 2 3 3 5 12/2 0 1 1355 6 10 3 6 2/2 0 1 1370 6 10 3 6 2/2 0 1 1385 6 10 3 6 2/2 0 1 1400 6 10 3 6 2/2 0 1 1415 6 10 3 6 2/0 6 1 993 3 5 3 4 5 2 3 3 5 17/0 6 1 999 3 5 3 4 5 2 3 3 5 17/1 6 1 1008 3 5 3 4 5 2 3 3 5 12/1 6 1 1014 3 5 3 4 5 2 3 3 5 12/0 6 1 1023 3 5 3 4 5 2 3 3 5 17/0 6 1 1035 3 5 3 4 5 2 3 3 5 17/1 6 1 1044 3 5 3 4 5 2 3 3 5 12/0 7 1 426 5 3 4 5 2 3 3 5 17/0 7 1 986 6 3 4 5 2 2 3 5 15/0 16 -1 375 21 5 3 3 3 6 3 3 6 2 10 6 8 13 5 7/0 16 -1 384 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 390 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 396 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 402 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 408 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 414 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 420 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 426 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 432 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 438 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 444 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 450 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 456 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 462 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 468 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 474 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 480 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 486 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 492 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 498 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 510 15 5 3 3 3 6 3 3 5 3/0 16 -1 516 15 5 3 3 3 6 3 3 5 3/0 16 -1 522 21 5 3 3 3 6 3 3 5 3 10 5 8/0 16 -1 528 18 5 3 3 3 6 3 3 5 3/0 16 -1 534 21 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 540 19 5 3 2 3 6 3 3 5 3 9 6 8/0 16 -1 546 24 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 558 18 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 659 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 674 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 681 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 689 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 696 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 704 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 710 14 5 3 2 3 6 3 3 5 3 9 6 8/0 16 -1 719 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 726 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 734 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 741 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 749 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 756 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 764 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 771 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 899 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 914 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 921 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 929 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 936 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 944 16 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/0 16 -1 951 15 4 3 2 3 5 3 3 5 3 9 6 7 13 5 8/0 16 -1 959 16 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 965 16 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 971 16 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 977 16 5 3 3 3 6 3 3 5 3 10 6/2 12 -1 984 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 990 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 996 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 1002 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 1008 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 1014 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 1020 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 1026 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 1032 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 1038 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 1044 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 1050 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 1056 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 1062 21 5 3 3 3 6 3 3 5 3 10 5 8 13/2 12 -1 1068 21 5 3 3 3 6 3 3 5 3 10 6/0 16 -1 1074 21 5 3 3 3 6 3 3 5 3 10 5 8 13/0 16 -1 1194 21 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1206 24 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1218 18 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1224 21 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1230 21 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1236 24 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1248 18 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1254 21 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1266 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1274 16 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1281 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1289 16 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1296 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1304 16 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1311 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1319 16 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 16 -1 1326 15 4 3 2 3 5 3 3 5 3 9 6 8/0 16 -1 1334 16 5 3 3 3 6 3 3 5 3 6 5 8 10 6 7/0 16 -1 1341 15 4 3 2 3 5 3 3 5/0 16 -1 1349 16 5 3 3 3 6 3 3 5 3 6 5 8 10 6 7/0 16 -1 1369 17 4 3 4 2 6/0 15 -1 537 5 3 3 3 6 3 3 5 3/0 15 -1 999 5 3 3 3 6 3 3 5 3 10 5 8 13/1 16 -1 380 13 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/3 12 -1 389 13 5 3 3 3 6 3 3 5 3 9 6/1 16 -1 395 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 401 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 407 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 413 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 419 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 425 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 431 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 437 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 443 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 449 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 455 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 461 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 467 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 473 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 479 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 485 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 491 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 497 13 5 3 3 3 6 3 3 5 3 10 5 7 8 6 7/1 16 -1 503 13 5 3 3 3 6 3 3 5 3 10 6 8/1 16 -1 509 13 5 3 3 3 6 3 3 5 3 10 5 6 12 5 8/1 16 -1 515 13 5 3 3 3 6 3 3 5 3 10 5 8/3 12 -1 521 13 5 3 3 3 6 3 3 5 3 10 6/1 16 -1 527 13 5 3 3 3 6 3 3 5 3 6 4 6 12 5 8/3 12 -1 536 14 4 3 3 3 6 3 3 5 3 10 6/3 12 -1 551 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 686 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 701 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 714 15 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 731 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 746 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 761 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 926 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 941 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 956 13 5 3 3 3 6 3 3 5 3 9 6/1 16 -1 971 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 983 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 995 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 1007 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 1019 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 1031 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 1043 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 1055 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/1 16 -1 1067 13 5 3 3 3 6 3 3 5 3 10 5 5 10 5 8/3 12 -1 1226 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1241 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1256 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1271 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1286 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1301 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1316 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1331 13 5 3 3 3 6 3 3 5 3 9 6/3 12 -1 1346 13 5 3 3 3 6 3 3 5 3 9 6/1 16 -1 1361 13 5 3 3 3 6/0 15 -1 378 5 3 3 3 6 3 2 6 3 5 4 5 11 5 8/0 11 -1 992 6 3 3 5 3 10 6 8/0 11 -1 1004 6 3 3 5 3 10 6 8/0 11 -1 1016 6 3 3 5 3 10 6 8/0 11 -1 1028 6 3 3 5 3 10 6 8/0 11 -1 1040 6 3 3 5 3 10 6 8/0 11 -1 1052 6 3 3 5 3 10 6 8/0 11 -1 1064 6 3 3 5 3 10 6 8/2 5 -1 1397 3 5 3 9 6/0 9 -1 1403 3 5 3 6 5 8 10 6 7/2 5 -1 1412 3 5 3 9 6/0 9 -1 1418 3 5 3 6 5 8 10 6 7';
+const COUPURE = [deH('16:30'), deH('17:06')];
+// aucun train n'entre dans la partie coupée : il finit avant, un autre repart après ; ceux qui y étaient attendent la reprise
+function lisTrains() {
+  const o = [], [C0, C1] = COUPURE;
+  for (const l of TRAJETS_B.split('/')) { const [r, g, d, t0, ...dt] = l.split(' ').map(Number), R = PARCOURS[r]; let h = t0, k = g; const A = [[k, h]]; for (const e of dt) A.push([k += d, h += e]);
+    const n = R.gares.length, gdn = n - 7, aul = n - 2, dedans = A.filter(([k]) => k >= gdn && k <= aul), pose = (Z, x = {}) => { if (Z.length > 1) o.push({ R, d, A: Z.map(([k, h]) => [R.gares[k], h]), ...x }); };
+    if (dedans.length < 2 || dedans[0][1] >= C1 || dedans.at(-1)[1] <= C0) { pose(A); continue; }
+    const i = A.indexOf(dedans[0]), j = A.indexOf(dedans.at(-1));
+    if (dedans[0][1] >= C0) { pose(A.slice(0, i + 1)); pose(A.slice(j)); }
+    else pose(A.slice(0, j + 1), { tenu: C1 - C0 }); }
+  return o;
 }
-const etatTrainR = (i, t) => { const l = MOUV[i], u = borne(t / PAS, 0, l.length - 1.001), n = Math.floor(u), a = l[n], b = l[n + 1]; return [mix(a[0], b[0], u - n), mix(a[1], b[1], u - n), a[2], a[3]]; };
+const TB = lisTrains(), POSE = .45; // minutes d'arrêt en gare
+// place d'un train à la minute m : [abscisse, effacement, arrêté], ou rien s'il ne roule pas
+function placeTrain(T, m) {
+  let arrete = false; if (T.tenu && m > COUPURE[0]) { arrete = m < COUPURE[1]; m = Math.max(COUPURE[0], m - T.tenu); }
+  const A = T.A, a = A[0][1], b = A.at(-1)[1]; if (m < a - 1 || m > b + 1) return null; let i = 0; while (i < A.length - 2 && m >= A[i + 1][1]) i++;
+  const [s, x] = A[i], [u, y] = A[i + 1], k = borne((m - x) / (y - x - POSE)); return [mix(s, u, k * .8 + doux(k) * .2), borne(Math.max(a - m, m - b)), arrete];
+}
 
 // ---------- pixels ----------
 const PLAT = { ecran: (x, y) => [x, y], P: (x, y) => y * 2 };
@@ -109,46 +116,41 @@ function voitureP(x, y, dx, dy, c, avant, arriere, arretee, cli, k) { // une voi
 function pastille(n, t) { const [x, y] = ARRETS[n], e = etatGare(n, t), m = PLUSIEURS[n] || 0, [ax, ay] = [[0, 0], [0, 5.5], [5.5, 0], [0, 5.5]][m], X = x / 2, Y = y / 2, r = 3.6; for (let py = Math.floor(Y - 13); py <= Y + 13; py++) for (let px = Math.floor(X - 13); px <= X + 13; px++) { const u = px + .5 - X, w = py + .5 - Y, d = Math.hypot(u - borne(u, -ax, ax), w - borne(w, -ay, ay)); if (d > r + 1.2 || px < 0 || py < 0 || px >= AL || py >= AH) continue; pose(py * AL + px, 200, d > r ? (e === 2 ? melange(0xE3A79E, 0xB93A2B, CONTOUR) : melange(0xBDBAB4, 0x2B2A28, CONTOUR)) : 0xFFFFFF, 0); } }
 const GENS_L = {}; // un voyageur par message, créé avec la liste LM
 // où se tient le bonhomme, par rapport au point de la gare (repère des pixels)
-const PIED = { 'Châtelet': [0, -7], 'Gare du Nord': [-15, 4], 'Gare de Lyon': [9, -9], 'Creil': [-15, 27], 'Orry': [-12, 5], 'Juvisy': [16, 8], 'Saint-Michel': [-9, -6], 'Malesherbes': [-12, 3], 'Corbeil': [-10, -4], 'Nanterre': [0, -11], 'La Défense': [0, -11], 'Saint-Lazare': [0, -11], 'Val de Fontenay': [0, -8], 'Melun': [6, -5], 'Boissy': [-14, -4] };
+const PIED = { 'Denfert': [-13, 3], 'Châtelet': [-3, -8], 'Aulnay': [0, -7], 'Drancy': [0, -7], 'La Courneuve': [0, -7] };
 const pied = n => { const [dx, dy] = PIED[n] || [0, -6]; return [ARRETS[n][0] / 2 + dx, ARRETS[n][1] / 2 + dy]; };
 const VIENT = .7, PART = .8; // il se dessine avant de poser sa question, puis s'efface après avoir lu la réponse
 function personneP(q, t) {
-  const d = t - q.t + VIENT, f = VIENT + delai(q) + LIRE; if (d < 0 || d > f + PART) return;
+  const d = t - q.t + VIENT, f = VIENT + delai(q) + lire(q); if (d < 0 || d > f + PART) return;
   const [x, y] = pied(q.lieu), k = Math.max(1 - d / VIENT, (d - f) / PART, 0), saut = d < VIENT ? Math.round(Math.sin(borne(d / VIENT) * Math.PI) * 5) : 0;
   poserSprite(PLAT, sprite(GENS_L[q.lieu], 12, 1, d > f - .5 ? 'debout' : 'tel'), x, y - saut, 0, k);
 }
-function arbreTombe(x, y, k) { x /= 2; y /= 2; for (let i = -9; i <= 5; i++) carre(x + i, y - 1 + Math.round(i * .25), 1, 2, i % 3 ? 0x8A5F3C : 0x74492B, 520); for (const [a, b, r, c] of [[8, 1, 4.6, 0x4F8A4A], [12, 3, 4, 0x64A257], [10, -2, 3.4, 0x78B565], [13, 0, 2.6, 0x4F8A4A]]) for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) if (Math.hypot(i, j) < r && !(Math.hypot(i, j) > r - 1.3 && bruit2(i + a, j + b) > .6)) carre(x + a + i, y + b + j, 1, 1, bruit2(i * 1.3 + a, j + b * 3) > .72 ? ton(c, 1.18) : c, 521); }
-const CADRE = [1172, 72, 1398, 236]; // autour des deux bureaux et de leurs étiquettes
-const BUREAU = { ia: [618, 88], routine: [672, 88] };
+const CADRE = [1150, 392, 1376, 556]; // autour des deux bureaux et de leurs étiquettes
+const BUREAU = { ia: [607, 248], routine: [661, 248] };
 function posteP(t) {
-  const act = p => LM.some(q => q.par === p && t > q.t + 1.1 && t < q.t + delai(q) + .2), im = v => Math.floor(t * v) & 1, nee = t >= APPRIS_L;
-  for (const [k, a] of [['ia', AGENT], ['routine', ROBOT]]) { const [x, y] = BUREAU[k], on = act(k); if (k === 'ia' || nee) poserSprite(PLAT, sprite(a, 16, 1, on || (k === 'ia' && t % 3 < 1.1) ? 'frappe' : 'debout', im(on ? 9 : 4)), x, y - 7, 0);
+  const annonce = ['7:36', '16:30', '17:06'].some(h => t > tA(h) - 1.2 && t < tA(h) + .6), act = p => p === 'ia' && annonce || LM.some(q => q.par === p && t > q.t + 1.1 && t < q.t + delai(q) + .2), im = v => Math.floor(t * v) & 1;
+  for (const [k, a] of [['ia', AGENT], ['routine', ROBOT]]) { const [x, y] = BUREAU[k], on = act(k); poserSprite(PLAT, sprite(a, 16, 1, on || (k === 'ia' && t % 3 < 1.1) ? 'frappe' : 'debout', im(on ? 9 : 4)), x, y - 7, 0);
     const D = 900; carre(x - 23, y - 19, 46, 3, 0xC99A62, D); carre(x - 23, y - 16, 46, 16, 0xA97B4A, D); carre(x - 23, y - 16, 46, 1, 0x86603A, D); carre(x - 19, y - 13, 16, 7, 0x9A6E41, D); carre(x + 3, y - 13, 16, 7, 0x9A6E41, D); carre(x - 13, y - 10, 4, 1, 0xF2C230, D); carre(x + 9, y - 10, 4, 1, 0xF2C230, D);
     carre(x + 8, y - 30, 14, 9, 0x2B3138, D); carre(x + 9, y - 29, 12, 7, on ? (k === 'ia' ? 0x7CC0F2 : 0x6BF0B0) : 0x46566A, D); carre(x + 14, y - 21, 3, 2, 0x2B3138, D); if (k === 'ia') { carre(x - 20, y - 23, 4, 4, 0xD9574A, D); carre(x - 16, y - 22, 1, 2, 0xD9574A, D); } }
 }
-function preparer() { if (!MOUV) MOUV = simuleTrains(); }
+// le chantier du RER A : une barrière, un ouvrier casqué, des plots
+const OUVRIER = Object.assign(allure(3301), { haut: 0xF08A24, bas: 0x2F3B52, bonnet: 0, manteau: false, valise: 0, sac: 0 }), POSTE_A = [196, 172];
+function plot(x, y) { carre(x - 3, y - 1, 7, 2, 0x3A3A3A, 800); carre(x - 2, y - 4, 5, 3, 0xF08A24, 800); carre(x - 1, y - 7, 3, 3, 0xFFFFFF, 800); carre(x, y - 10, 1, 3, 0xF08A24, 800); }
+function chantierP(t) {
+  const [x, y] = POSTE_A; poserSprite(PLAT, sprite(OUVRIER, 12, t % 7 < 5 ? 1 : 2, t % 7 < 5 ? 'frappe' : 'debout', Math.floor(t * 5) & 1), x + 34, y, 0);
+  const D = 900; carre(x - 21, y - 13, 2, 16, 0x5B5B5B, D); carre(x + 19, y - 13, 2, 16, 0x5B5B5B, D); for (const h of [-13, -5]) for (let i = -23; i <= 23; i++) for (let j = 0; j < 5; j++) carre(x + i, y + h + j, 1, 1, ((i + j + 60) % 10) < 5 ? 0xF2C230 : 0x2B2A28, D + 1);
+  plot(x - 34, y + 3); plot(480, 192); plot(519, 153);
+}
 function pixelsLigne(t) {
-  preparer(); VC.fill(-1); VP.fill(-1e9); VA.fill(0); const cli = Math.floor(t * 2) % 2, nuit = Math.max(1 - t / .9, (t - DUREE_L + .9) / .9, 0);
+  VC.fill(-1); VP.fill(-1e9); VA.fill(0); const cli = Math.floor(t * 2) % 2, [mi, nuit] = minuteTrains(t);
   for (const n in ARRETS) pastille(n, t);
-  FLOTTE.forEach((_, i) => { const [s, lat, d, arret] = etatTrainR(i, t), R = PARCOURS[FLOTTE[i][0]], V = voitures(R, s, lat, 3); V.forEach(([x, y, dx, dy], j) => voitureP(x, y, dx * d, dy * d, TEINTE_N[R.l], d > 0 ? j === 2 : j === 0, d > 0 ? j === 0 : j === 2, arret, cli, nuit)); });
+  for (const T of TB) { const e = placeTrain(T, mi); if (!e) continue; const k = Math.max(e[1], nuit); if (k >= 1) continue;
+    voitures(T.R, e[0], T.d * VOIE, 2).forEach(([x, y, dx, dy], j) => voitureP(x, y, dx * T.d, dy * T.d, TEINTE_N.B, (j === 1) === (T.d > 0), (j === 0) === (T.d > 0), e[2], cli, k)); }
   for (const q of LM) personneP(q, t);
-  for (const a of ARBRES) if (t >= a.a && t < a.b) arbreTombe(a.x, a.y);
+  chantierP(t);
   posteP(t);
   for (let i = 0; i < N; i++) pix[i] = VC[i] < 0 ? 0 : abgr(VC[i], VA[i]); tg.putImageData(image, 0, 0);
 }
 
-// ---------- messages : la question, et une réponse écrite à partir du vrai message de l'opérateur ----------
-const insec = s => s.replace(/ ([?!:;])/g, '\u00a0$1');
-const LM = [
-  { t: 15.3, lieu: 'Dourdan', c: 0xE2578F, nom: 'Léa', par: 'ia', q: 'Aucun train à Dourdan, c’est normal ?', r: 'Trafic interrompu entre Dourdan et Brétigny : obstacle sur la voie. Fin annoncée à 8h.', der: 'L’agent lit le message de l’opérateur : la zone, la cause et l’heure annoncée.' },
-  { t: 24.6, lieu: 'Poissy', c: 0x2FA8C9, nom: 'Nadia', par: 'ia', q: 'Pourquoi plus rien à Poissy ??', r: 'Un arbre est tombé sur la voie à Maisons-Laffitte. Interrompu jusqu’à 9h, sans garantie.', der: 'La cause vient du message de l’opérateur, pas d’une supposition.' },
-  { t: 34, lieu: 'Tournan', c: 0xF2B42E, nom: 'Marc', par: 'ia', q: 'Ça roule de Tournan à Paris ?', r: 'Non, c’est interrompu au départ de Tournan. Reprise annoncée à 10h, sans garantie.', der: 'L’agent compare le trajet demandé avec la partie coupée.' },
-  { t: 43.4, lieu: 'Saint-Rémy', c: 0xA55BC9, nom: 'Zoé', par: 'ia', q: 'Ça roule de Saint-Rémy à Châtelet ?', r: 'Oui, mais c’est perturbé entre Saint-Rémy et Gif : obstacle sur la voie.', der: 'Perturbé n’est pas coupé : l’agent fait la différence.' },
-  { t: 52.8, lieu: 'Boissy', c: 0x3E7CB1, nom: 'Hugo', par: 'ia', q: 'Ça reprend quand à Boissy ?', r: 'Reprise annoncée à 10h45, sans garantie. Un arbre bloque la voie vers Champigny.', der: 'La routine ne traite que les trajets : cette question reste à l’agent.' },
-  { t: 62.2, lieu: 'Melun', c: 0xD9574A, nom: 'Awa', par: 'routine', q: 'Ça roule de Melun à Corbeil ?', r: 'Non, c’est interrompu sur ce trajet, à cause de la tempête.', der: 'La routine reconnaît la forme de la question : seul le trajet change.' },
-  { t: 75, lieu: 'Gif', c: 0x4E9A6A, nom: 'Inès', par: 'routine', q: 'Ça roule de Gif à Saint-Rémy ?', r: 'Non, c’est interrompu sur ce trajet : équipes techniques à Courcelle.', der: 'La routine lit la même source que l’agent.' },
-  { t: 86.5, lieu: 'Villiers', c: 0xE2578F, nom: 'Théo', par: 'routine', q: 'Ça roule de Villiers à Saint-Lazare ?', r: 'Oui, aucune perturbation annoncée sur ce trajet.', der: 'Le message de l’opérateur a été retiré à 11:32.' },
-].map(m => ({ ...m, q: insec(m.q), r: insec(m.r), der: m.der }));
 LM.forEach((m, i) => { GENS_L[m.lieu] = Object.assign(allure(3100 + i * 7), { haut: m.c, bonnet: 0, manteau: false, valise: 0 }); });
 
 // ---------- crayon : refait seulement quand un incident change ----------
@@ -157,32 +159,36 @@ const fin = (P, pas) => { const o = []; for (let i = 0; i < P.length - 1; i++) {
 const courbe = P => { const o = []; for (let i = 0; i < P.length - 1; i++) { const [a, b, c, d] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]]; for (let k = 0; k < 8; k++) { const u = k / 8; o.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3))); } } o.push(P.at(-1)); return o; };
 const SEINE = courbe([[1190, 700], [1130, 655], [1040, 655], [960, 590], [905, 545], [830, 470], [752, 412], [690, 412], [612, 408], [545, 470], [450, 485], [398, 420], [470, 290], [585, 185], [520, 165], [395, 250], [290, 285], [262, 395], [195, 405], [155, 300], [100, 285], [10, 300]]);
 function croquisLigne(t) {
-  // la Seine et Paris, à peine posés
+  // la Seine et Paris, à peine posés ; le décor est décalé pour rester centré sur Châtelet
+  ctx.save(); ctx.translate(66, -40);
   crayon(SEINE, '#A9D3E6', 15, .34, 1, 1); crayon(SEINE, '#7FB9D3', 1.3, .5, 60, 4);
   { const p = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.283; p.push([692 + Math.cos(a) * 176, 358 + Math.sin(a) * 142]); } trait(p, .2, 1.2, 1700, 3); txt2('Paris', 612, 268); }
   // repères dessinés : tours, tour de fer, château, forêts, avion
   for (const [x, w, h] of [[394, 15, 34], [414, 20, 50], [462, 16, 42], [483, 13, 28]]) { trait([[x, 262], [x, 262 - h], [x + w, 262 - h], [x + w, 262]], .4, 1.2, 1710 + x, 2); for (let i = 6; i < h - 4; i += 8) trait([[x + 3, 262 - i], [x + w - 3, 262 - i]], .22, 1, 1730 + x + i, 1); }
   trait([[575, 402], [588, 366], [591, 344]], .45, 1.2, 1801, 1); trait([[608, 402], [595, 366], [591, 344]], .45, 1.2, 1802, 1); trait([[582, 385], [601, 385]], .4, 1.1, 1803, 1); trait([[587, 368], [596, 368]], .4, 1.1, 1804, 1); trait([[584, 402], [591, 393], [599, 402]], .35, 1.1, 1805, 1);
   trait([[196, 470], [196, 446], [206, 438], [216, 446], [232, 446], [232, 434], [246, 424], [260, 434], [260, 446], [276, 446], [286, 438], [296, 446], [296, 470], [196, 470]], .4, 1.2, 1810, 2); for (let i = 0; i < 8; i++) trait([[204 + i * 12, 454], [204 + i * 12, 462]], .3, 1, 1820 + i, 1);
-  [[60, 640 - 90, 0], [120, 470, 14], [92, 486, 17], [148, 492, 13], [1010, 748, 15], [1046, 756, 18], [1080, 744, 14], [985, 762, 12], [820, 92, 14], [850, 84, 17], [880, 94, 13], [380, 690, 13], [350, 700, 16], [1262, 498, 17], [1292, 506, 13], [1322, 500, 0], [610, 108, 14], [582, 100, 17], [1230, 505, 14]].forEach(([x, y, r], i) => r && arbreCrayon(x, y, r, 1840 + i * 21, .28));
-  { const x = 1000, y = 52; trait([[x - 26, y], [x + 16, y - 6], [x + 28, y - 3], [x + 16, y + 3], [x - 24, y + 5], [x - 34, y - 12], [x - 26, y]], .45, 1.2, 1900, 1.5); trait([[x, y], [x - 14, y + 16], [x - 6, y + 16], [x + 10, y]], .4, 1.2, 1905, 1.5); }
+  ctx.restore();
+  [[300, 440, 15], [336, 450, 18], [372, 438, 13], [60, 470, 14], [96, 480, 17], [900, 640, 15], [940, 650, 18], [976, 638, 14], [640, 690, 13], [672, 700, 16], [560, 90, 14], [592, 82, 17], [624, 94, 13], [980, 480, 14], [1240, 160, 13]].forEach(([x, y, r], i) => arbreCrayon(x, y, r, 1840 + i * 21, .28));
+  { const x = 1130, y = 58; trait([[x - 26, y], [x + 16, y - 6], [x + 28, y - 3], [x + 16, y + 3], [x - 24, y + 5], [x - 34, y - 12], [x - 26, y]], .45, 1.2, 1900, 1.5); trait([[x, y], [x - 14, y + 16], [x - 6, y + 16], [x + 10, y]], .4, 1.2, 1905, 1.5); }
   // le cadre des deux bureaux : quatre traits repassés, qui dépassent un peu aux coins
   { const [x, y, X, Y] = CADRE, cotes = [[[x - 7, y + 1], [X + 5, y - 2]], [[X, y - 7], [X + 1, Y + 6]], [[X + 7, Y], [x - 5, Y + 2]], [[x, Y + 7], [x - 1, y - 6]]];
     cotes.forEach(([a, b], i) => { const m = [[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]]; crayon(courbe([a, ...m, b]), '#1E1C1A', 1.7, .85, 1950 + i * 60, .5); const e = i % 2 ? [3, 0] : [0, 3]; crayon(courbe([a, ...m, b].map(([u, v], k) => [u + e[0] * (k - .6), v + e[1] * (k - .6)])), '#1E1C1A', 1, .4, 2250 + i * 60, .7); }); }
-  // les lignes, au crayon de couleur
+  // le RER A en projet : deux traits de crayon et des traverses, là où la ligne viendra
+  CHANTIER.forEach((p, n) => { const Q = fin(arrondi(p), 11); for (let k = 0; k < Q.length - 1; k++) { const [x, y] = Q[k], [u, v] = Q[k + 1], m = ecart(Q[k], Q[k + 1]) || 1, dx = (u - x) / m, dy = (v - y) / m; for (const e of [-4.5, 4.5]) if (k % 4 !== 3) crayon([[x - dy * e, y + dx * e], [u - dy * e, v + dx * e]], TEINTE.A, 1.6, .75, 3000 + n * 300 + k * 7 + e, 1.2); if (k % 2) crayon([[x - dy * 6, y + dx * 6], [x + dy * 6, y - dx * 6]], '#8C867E', 1.2, .5, 3900 + n * 300 + k, 1.2); } });
+  // la ligne, au crayon de couleur
   TRONCONS.forEach((z, i) => { const e = etatTroncon(z.id, t), P = fin(z.p, 14), s = 2000 + i * 97, c = TEINTE[z.l];
-    if (e === 'coupe') { crayon(P, '#F3B7AC', 15, .55, s, 1.4); const Q = fin(z.p, 9); for (let k = 0; k < Q.length - 1; k++) { const [x, y] = Q[k]; crayon([[x - 5, y + 5], [x + 5, y - 5]], '#C8321F', 2.2, .9, s + k * 5, 2); } return; }
+    if (e === 'coupe') { crayon(P, '#F3B7AC', 15, .55, s, 1.4); const Q = fin(z.p, 9); for (let k = 0; k < Q.length - 1; k++) { const [x, y] = Q[k], [u, v] = Q[k + 1], m = 7 / (ecart(Q[k], Q[k + 1]) || 1), a = (u - x + v - y) * m * .7, b = (v - y - u + x) * m * .7; crayon([[x - a, y - b], [x + a, y + b]], '#C8321F', 2.2, .9, s + k * 5, 2); } return; }
     if (e) { crayon(P, '#F6B24A', 19, .38, s + 7, 1.6); }
     crayon(P, c, 8.5, .82, s, 1.2); crayon(P, c, 5, .55, s + 31, 4); crayon(P, '#FFFFFF', 1, .5, s + 51, 5); });
 }
 function txt2(s, x, y) { ctx.font = `650 15px ${TITRE}`; ctx.fillStyle = 'rgba(70,64,56,.45)'; ctx.fillText(s, x, y); }
 function pancarte(l, x, y, n = 20) { g.save(); g.translate(x, y); g.rotate((alea(l.charCodeAt(0)) - .5) * .09); g.beginPath(); g.moveTo(-n / 2, -n / 2 + 1); g.lineTo(n / 2 + 1, -n / 2 - 1); g.lineTo(n / 2, n / 2); g.lineTo(-n / 2 - 1, n / 2 + 1); g.closePath(); g.fillStyle = TEINTE[l]; g.fill(); g.strokeStyle = ENCRE; g.lineWidth = 1.3 * CONTOUR; g.stroke(); g.font = `850 ${n * .78}px ${TITRE}`; g.textAlign = 'center'; g.fillStyle = l === 'C' ? ENCRE : '#FFFFFF'; g.fillText(l, 0, n * .28); g.restore(); }
-const BOUTS = [['A', 40, 221], ['A', 40, 341], ['A', 1340, 300], ['A', 1182, 500], ['B', 140, 560], ['B', 1130, 80], ['B', 1130, 170], ['C', 120, 95], ['C', 270, 450], ['C', 412, 692], ['D', 645, 32], ['D', 1025, 604], ['E', 1340, 410], ['E', 288, 306]];
+const BOUTS = [['B', 34, 560], ['B', 430, 640], ['B', 1366, 92], ['B', 1366, 228]];
 // les noms de gares grossissent quand le dessin est petit
 const TNOM = () => borne(12.5 / (cadrage(PLANS[1].cv).S / 2 / devicePixelRatio), 16, 18.5);
 // ce qu'une bulle ne doit pas cacher : gares et noms, lettres des lignes, date et état des lignes, bureaux, compteurs
 function interdits() {
-  const n = TNOM(), Z = [[8, 588, 400, 190], [1120, 566, 270, 170], [1164, 64, 242, 180]]; g.save(); g.font = `750 ${n}px ${TITRE}`;
+  const n = TNOM(), Z = [[-340, 600, 740, 190], [1120, 566, 270, 170], [1142, 384, 242, 180], [316, 240, 190, 116]]; g.save(); g.font = `750 ${n}px ${TITRE}`;
   for (const k in ARRETS) { const [x, y, dx, dy, al] = ARRETS[k], w = g.measureText(k).width, m = PLUSIEURS[k] ? 20 : 11; Z.push([x - m, y - m, 2 * m, 2 * m], [x + dx - (al === 'center' ? w / 2 : al === 'right' ? w : 0), y + dy - n * .8, w, n]); }
   g.restore(); for (const [, x, y] of BOUTS) Z.push([x - 12, y - 12, 24, 24]); return Z;
 }
@@ -202,14 +208,17 @@ function placeBulle(q, tete) {
 }
 function textesLigne(t) {
   for (const [l, x, y] of BOUTS) pancarte(l, x, y);
-  dateVue('Vendredi 9 janvier 2026', 20, 621, 25); ecrit(heureL(t), 16, 664, 42); ecrit('tempête Goretti', 122, 662, 21);
-  'ABCDE'.split('').forEach((l, i) => { const [e, s] = etatLigneL(l, t), y = 686 + i * 20.5; pancarte(l, 27, y - 5, 18); ecrit(s, 46, y + 1, 20, [VERT, JAUNE_GENE, ROUGE][e]); });
-  const ia = [BUREAU.ia[0] * 2, 74], ro = [BUREAU.routine[0] * 2, 74]; ecrit('Agent IA', ia[0], 199, 22, BLEU, 'center'); ecrit('lit et répond', ia[0], 219, 16, ENCRE, 'center'); ecrit('Routine', ro[0], 199, 22, VERT, 'center'); ecrit(t >= APPRIS_L ? 'sans IA' : 'à venir', ro[0], 219, 16, ENCRE, 'center');
+  // la légende se range dans la marge de gauche quand l'écran en a une
+  const { S, OX } = cadrage(PLANS[1].cv), gx = Math.max(-330, 18 - OX / S * 2), [c, dit, cause] = etatLigneL(t);
+  dateVue('Mercredi 18 novembre 2026', gx + 4, 640); ecrit(heureL(t), gx, 700, 54); if (saut(t)) ecrit('avance rapide »', gx + 134, 698, 21);
+  ecrit('RER B : ' + dit, gx, 735, 26, c); if (cause) ecrit(cause, gx, 762, 20);
+  pancarte('A', 346, 258, 22); ecrit('en construction', 364, 266, 25);
+  const ia = [BUREAU.ia[0] * 2, 394], ro = [BUREAU.routine[0] * 2, 394]; ecrit('Agent IA', ia[0], 519, 22, BLEU, 'center'); ecrit('lit et répond', ia[0], 539, 16, ENCRE, 'center'); ecrit('Routine', ro[0], 519, 22, VERT, 'center'); ecrit('sans IA', ro[0], 539, 16, ENCRE, 'center');
   const tete = n => { const [x, y] = pied(n); return [x * 2, y * 2 - 78]; };
-  for (const [n, h] of [['Tournan', '5:44'], ['Dourdan', '5:42'], ['Nanterre', '6:25'], ['Saint-Rémy', '10:29']]) avion(ia, tete(n), (t - aT(h) + .2) / 1.8, ROUGE);
-  for (const q of LM) { const d = t - q.t; if (d < 0 || d > 12) continue; const p = tete(q.lieu), dest = q.par === 'ia' ? ia : ro, c = q.par === 'ia' ? BLEU : VERT, D = delai(q), P = placeBulle(q, p);
+  for (const [n, h, c] of [['Gare du Nord', '16:30', ROUGE], ['Aulnay', '16:30', ROUGE], ['Gare du Nord', '17:06', VERT], ['Aulnay', '17:06', VERT]]) avion(ia, tete(n), (t - tA(h) + .2) / 1.8, c);
+  for (const q of LM) { const d = t - q.t; if (d < 0 || d > delai(q) + lire(q)) continue; const p = tete(q.lieu), dest = q.par === 'ia' ? ia : ro, c = q.par === 'ia' ? BLEU : VERT, D = delai(q), P = placeBulle(q, p);
     avion(p, dest, d / 1.3, '#' + q.c.toString(16).padStart(6, '0')); avion(dest, p, d - D + 1, c);
-    if (d < D) bulle(...P.vise, '', q.q, ENCRE, doux(d / .3), q.nom, P.larg, P.coin); else if (d < D + LIRE) bulle(...P.vise, q.par === 'ia' ? 'Agent IA' : 'Routine', q.r, c, Math.min(doux((d - D) / .3), doux((D + LIRE - d) / .3)), q.nom, P.larg, P.coin); }
+    if (d < D) bulle(...P.vise, '', q.q, ENCRE, doux(d / .3), q.nom, P.larg, P.coin); else bulle(...P.vise, q.par === 'ia' ? 'Agent IA' : 'Routine', q.r, c, Math.min(doux((d - D) / .3), doux((D + lire(q) - d) / .3)), q.nom, P.larg, P.coin); }
   // les noms par-dessus les pointes des bulles, pour rester lisibles
   for (const n in ARRETS) { const [x, y, dx, dy, al] = ARRETS[n], e = etatGare(n, t); txt(n, x + dx, y + dy, TNOM(), e === 2 ? ROUGE : ENCRE, al, 750); }
   const F = LM.filter(q => t >= q.t + delai(q)); compteurs([[LM.filter(q => t >= q.t).length, 'messages reçus', ENCRE], [F.filter(q => q.par === 'ia').length, 'réponses de l’agent IA', BLEU], [F.filter(q => q.par === 'routine').length, 'réponses sans IA', VERT]]);
@@ -235,10 +244,10 @@ function textesLigne(t) {
 .vues .fleche[hidden]{display:none}
 .vues button:hover{color:#24639B}.vues button:focus-visible,.vues .piste:focus-visible{outline:2px solid #24639B;outline-offset:-2px}`; document.head.append(style);
   const boite = document.createElement('div'), piste = document.createElement('div'), cv2 = document.createElement('canvas'); cv2.width = cv2.height = 1; cv2.style.height = '1px'; boite.className = 'vues'; piste.className = 'piste'; piste.tabIndex = 0; piste.setAttribute('role', 'group'); piste.setAttribute('aria-label', 'Deux vues : gare et salle, puis ligne vivante');
-  cv2.setAttribute('role', 'img'); cv2.setAttribute('aria-label', 'Plan simplifié des cinq RER pendant la tempête du 9 janvier 2026 : les parties coupées passent en rouge, les trains s’y arrêtent, et des voyageurs simulés écrivent à l’agent depuis plusieurs gares');
+  cv2.setAttribute('role', 'img'); cv2.setAttribute('aria-label', 'Plan simplifié du RER B rejouant le mercredi 18 novembre 2026 : la partie coupée passe en rouge, les trains s’y arrêtent, et des voyageurs simulés écrivent à l’agent depuis plusieurs gares. Le RER A est en construction');
   cv.replaceWith(boite); piste.append(cv, cv2); boite.append(piste);
-  const p2 = { cv: cv2, g: cv2.getContext('2d'), croquis: croquisLigne, pixels: pixelsLigne, textes: textesLigne, messages: LM, etat: etatPlan, duree: DUREE_L, debut: DEBUT_L, t: calme ? 29 : DEBUT_L, note: 'Réponse écrite à la main, d’après le message publié ce jour-là. L’agent ne répond aujourd’hui que sur le RER B.', visible: false, vu: -1 }; PLANS.push(p2);
-  const doux2 = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', va = i => { preparer(); piste.scrollTo({ left: i * piste.clientWidth, behavior: doux2 }); };
+  const p2 = { cv: cv2, g: cv2.getContext('2d'), croquis: croquisLigne, pixels: pixelsLigne, textes: textesLigne, messages: LM, etat: etatPlan, duree: DUREE_L, debut: DEBUT_L, t: calme ? LM[3].t + 5 : DEBUT_L, note: 'Vraie réponse, rejouée sur la journée du 18 novembre 2026. Le voyageur et sa question sont inventés.', visible: false, vu: -1 }; PLANS.push(p2);
+  const doux2 = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', va = i => { piste.scrollTo({ left: i * piste.clientWidth, behavior: doux2 }); };
   const onglets = document.createElement('div'); onglets.className = 'onglets';
   const bt = ['Gare et salle', 'Ligne vivante'].map((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.append(el('span', '', n)); b.onclick = () => va(i); onglets.append(b); return b; });
   const fl = [['g', 'Vue précédente', 'M19 5 C13 14 9 18 6 20 C10 23 15 28 20 36'], ['d', 'Vue suivante', 'M7 5 C13 14 17 18 20 20 C16 23 11 28 6 36']].map(([c, n, d], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'fleche ' + c; b.setAttribute('aria-label', n); b.innerHTML = `<svg viewBox="0 0 26 40" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`; b.onclick = () => va(i); boite.append(b); return b; });
@@ -255,6 +264,5 @@ function textesLigne(t) {
   addEventListener('pointermove', e => { if (!prise) return; const d = e.clientX - prise[0]; if (!tire && Math.abs(d) > 6) { tire = true; piste.classList.add('tire'); } if (tire) piste.scrollLeft = prise[1] - d; });
   addEventListener('pointerup', e => { if (!prise) return; const d = e.clientX - prise[0], de = Math.round(prise[1] / piste.clientWidth); prise = null; if (tire) { va(borne(de + (Math.abs(d) > piste.clientWidth * .12 ? -Math.sign(d) : 0), 0, 1)); setTimeout(() => { piste.classList.remove('tire'); tire = false; }, doux2 === 'smooth' ? 450 : 0); } });
   survol(p2); const c1 = cv.onclick, c2 = clic(p2); cv.onclick = e => tire || c1(e); cv2.onclick = e => tire || c2(e);
-  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(preparer, { timeout: 4000 });
   window.montrer = i => { piste.scrollTo({ left: i * piste.clientWidth, behavior: 'instant' }); suit(); };
 }
