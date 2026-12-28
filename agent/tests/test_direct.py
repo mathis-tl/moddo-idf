@@ -96,3 +96,56 @@ def test_live_tool_is_refused_on_a_replayed_day():
 def test_a_partly_cut_trip_names_the_cut_part():
     trip = outils.etat_trafic(day([CUT]), NOW, "Massy-Palaiseau", "Châtelet")["trajet"]
     assert trip["etat"] == "interrompu" and trip["interrompu_seulement_entre"] == ["Massy-Palaiseau", "Antony"]
+
+
+BUSES = message("d", "RER B : Interruption Antony - Le Guichet",
+                "Trafic interrompu entre Antony et Le Guichet jusqu'à nouvel ordre et perturbé sur le reste de la ligne. "
+                "Des bus de remplacement sont mis en place entre : - La Croix de Berny <> Massy-Palaiseau - "
+                "Massy-Palaiseau <> Orsay-Ville Consultez Île-de-France Mobilités. Motif : panne de signalisation.",
+                "20261225T030000", "20270130T030000")
+
+
+def told(depart=None, arrivee=None):
+    return outils.etat_trafic(day([BUSES]), NOW, depart, arrivee)["incidents_en_cours"][0]["message"]
+
+
+def test_replacement_buses_are_not_mentioned_to_a_trip_the_cut_does_not_touch():
+    for trip in (("Antony", "Châtelet"), ("Châtelet", "Antony")):
+        assert "bus" not in told(*trip)
+        assert "Antony et Le Guichet" in told(*trip) and "Consultez" in told(*trip) and "Motif" in told(*trip)
+
+
+def test_replacement_buses_are_kept_for_a_trip_through_the_cut():
+    for trip in (("Saint-Rémy", "Châtelet"), ("Châtelet", "Saint-Rémy"), ()):
+        assert "Des bus de remplacement" in told(*trip)
+
+
+def test_a_cut_elsewhere_is_said_to_be_elsewhere():
+    result = outils.etat_trafic(day([BUSES]), NOW, "Châtelet", "Aulnay")
+    assert result["trajet"]["etat"] == "perturbé" and result["trajet"]["coupure_ailleurs"]
+    assert "pas coupé" in result["trajet"]["lecture"] and "bus" not in result["incidents_en_cours"][0]["message"]
+    text = habitudes.compute("etat", day([BUSES]), NOW, "Ça circule de Châtelet à Aulnay ?")["texte"]
+    assert "votre trajet n'est pas coupé, mais le trafic est perturbé" in text and "ailleurs sur la ligne" in text
+
+
+def test_advice_that_no_message_gives_is_removed():
+    text = ("Le trafic est interrompu entre Gare du Nord et Aulnay-sous-Bois. Descendez à Gare du Nord et prenez le "
+            "tramway T1. Votre arrêt peut être lié à un problème de signalisation.")
+    assert direct.propre(text, "Trafic interrompu. Motif : bagage oublié.") == (
+        "Le trafic est interrompu entre Gare du Nord et Aulnay-sous-Bois.")
+
+
+def test_announced_buses_and_their_absence_stay_said():
+    buses = "Des bus de remplacement sont mis en place entre Massy-Palaiseau et Orsay-Ville."
+    assert direct.propre(buses, "bus de remplacement") == buses
+    assert direct.propre("Aucun bus de remplacement n'est annoncé.") == "Aucun bus de remplacement n'est annoncé."
+
+
+def test_long_answers_lose_their_filler_then_are_cut():
+    text = ("Le trafic est perturbé. Motif : malaise voyageur. Consultez vos applis. Fin affichée à 20:00. "
+            "Une autre phrase.")
+    assert direct.propre(text) == "Le trafic est perturbé. Motif : malaise voyageur. Fin affichée à 20:00."
+
+
+def test_an_answer_is_never_emptied():
+    assert direct.propre("Prenez un taxi.") == "Prenez un taxi."

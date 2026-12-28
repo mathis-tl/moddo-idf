@@ -4,7 +4,8 @@
 //   const salle = SalleDirect(element);
 //   salle.question(texte);      à l'envoi de la question
 //   salle.etape(etape);         facultatif, à chaque étape envoyée par le service
-//   salle.reponse(corps);       le JSON de /api/question, avec ou sans « etapes »
+//   salle.reponse(corps, pli);  le JSON de /api/question, avec ou sans « etapes ». pli, facultatif : { vers, arrivee } ;
+//                               le message publié vole jusqu'à l'élément « vers », puis arrivee() est appelée.
 //   salle.erreur(message);      429, 503, coupure
 //
 // Une étape : { genre: 'llm_debut' | 'llm' | 'routine' | 'outil', nom, arguments, resultat, par, modele, tokens, ms, servie }.
@@ -120,6 +121,7 @@ function lireDeparts(e) {
 
 // ---------- le terminal ----------
 const STYLE = `
+.sd-pli{position:absolute;left:0;top:0;z-index:30;pointer-events:none;width:42px;height:33px}
 .sd{position:relative;width:100%;max-width:1100px;margin:0 auto}
 .sd canvas{display:block;width:100%;aspect-ratio:${AL}/${AH}}
 .sd-ouvrir{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;min-height:34px;padding:5px 12px;font:13px/1.2 ${POLICE};color:#000;background:#fff;border:1.4px solid #000;border-radius:14px 9px 15px 10px/10px 15px 9px 14px;text-decoration:none;cursor:pointer}
@@ -182,6 +184,23 @@ window.SalleDirect = function (hote) {
   { let p = [4.65, 3.6]; for (const [x, y, d, pose, cap] of [[1.15, 1.9, 3, 'debout', 4], [1.15, 1.9, 2.5, 'tasse', 1], [4.4, 4.5, 5, 'tasse', 6], [7.4, 4.9, 3, 'tel', 3], [4.65, 3.6, 4, 'debout', 5]]) { const c = chemin(p, [x, y]); RONDE.push({ c, l: longueur(c), marche: longueur(c) / 1.5, d, pose, cap }); p = [x, y]; } }
   const TOUR = RONDE.reduce((s, r) => s + r.marche + r.d, 0);
   function ronde(t) { let u = t % TOUR; for (const r of RONDE) { if (u < r.marche) return { ...surChemin(r.c, u * 1.5), pose: 'marche', im: Math.floor(u * 3.2) & 3 }; u -= r.marche; if (u < r.d) { const f = r.c.at(-1); return { x: f[0], y: f[1], cap: r.cap, pose: r.pose, im: Math.floor(t * .9) & 1 }; } u -= r.d; } }
+
+  // le message publié sort de la salle et va se poser dans la bulle de la page
+  const DUREE_VOL = 1100;
+  let envoi = null; // la réponse qui attend son message
+  function livre() { if (!envoi) return; const e = envoi; envoi = null; clearTimeout(e.secours); e.pli?.remove(); e.arrivee?.(); }
+  function envole(qui) {
+    const e = envoi; if (!e || e.pli) return;
+    const r = cv.getBoundingClientRect(), b = e.vers.getBoundingClientRect(), k = r.width / (AL * 2), [x, y] = A(...(qui === 'robot' ? [5.7, 2, 1.2] : [3.1, 2, 1.2]));
+    if (calme || !r.width || !cv.animate) return livre();
+    const de = [r.left + scrollX + x * k, r.top + scrollY + y * k], a = [b.left + scrollX + b.width / 2, b.top + scrollY + b.height / 2];
+    const p = e.pli = el('div', 'sd-pli'); p.setAttribute('aria-hidden', 'true');
+    p.innerHTML = '<svg viewBox="-16 -14 36 28" width="42" height="33"><path d="M17 0L-13-11-5 0-13 11Z" fill="#FFFDF8" stroke="' + VERT + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+    document.body.append(p);
+    const point = u => [mix(de[0], a[0], u), mix(de[1], a[1], u) - Math.sin(u * Math.PI) * 60];
+    const images = []; for (let i = 0; i <= 24; i++) { const u = doux(i / 24), [px, py] = point(u), [qx, qy] = point(Math.min(1, u + .02)), [ox, oy] = point(Math.max(0, u - .02)); images.push({ transform: `translate(${px - 21}px,${py - 16}px) rotate(${Math.atan2(qy - oy, qx - ox)}rad) scale(${i > 20 ? 1 - (i - 20) * .15 : 1})` }); }
+    p.animate(images, { duration: DUREE_VOL, fill: 'forwards' }).onfinish = () => { if (envoi === e) livre(); };
+  }
 
   // ---------- la file des actions ----------
   const PLACES = { bureau: { p: POSTES.ia.chaise, cap: 6 }, plan: { p: [2.7, .95], cap: 6 }, tableau: { p: [4.35, .95], cap: 6 }, archives: { p: [7.55, 2.35], cap: 0 } };
@@ -259,7 +278,7 @@ window.SalleDirect = function (hote) {
     const wall = mur.sorte === 'departs' ? `Affiché : prochains trains à ${mur.gare}` : mur.sorte === 'trafic' && mur.su ? `Affiché : ${mur.incidents.length ? mur.incidents[0].titre.replace(/^.*?:\s*/, '').replace('<>', '–') : 'aucun incident en cours'}` : '';
     return {
       [AGENT_]: ['Agent IA', 'Écrit la réponse quand la routine ne sait pas.', faitQuoi(AGENT_) ? `En ce moment : ${faitQuoi(AGENT_)}` : 'Au repos'],
-      [ROUTINE_]: ['Routine', 'Répond sans IA aux questions déjà vues.', faitQuoi(ROUTINE_) ? `En ce moment : ${faitQuoi(ROUTINE_)}` : 'Au repos'],
+      [ROUTINE_]: ['Routine', 'Répond sans IA aux questions courantes, avec une réponse écrite.', faitQuoi(ROUTINE_) ? `En ce moment : ${faitQuoi(ROUTINE_)}` : 'Au repos'],
       [MUR_]: ['Écrans de la ligne', 'Le trafic et les prochains trains du RER B.', wall],
       [MODELE_]: ['Modèle d’IA', 'Il tourne à distance ; l’agent lui envoie la question.', modele || (actifs.has(MODELE_) ? 'Appel en cours' : '')],
       [ARCHIVES_]: ['Archives', 'Les pannes passées, pour estimer une durée.', actifs.has(ARCHIVES_) ? 'Consultation en cours' : ''],
@@ -435,7 +454,8 @@ window.SalleDirect = function (hote) {
     }
     // les messages qui arrivent et repartent
     if (ici?.sorte === 'recevoir') avion([-20, H * .5], A(5.7, 2, 1.2), age() / 1.05, BLEU);
-    if (ici?.sorte === 'publier') avion(A(...(act.qui === 'robot' ? [5.7, 2, 1.2] : [3.1, 2, 1.2])), [L + 30, 30], (age() - .5) / 1.1, VERT);
+    if (ici?.sorte === 'publier' && envoi && age() > .5) envole(act.qui);
+    if (ici?.sorte === 'publier' && !act.pli) avion(A(...(act.qui === 'robot' ? [5.7, 2, 1.2] : [3.1, 2, 1.2])), [L + 30, 30], (age() - .5) / 1.1, VERT);
     if (ici?.sorte === 'publier' && age() > .1) { const [a, b] = A(...(act.qui === 'robot' ? [6.3, 2.2, 1.1] : [3.6, 2.2, 1.1])); ctx.save(); ctx.translate(a, b); ctx.rotate(-.18); const k = borne(1.6 - age() * 3, 1, 1.6); ctx.scale(k, k); ctx.strokeStyle = VERT; ctx.lineWidth = 2.5; ctx.strokeRect(-36, -14, 72, 26); ecrit('publié', 0, 6, taille(20), VERT, 'center', 700); ctx.restore(); }
     if (ici?.sorte === 'erreur') { const [a, b] = A(3.1, 1.7, 1.75); ctx.beginPath(); ctx.arc(a, b, 9 + Math.sin(t * 10) * 3, 0, 7); ctx.fillStyle = '#E0604F'; ctx.fill(); ctx.strokeStyle = ENCRE; ctx.lineWidth = 1.5; ctx.stroke(); }
   }
@@ -455,14 +475,15 @@ window.SalleDirect = function (hote) {
 
   // rien ne tourne quand la salle est hors de l'écran ; la file, elle, reprend où elle en était
   let visible = true, avant = performance.now(), image_ = 0, fini = false;
-  const vigie = 'IntersectionObserver' in window ? new IntersectionObserver(l => { visible = l.at(-1).isIntersecting; }) : null; vigie?.observe(racine);
+  const vigie = 'IntersectionObserver' in window ? new IntersectionObserver(l => { visible = l.at(-1).isIntersecting; if (!visible && envoi && !envoi.pli) livre(); }) : null; vigie?.observe(racine);
   function pas(dt) { t += dt; avance(); }
-  function boucle(now) { if (fini) return; image_ = requestAnimationFrame(boucle); const dt = Math.max(0, Math.min(.1, (now - avant) / 1000)); avant = now; if (!visible || document.hidden) return; pas(dt); dessine(); }
+  function boucle(now) { if (fini) return; image_ = requestAnimationFrame(boucle); const dt = Math.max(0, Math.min(.1, (now - avant) / 1000)); avant = now; if (!visible || document.hidden) return; pas(envoi && !envoi.pli ? dt * 4 : dt); dessine(); } // une réponse attend : la salle se dépêche
   image_ = requestAnimationFrame(boucle);
   document.fonts?.ready.then(() => { croquisCle = ''; });
 
   return {
     question(texte) {
+      livre();
       file = []; act && (act.tenue = false, act.d = 0); journal = []; vues = 0; depuis = t; fige = null; attente = String(texte); mur = { sorte: 'veille' };
       ligne('sd-q', `${heure()}  question : « ${attente} »`);
       ajoute(A_.recevoir()); ajoute(A_.fiches(false)); ajoute(A_.travaille());
@@ -473,7 +494,8 @@ window.SalleDirect = function (hote) {
       for (const [c, s] of lignesDe(e)) ligne(c, s);
       depuisEtape(e); vues++;
     },
-    reponse(corps = {}) {
+    reponse(corps = {}, pli) {
+      livre();
       if (!vues && Array.isArray(corps.etapes)) for (const e of corps.etapes) this.etape(e);
       const routine = corps.origine === 'routine';
       if (!vues) { // le service n'a pas envoyé les étapes : on ne montre que ce qu'il dit
@@ -483,12 +505,16 @@ window.SalleDirect = function (hote) {
       }
       if (act) act.tenue = false; for (const a of file) a.tenue = false;
       if (corps.modele) modele = corps.modele;
-      ajoute({ sorte: 'publier', d: 1.8, qui: routine ? 'robot' : 'agent', mot: routine ? 'répond sans IA' : 'publie la réponse', debut: () => note('réponse publiée', VERT) });
+      // sans salle à l'écran, la réponse n'attend pas ; et si le message tarde, elle arrive quand même
+      if (pli?.vers && visible && !document.hidden && !calme) envoi = { vers: pli.vers, arrivee: pli.arrivee, secours: setTimeout(livre, 10000) };
+      else pli?.arrivee?.();
+      ajoute({ pli: !!pli?.vers, sorte: 'publier', d: 1.8, qui: routine ? 'robot' : 'agent', mot: routine ? 'répond sans IA' : 'publie la réponse', debut: () => note('réponse publiée', VERT) });
       ligne('', `PUBLIÉ   « ${corps.reponse ?? ''} »`);
       ligne('sd-sous', `         ↳ écrit par ${routine ? 'la routine, sans IA' : `l'agent IA${corps.modele ? ' (' + corps.modele + ')' : ''}`}${depuis != null ? ` · ${(t - depuis).toFixed(0)} s` : ''}`);
       if (depuis != null) fige = Math.floor(t - depuis); depuis = null; attente = null;
     },
     erreur(message) {
+      livre();
       file = []; if (act) { act.tenue = false; act.d = 0; } depuis = null; fige = null; attente = null;
       ligne('sd-err', `ERREUR   ${message}`);
       ajoute({ sorte: 'erreur', d: 3, qui: 'agent', mot: 'pas de réponse cette fois', debut: () => note('pas de réponse', ROUGE) });
@@ -496,7 +522,7 @@ window.SalleDirect = function (hote) {
     ouvrirTerminal: ouvre,
     // pour les captures : avance le temps sans attendre
     avancer(secondes) { for (let s = 0; s < secondes; s += .05) pas(.05); dessine(); },
-    detruire() { fini = true; cancelAnimationFrame(image_); vigie?.disconnect(); removeEventListener('keydown', touches); document.removeEventListener('pointerdown', dehors, true); document.removeEventListener('click', sansSuite, true); racine.remove(); },
+    detruire() { livre(); fini = true; cancelAnimationFrame(image_); vigie?.disconnect(); removeEventListener('keydown', touches); document.removeEventListener('pointerdown', dehors, true); document.removeEventListener('click', sansSuite, true); racine.remove(); },
   };
 };
 })();

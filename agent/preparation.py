@@ -8,6 +8,7 @@ fichier ne garde que des comptes, aucun message.
 Ce qui est écrit à la main : le profil, la lecture des gares, et le choix de l'incident pour la durée. Les
 outils ne font que lire : préparer un outil de trop coûte des tokens, jamais une action."""
 import json
+import re
 from pathlib import Path
 
 import correcteur
@@ -79,6 +80,15 @@ class Regle:
 
     def plan(self, question):
         return ["etat_trafic"]
+
+
+class EnDirect:
+    """En direct : toujours l'état du trafic, et la durée habituelle quand on demande quand ça reprend. Sans sa
+    réflexion, le modèle oubliait de la consulter."""
+
+    def plan(self, question):
+        asked = re.search(r" (quand|reprend\w*|reprise|combien de temps) ", correcteur._words(question or ""))
+        return ["etat_trafic", "duree_habituelle"] if asked else ["etat_trafic"]
 
 
 def run(day, now, question, tools):

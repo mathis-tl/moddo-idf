@@ -32,6 +32,8 @@ article{padding:14px 18px;margin:20px 0}
 article p{margin:0;white-space:pre-line}
 article .q{font-weight:800;margin-bottom:6px}
 article .origine{font-size:13px;color:var(--doux);margin-top:8px}
+.recue{animation:recue 1s ease-out}
+@keyframes recue{from{background:var(--jaune)}}
 .attente::after{content:"";display:inline-block;width:1.4em;text-align:left;animation:points 1.2s steps(1) infinite}
 @keyframes points{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 @media(prefers-reduced-motion:reduce){.attente::after{animation:none;content:"..."}}
@@ -93,13 +95,13 @@ async function demander(question) {
   salle?.question(question);
   const depart = Date.now(), chrono = setInterval(() => {
     const s = Math.round((Date.now() - depart) / 1000);
-    if (s >= 3) { texte.textContent = 'L’agent IA réfléchit'; detail.textContent = `${s} s. Une réponse de l’IA prend souvent 40 à 90 secondes.`; }
+    if (s >= 3) { texte.textContent = 'L’agent IA réfléchit'; detail.textContent = `${s} s. Quand c’est l’IA qui rédige, cela prend quelques secondes.`; }
   }, 1000);
-  let reponse = '', note = '', erreur = '';
+  let reponse = '', note = '', erreur = '', arrivee = null;
   const fin = corps => {
     reponse = corps.reponse;
     note = `${corps.heure} · ${corps.origine === 'routine' ? 'réponse par une routine, sans IA' : `réponse de l’agent IA (modèle ${corps.modele || 'non précisé'}, via Free AI)`}`;
-    salle?.reponse(corps);
+    arrivee = new Promise(ok => salle ? salle.reponse(corps, { vers: bloc, arrivee: ok }) : ok());
   };
   try {
     const r = await fetch(`${SERVICE}/api/question/flux`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question }), signal: AbortSignal.timeout(130000) });
@@ -118,6 +120,12 @@ async function demander(question) {
   } catch { if (!reponse) erreur = 'Le service ne répond pas. Réessayez dans un instant.'; }
   clearInterval(chrono);
   if (erreur) salle?.erreur(erreur);
+  else {
+    // la réponse s'affiche quand le message publié dans la salle arrive dans la bulle
+    texte.textContent = 'L’agent publie la réponse'; detail.textContent = '';
+    await arrivee;
+    bloc.classList.add('recue');
+  }
   texte.className = '';
   texte.textContent = reponse || erreur;
   detail.textContent = note;

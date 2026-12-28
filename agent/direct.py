@@ -199,16 +199,65 @@ def repondre(question, day=None, now=None, records=None, model=None, before_mode
     import cerveaux
     import graphe
     import habitudes
+    import preparation
+    import routine
     from agent import turn
 
     now = now or maintenant()
     day = day or JourEnDirect.charger(now)
     records = [] if records is None else records
+    if routine.strike(question):
+        text = routine.strike_answer(day, now)
+        records.append({"genre": "routine", "mode": "appris", "servie": True, "texte": text,
+                        "reconnue_par": "réponse écrite « Grève »"})
+        return text, "routine"
     model = cerveaux.ready(model or cerveaux.from_env(), specs=outils.SPECS_DIRECT)
-    habits = habitudes.Habitudes(Path(__file__).resolve().parent / "sortie/habitudes_direct.json")
-    graph = graphe.build(day, model, records.append, "appris", habits, before_model=before_model)
+    # un visiteur attend : les réponses écrites servent d'emblée, et l'état du trafic est lu avant d'appeler
+    # le modèle, qui n'a alors le plus souvent qu'à écrire
+    graph = graphe.build(day, model, records.append, "appris", habitudes.Habitudes(ecrites=True),
+                         preparation.EnDirect(), before_model=before_model, texte_libre=True)
     text, _, origin, _, _ = turn(graph, now, {"type": "question", "question": question}, system=cerveaux.SYSTEM_DIRECT)
-    return text, origin
+    if origin == "routine":
+        return text, origin
+    known = [f"{s['titre']} {s['texte']}" for i in day.incidents for s in i["etats"]]
+    known += [f"{a['titre']} {a['texte']}" for a in day.strikes(now)]
+    return propre(text, " ".join([*known, question])), origin
+
+
+PHRASES_MAX = 3
+# une autre façon de se déplacer : à ne garder que si un message de trafic la cite
+TRANSPORTS = re.compile(r"\b(bus|navettes?|métro|tramways?|trams?|taxis?|vtc|noctilien|covoiturage|vélib|rer [acde])\b")
+NIE = re.compile(r"\b(aucune?|pas|ni|sans)\b")
+SUPPOSE = re.compile(r"\b(peut|pourrait)\b.{0,30}\b(être (dû|due|lié|liée)|venir d|s'expliquer)")
+CONSIGNE = re.compile(r"\bdis-le\b|\bidentifiant\b|\binvite à\b")
+# les formules qui n'apprennent rien : les premières à partir quand la réponse est trop longue
+REMPLISSAGE = re.compile(r"^(merci de |veuillez )?(consult|vérifie|suivez|renseignez|privilégiez|limitez|pour (plus|connaître|les))")
+
+
+def phrases(texte):
+    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý])", texte) if p]
+
+
+def propre(texte, source=""):
+    """Sans la réflexion, le modèle suit moins bien ses règles. Le code retire les symboles d'annonce, les
+    identifiants internes, les phrases qui ajoutent ce qu'aucun message ne dit, puis raccourcit.
+
+    source : les messages de trafic connus et la question."""
+    texte = re.sub(r"[\u26a0\u2705\u274c]\ufe0f?", "", texte)
+    texte = re.sub(r"\b([Ii]ncidents?) I\d+(?:(?:, | et )I\d+)*\b", r"\1", texte)
+    said = source.lower().replace("’", "'")
+
+    def unsourced(sentence):
+        low = sentence.lower().replace("’", "'")
+        added = any(m.group() not in said for m in TRANSPORTS.finditer(low)) and not NIE.search(low)
+        return added or bool(SUPPOSE.search(low) or CONSIGNE.search(low))
+
+    kept = [p for p in phrases(" ".join(texte.split())) if not unsourced(p)]
+    if not kept:                        # plutôt la réponse telle quelle que rien
+        return " ".join(texte.split())
+    if len(kept) > 2:
+        kept = [p for i, p in enumerate(kept) if not i or not REMPLISSAGE.search(p.lower())]
+    return " ".join(kept[:PHRASES_MAX])
 
 
 def main(question):

@@ -16,6 +16,7 @@ habitudes, habitudes.py : aucune n'existe au départ).
 La préparation (preparation.py), facultative, agit quand aucune routine n'a répondu : les consultations que
 l'agent fait d'habitude sont déjà faites quand le modèle est appelé, qui n'a plus qu'à écrire."""
 import json
+import re
 import time
 from datetime import datetime
 from typing import Annotated, TypedDict
@@ -30,6 +31,7 @@ import routine
 
 MODES = ("non", "ombre", "actif", "appris")
 MAX_STEPS = 5
+OUTILS_NOMMES = re.compile(r"etat_trafic|duree_habituelle|prochains_passages|publier l|<tool|tool_call")
 REMINDER = "Rien n'est publié. Appelle l'outil publier avec le seul texte final."
 FAILED = "Je n'ai pas réussi à répondre."
 
@@ -46,8 +48,9 @@ class Etat(TypedDict):
     prepare: int             # consultations faites par le code avant le premier appel au modèle
 
 
-def build(day, model, trace, mode="ombre", habits=None, preparation=None, before_model=None):
-    """model : modèle LangChain avec ses outils liés. trace : fonction qui note chaque appel."""
+def build(day, model, trace, mode="ombre", habits=None, preparation=None, before_model=None, texte_libre=False):
+    """model : modèle LangChain avec ses outils liés. trace : fonction qui note chaque appel.
+    texte_libre : un texte écrit sans l'outil publier est publié tel quel, sans redemander au modèle."""
     if mode not in MODES:
         raise ValueError(f"mode de routine inconnu : {mode} (attendu : {', '.join(MODES)})")
     if mode == "appris" and habits is None:
@@ -128,6 +131,9 @@ def build(day, model, trace, mode="ombre", habits=None, preparation=None, before
         reply = state["messages"][-1]
         if reply.tool_calls or reply.invalid_tool_calls:
             return "outils"
+        # un texte qui nomme un outil parle au code, pas au voyageur : on redemande
+        if texte_libre and str(reply.text).strip() and not OUTILS_NOMMES.search(str(reply.text)):
+            return "abandon"          # ce nœud publie le texte du modèle
         return "abandon" if state["relance"] or state["etapes"] >= MAX_STEPS else "relancer"
 
     def abandon(state):

@@ -114,8 +114,10 @@ def question_type(question):
     words = correcteur._words(question or "")
     if not question or PIEGE.search(words):
         return None
-    if routine.recognize(question):
+    if routine.recognize(question) or routine.general(question):
         return "etat"
+    if routine.when_resumes(question):
+        return "quand"
     if asks_timetable(question, words):
         return "horaire"
     if HORS_ROUTINE.search(words) or CRITIQUE.search(words):
@@ -128,6 +130,17 @@ def question_type(question):
     own = {kind} | PERMIS.get(kind, set())
     others = "|".join(pattern for subject, pattern in SUJETS.items() if subject not in own)
     return None if AUTRE_MOMENT.search(words) or re.search(rf" ({others}) ", words) else kind
+
+
+def clear(question, kind):
+    """La phrase dit elle-même de quoi elle parle."""
+    if kind == "horaire" or (kind == "etat" and (routine.recognize(question) or routine.general(question))):
+        return True
+    if kind == "pourquoi":
+        return routine.why_general(question)
+    if kind == "quand":
+        return routine.when_resumes(question)
+    return explicit_kind(question, correcteur._words(question)) == kind
 
 
 def read_stations(question, required):
@@ -181,6 +194,10 @@ def _until(day, now, args, use):
         return None, refusal
     usual = use("duree_habituelle", incident=incident["id"])
     if "erreur" in usual:
+        # en direct, ne pas savoir est la réponse : le modèle, laissé seul ici, recopiait ses consignes
+        if hasattr(day, "passages") and routine._cause(incident):
+            return (f"Bonjour, je n'ai pas d'heure de reprise à vous donner pour l'incident signalé depuis "
+                    f"{incident['depuis']} ({routine._cause(incident)})." + routine._suffix(incident, result["heure"])), None
         return None, usual["erreur"]
     return (f"Bonjour, je n'ai pas d'heure de reprise sûre. D'habitude, à ce stade, il reste entre "
             f"{usual['reste_min_bas']} et {usual['reste_haut']} min (une fois sur deux)."
@@ -296,6 +313,9 @@ def compute(kind, day, now, question):
                 **({"rang": rank[1] + "s"} if rank else {})}
     else:
         args = {} if brick["suites"] == [()] else read_stations(question, brick["gares"])
+    # en direct seulement : sur une journée rejouée, les routines apprises restent ce qu'elles étaient
+    if args is None and kind == "etat" and hasattr(day, "passages") and routine.general(question):
+        args = {}
     if args is None:
         return None
     used = []
@@ -364,14 +384,16 @@ def faults(day, now, question, mine, text):
     """Les fautes de fait vues par le correcteur, au vu de ce qui était connu à `now`."""
     args, kind = mine["arguments"], mine["type"]
     scenario = {"question": question, "genre": {"equipement": "équipement"}.get(kind, kind)}
-    if kind == "etat":
+    if kind == "etat" and args:
         scenario.update(genre="trajet" if "arrivee" in args else "gare", gare=args["depart"],
                         vers=args.get("arrivee", ""))
     elif args:
         scenario["gare"] = args.get("depart", "")
+    # « depuis 25/12 à 03:00 » dit le passé : sans la date, le correcteur y lirait une heure à venir
     item = {"heure": now.strftime("%H:%M"), "instant": now.isoformat(sep=" "), "type": "question",
-            "question": question, "texte": text}
-    return [why for _, why in correcteur.grade(day, item, scenario)["fautes"]]
+            "question": question, "texte": re.sub(r"depuis \d\d/\d\d à \d\d:\d\d", "depuis", text)}
+    # les faits seulement : noter la suite de la journée demande une heure de fin, qu'une journée en direct n'a pas
+    return [why for _, why in correcteur.facts(day, now, correcteur.Known(day, now), item, scenario)]
 
 
 def judge(day, now, question, mine, agent_text, calls):
@@ -393,9 +415,13 @@ def judge(day, now, question, mine, agent_text, calls):
 # --- le registre ----------------------------------------------------------------------------------------------
 
 class Habitudes:
-    """Ce que le système a appris. path=None : rien n'est écrit sur disque."""
+    """Ce que le système a appris. path=None : rien n'est écrit sur disque.
 
-    def __init__(self, path=None):
+    ecrites=True (service en ligne) : toutes les briques écrites à la main répondent d'emblée, sans période
+    d'essai. Le service ne garde rien d'un démarrage à l'autre, il n'apprendrait jamais."""
+
+    def __init__(self, path=None, ecrites=False):
+        self.ecrites = ecrites
         self.path = Path(path) if path else None
         data = json.loads(self.path.read_text(encoding="utf-8")) if self.path and self.path.exists() else {}
         # le fichier ne peut désigner que des briques existantes
@@ -436,6 +462,14 @@ class Habitudes:
         if "refus" in mine:
             return {**found, "refus": mine["refus"]}
         found["texte"] = mine["texte"]
+        if self.ecrites:
+            self.pending = None
+            # sans essai préalable, seules les tournures nettes sont servies, pas les suppositions du tri appris ;
+            # et une faute vue par le correcteur renvoie la question à l'agent, comme pour une routine active
+            if not clear(question, kind):
+                return {**found, "servir": False}
+            wrong = not BRIQUES[kind].get("directe") and faults(day, now, question, mine, mine["texte"])
+            return {**found, "servir": not wrong}
         if BRIQUES[kind].get("directe"):
             self.pending = None
             entry = self.routines.setdefault(kind, {"etat": "active", "essais": [], "appels": [], "reconnues": 0,

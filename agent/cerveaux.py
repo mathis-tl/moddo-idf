@@ -47,7 +47,11 @@ SYSTEM_DIRECT = SYSTEM.replace("Tu rejoues une journée passée.", "Tu réponds 
     "- Tu ne connais ni les horaires ni la position des trains : ne cite jamais un code de train que le voyageur n'a pas écrit.",
     "- Prochain train : appelle prochains_passages avec la gare de départ (demande-la si elle manque). Ce sont des "
     "annonces qui peuvent changer. Un sens de sens_interrompus n'a aucun train : dis que le trafic y est interrompu. "
-    "Ne cite jamais un code de train que le voyageur n'a pas écrit.")
+    "Ne cite jamais un code de train que le voyageur n'a pas écrit.\n"
+    "- Trajet : quand le voyageur donne le départ et l'arrivée, passe les deux à etat_trafic. Ne conseille des bus de "
+    "remplacement que si la coupure touche ce trajet.\n"
+    "- N'ajoute aucun conseil ni aucune explication que les messages ne donnent pas : ni autre moyen de transport, ni "
+    "cause possible, ni « vérifiez les affichages ». 2 phrases courtes, puis publie.")
 
 
 def call(name, **args):
@@ -218,6 +222,9 @@ def live_from_env():
     base_url = os.environ.get("LLM_BASE_URL", FREEAI)
     model = llm(name, base_url, os.environ.get("LLM_API_KEY", "cle-fournie-par-le-proxy"), rate_limiter=None, max_retries=1, timeout=40,
                 max_tokens=4000 if base_url == FREEAI else 1500)    # Free AI réfléchit avant de répondre
+    # la réflexion cachée faisait l'essentiel de l'attente. LLM_REFLEXION=1 la remet
+    if base_url == FREEAI and os.environ.get("LLM_REFLEXION") != "1":
+        model.extra_body = {"reasoning": {"enabled": False}}
     model.cache = False
     return model
 

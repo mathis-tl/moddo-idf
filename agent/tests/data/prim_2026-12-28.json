@@ -1,0 +1,464 @@
+{
+ "releve": "2026-12-28 20:12:29",
+ "disruptions": [
+  {
+   "id": "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+   "title": "RER B : Châtelet <-> Aéroport CDG2 - Mitry - Claye 01/06-31/12",
+   "message": "<p>P&#233;riode : en semaine &#224; partir de 22h45.<br><br>Dates : du lundi 1er juin au jeudi 31 d&#233;cembre<br><br>Le trafic est interrompu entre Ch&#226;telet Les Halles et A&#233;rop. C De Gaulle 2 et entre Ch&#226;telet Les Halles et Mitry - Claye.<br><br>Un dispositif de bus de remplacement sera mis en place au d&#233;part du Gare du Nord.<br><br>Pour plus d'informations, consultez le site du RER B<br><br>Motif : travaux sur le r&#233;seau ferroviaire.</p>",
+   "severity": "PERTURBEE",
+   "lastUpdate": "20261222T144420",
+   "applicationPeriods": [
+    {
+     "begin": "20261224T000000",
+     "end": "20261224T030000"
+    },
+    {
+     "begin": "20261228T000000",
+     "end": "20261228T030000"
+    },
+    {
+     "begin": "20261229T000000",
+     "end": "20261229T030000"
+    },
+    {
+     "begin": "20261230T000000",
+     "end": "20261230T030000"
+    },
+    {
+     "begin": "20261231T000000",
+     "end": "20261231T030000"
+    }
+   ],
+   "impactedSections": [
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:69065",
+      "name": "Mitry - Claye (Mitry-Mory)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     }
+    },
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:73699",
+      "name": "Aéroport CDG (Terminal 2) - TGV (Tremblay-en-France)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     }
+    },
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:69065",
+      "name": "Mitry - Claye (Mitry-Mory)"
+     }
+    },
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:73699",
+      "name": "Aéroport CDG (Terminal 2) - TGV (Tremblay-en-France)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+   "title": "RER B : Châtelet et Aéroport CDG/Mitry-Claye - Toute l'année",
+   "message": "<p>P&#233;riode : les soirs en semaine &#224; partir 04 janvier 2027<br>Dates : Toute l'ann&#233;e<br><br>Le trafic est interrompu entre Ch&#226;telet les Halles et A&#233;roport Charles de Gaulle/Mitry-Claye<br><br>Un dispositif de bus de remplacement sera mis en place au d&#233;part du Gare du Nord.<br><br>Les horaires du calculateur d'itin&#233;raire tiennent compte des travaux.<br><br>Motif : travaux sur le r&#233;seau ferr&#233;</p>",
+   "severity": "PERTURBEE",
+   "lastUpdate": "20261218T164519",
+   "applicationPeriods": [
+    {
+     "begin": "20270104T224500",
+     "end": "20270105T030000"
+    },
+    {
+     "begin": "20270105T224500",
+     "end": "20270106T030000"
+    },
+    {
+     "begin": "20270106T224500",
+     "end": "20270107T030000"
+    },
+    {
+     "begin": "20270107T224500",
+     "end": "20270108T030000"
+    },
+    {
+     "begin": "20270108T224500",
+     "end": "20270109T030000"
+    },
+    {
+     "begin": "20270111T224500",
+     "end": "20270112T030000"
+    },
+    {
+     "begin": "20270112T224500",
+     "end": "20270113T030000"
+    },
+    {
+     "begin": "20270113T224500",
+     "end": "20270114T030000"
+    },
+    {
+     "begin": "20270114T224500",
+     "end": "20270115T030000"
+    },
+    {
+     "begin": "20270115T224500",
+     "end": "20270116T030000"
+    },
+    {
+     "begin": "20270118T224500",
+     "end": "20270119T030000"
+    },
+    {
+     "begin": "20270119T224500",
+     "end": "20270120T030000"
+    },
+    {
+     "begin": "20270120T224500",
+     "end": "20270121T030000"
+    },
+    {
+     "begin": "20270121T224500",
+     "end": "20270122T030000"
+    },
+    {
+     "begin": "20270122T224500",
+     "end": "20270123T030000"
+    },
+    {
+     "begin": "20270125T224500",
+     "end": "20270126T030000"
+    },
+    {
+     "begin": "20270126T224500",
+     "end": "20270127T030000"
+    },
+    {
+     "begin": "20270127T224500",
+     "end": "20270128T030000"
+    },
+    {
+     "begin": "20270128T224500",
+     "end": "20270129T030000"
+    },
+    {
+     "begin": "20270129T224500",
+     "end": "20270130T030000"
+    }
+   ],
+   "impactedSections": [
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:69065",
+      "name": "Mitry - Claye (Mitry-Mory)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     }
+    },
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:73699",
+      "name": "Aéroport CDG (Terminal 2) - TGV (Tremblay-en-France)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     }
+    },
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:69065",
+      "name": "Mitry - Claye (Mitry-Mory)"
+     }
+    },
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:474151",
+      "name": "Châtelet - Les Halles (Paris)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:73699",
+      "name": "Aéroport CDG (Terminal 2) - TGV (Tremblay-en-France)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92",
+   "title": "RER B: Interruption Antony <> Le Guichet",
+   "message": "<p>Trafic interrompu entre Antony et Le Guichet&nbsp; jusqu'&#224; nouvel ordre et perturb&#233; sur le reste de la ligne.<br><br>Un incendie &#224; Massy Palaiseau a endommag&#233; des installations &#233;lectriques indispensables &#224; la circulation des trains. <br><br>Si possible, merci de limiter vos d&#233;placements</p><p></p><p>Les &#233;quipes travaillent pour un retour &#224; la normale dans les meilleurs d&#233;lais.<br><br>Des bus de remplacement sont mis en place entre :<br><br>- La Croix de Berny &lt;&gt; Massy-Palaiseau<br>- Massy-Palaiseau &lt;&gt; Orsay-Ville<br><br>Consultez &#206;le-de-France Mobilit&#233;s, Transilien.com, Bonjour RATP ou votre appli de mobilit&#233; pour conna&#238;tre vos conditions de d&#233;placement.<br><br>Motif : Panne de signalisation (Cons&#233;quence d'un incendie &#224; Massy-Palaiseau)</p>",
+   "severity": "PERTURBEE",
+   "lastUpdate": "20261228T085616",
+   "applicationPeriods": [
+    {
+     "begin": "20261225T030000",
+     "end": "20261228T030000"
+    },
+    {
+     "begin": "20261225T030000",
+     "end": "20270130T030000"
+    }
+   ],
+   "impactedSections": [
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:63025",
+      "name": "Le Guichet (Orsay)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:69759",
+      "name": "Antony (Antony)"
+     }
+    },
+    {
+     "lineId": "line:IDFM:C01743",
+     "from": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:69759",
+      "name": "Antony (Antony)"
+     },
+     "to": {
+      "type": "stop_area",
+      "id": "stop_area:IDFM:63025",
+      "name": "Le Guichet (Orsay)"
+     }
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "line:IDFM:C01743",
+   "impactedObjects": [
+    {
+     "type": "line",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55",
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "4aa780ea-d3d3-433e-ad63-68a61ce44714",
+      "209bc1f3-4072-4aa7-9f97-b8fcc1cefc55"
+     ]
+    },
+    {
+     "type": "stop_point",
+     "disruptionIds": [
+      "8e5c3a98-e7e7-491d-8fbf-d0a6a06d8e92"
+     ]
+    }
+   ]
+  }
+ ]
+}

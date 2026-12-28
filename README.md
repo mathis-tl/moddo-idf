@@ -15,15 +15,15 @@ Fait par [Mathis](https://github.com/mathis-tl).
 [![La page de questions : un champ, et la salle de contrôle qui attend](docs/agent-en-direct.png)](https://moddo-eight.vercel.app/agent.html)
 
 - Il répond avec les données **PRIM** d'Île-de-France Mobilités (messages de trafic et passages en temps réel).
-- Une **routine** écrite à l'avance, comme « prochain train à Antony ? », répond sans IA. Le reste part au modèle,
+- Une **routine** écrite à l'avance, comme « ça circule ? » ou « prochain train à Antony ? », répond sans IA. Le reste part au modèle,
   servi gratuitement par **Free AI** (`auto/coding:free`, qui choisit lui-même le modèle).
 - La page montre qui a répondu et les étapes suivies.
 
 Limites à connaître :
-- **L'IA répond lentement.** Relevé du 28/12/2026 en ligne : environ 2 s pour une routine, de 17 à 36 s pour les
-  deux réponses de l'IA mesurées, parfois plus.
-- Les routines apprises au fil du temps repartent presque de zéro à chaque redémarrage du service : en direct, ce
-  sont surtout les routines écrites d'avance qui répondent.
+- **Vitesse.** Les tournures courantes (« ça circule ? », « pourquoi ? », grève, prochain train…) ont une réponse
+  écrite, sans IA. Pour le reste, le modèle répond sans sa réflexion cachée : 1,5 s en médiane sur la batterie hors
+  ligne ([détail](agent/README.md#répondre-vite)), mais il peut encore se tromper : le code retire
+  les conseils les plus courants qu'aucun message ne donne et garde 3 phrases au plus.
 - 5 questions par minute et 30 par jour par visiteur, 100 réponses de l'IA par jour en tout.
 - L'agent peut se tromper (vérifier sur ratp.fr). Les ascenseurs ne sont pas encore traités.
 - Les fournisseurs de Free AI peuvent s'entraîner sur les questions envoyées : n'écrivez rien de personnel.

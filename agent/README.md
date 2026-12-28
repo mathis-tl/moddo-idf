@@ -36,6 +36,35 @@ pip install -r ../requirements-service.txt
 PRIM_API_KEY=<clé> uvicorn service:app        # ajouter LLM_MODEL=auto/coding:free LLM_API_KEY=<clé> pour Free AI
 ```
 
+### Répondre vite
+Un visiteur attend devant la page. En ligne :
+
+- des réponses écrites, sans IA, pour les tournures nettes : « ça circule ? » (sur la ligne, un trajet ou une
+  gare), « pourquoi le trafic est perturbé ? », « ça reprend quand ? », grève, équipement, justificatif, prochain
+  train. Elles sont calculées sur le trafic du moment. Au moindre détail en plus, la question va à l'IA ;
+- le code lit l'état du trafic avant d'appeler le modèle, qui n'a plus qu'à écrire ;
+- la réflexion cachée de Free AI est coupée (`LLM_REFLEXION=1` la remet).
+
+`python3 batterie.py` pose les mêmes questions dans quatre situations de trafic, à partir d'un relevé
+enregistré, sans Google Cloud (`--reglage avant` rejoue l'ancien service). Relevé du 28/12/2026 sur Free AI :
+
+| | avant | après |
+|---|---|---|
+| Réponses | 144 | 216 |
+| Temps médian | 18,2 s | 1,5 s |
+| 9 réponses sur 10 en moins de | 36 s | 5 s |
+| Appels au modèle par question | 1,95 | 0,63 |
+| Réponses sans IA | 8 | 99 |
+| Réponses avec une faute de fait | 4 % | 5 % |
+
+Les fautes sont celles du correcteur, sans compter ses fausses alertes (heures des passages, adresse présente
+dans les messages PRIM, gare à demander quand toute la ligne est touchée). Sans la réflexion, les fautes changent
+de nature : le modèle ajoute parfois ce que personne n'a dit (une cause possible, « continuez en bus »).
+
+Depuis, le code relit la réponse de l'IA : il retire les phrases qui proposent un transport qu'aucun message ne
+cite, les causes supposées et les consignes recopiées, puis garde 3 phrases au plus. Même batterie (216 réponses) :
+7 avec une faute de fait au lieu de 10, plus aucune réponse trop longue ou avec un symbole.
+
 ## Brancher un vrai LLM
 Toute API compatible OpenAI :
 

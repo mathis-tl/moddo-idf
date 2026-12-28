@@ -67,6 +67,20 @@ LECTURE_HEURES = ("interruption_annoncee_jusqu_a : fin annoncée de la seule int
                   "annoncée jusqu'à HHhMM, fin d'incident à HHhMM, sans garantie.")
 
 
+# la phrase des bus, avec sa liste de tronçons, jusqu'à la phrase suivante
+BUS = re.compile(r"[^.!?]*\b[Bb]us\b.*?(?:[.!?]|(?=Consultez|Motif ?:)|$)", re.S)
+
+
+_AILLEURS = "la coupure est ailleurs sur la ligne, pas sur ce trajet : "
+_SANS_BUS = ". Ne parle ni de bus ni d'autre moyen de transport"
+LECTURE_AILLEURS = {
+    "perturbé": _AILLEURS + "dis que le trajet n'est pas coupé, mais que le trafic y est annoncé perturbé à cause "
+                "de cette coupure, avec des retards possibles" + _SANS_BUS,
+    "rien de signalé": _AILLEURS + "dis qu'aucun incident n'est annoncé sur ce trajet, et signale la coupure, qui "
+                       "peut provoquer des retards" + _SANS_BUS,
+}
+
+
 def etat_trafic(day, now, depart=None, arrivee=None):
     active, finished, texts = [], [], []
     for incident, state, end in day.known(now):
@@ -105,6 +119,14 @@ def etat_trafic(day, now, depart=None, arrivee=None):
                 result["trajet"].update(
                     interrompu_seulement_entre=[cut[0][0], cut[-1][1]],
                     lecture="seule cette portion du trajet est coupée : nomme-la, et ne dis pas que tout le trajet l'est")
+        # les bus de remplacement ne servent qu'à qui traverse la coupure : sinon le modèle les conseillait quand même
+        if hasattr(day, "passages") and result["trajet"].get("etat", "interrompu") != "interrompu":
+            for item in active:
+                item["message"] = BUS.sub("", item["message"]).strip()
+            # « perturbé » seul laissait croire que l'incident était sur le trajet (Châtelet → Aulnay, coupure au sud)
+            if any("interrompu" in item["message"].lower() for item in active):
+                result["trajet"].update(coupure_ailleurs=True, lecture=LECTURE_AILLEURS.get(
+                    result["trajet"]["etat"], LECTURE_AILLEURS["rien de signalé"]))
     return result
 
 
