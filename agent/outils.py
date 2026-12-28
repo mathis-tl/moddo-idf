@@ -47,11 +47,13 @@ class Day:
 
 def summary(incident, state):
     motif = re.search(r"Motif\s*:\s*(.+?)\.?$", state["texte"])
-    return {"id": incident["id"], "titre": state["titre"],
-            "message": state["texte"].split(" Pour plus d'informations")[0],
-            "motif": motif.group(1) if motif else None,
-            "depuis": incident["debut"][11:16],
-            "fin_affichee_par_l_operateur": state["fin_prevue"][11:16]}
+    found = {"id": incident["id"], "titre": state["titre"],
+             "message": state["texte"].split(" Pour plus d'informations")[0],
+             "motif": motif.group(1) if motif else None,
+             "depuis": incident.get("depuis_affiche") or incident["debut"][11:16]}
+    if not state.get("sans_fin"):               # en direct, « jusqu'à nouvel ordre » : aucune heure à citer
+        found["fin_affichee_par_l_operateur"] = state["fin_prevue"][11:16]
+    return found
 
 
 def passed(shown, hour):
@@ -74,7 +76,7 @@ def etat_trafic(day, now, depart=None, arrivee=None):
             if until and not passed(until, f"{now:%H:%M}"):   # absent sinon : moins de tokens
                 item.update(interruption_annoncee_jusqu_a=until, lecture_des_heures=LECTURE_HEURES)
             active.append(item)
-            texts.append(state["texte"])
+            texts.append(state.get("troncons") or state["texte"])
         elif now - end <= RECENT:
             # ni message ni fin affichée : un vrai modèle les avait relus comme un incident encore en cours
             done = summary(incident, state)
@@ -95,7 +97,27 @@ def etat_trafic(day, now, depart=None, arrivee=None):
         a, b = ligne.station(depart), ligne.station(arrivee)
         result["trajet"] = ({"depart": a, "arrivee": b, "etat": ligne.journey_status(a, b, texts)} if a and b
                             else {"erreur": "gare non reconnue", "depart": depart, "arrivee": arrivee})
+        # en direct seulement (le cache des journées rejouées reste valable) : « interrompu » sur un trajet était
+        # lu comme « coupé de bout en bout »
+        if hasattr(day, "passages") and result["trajet"].get("etat") == "interrompu":
+            cut = [leg for leg in ligne.path(a, b) if ligne.journey_status(*leg, texts) == "interrompu"]
+            if cut and (cut[0][0], cut[-1][1]) != (a, b):
+                result["trajet"].update(
+                    interrompu_seulement_entre=[cut[0][0], cut[-1][1]],
+                    lecture="seule cette portion du trajet est coupée : nomme-la, et ne dis pas que tout le trajet l'est")
     return result
+
+
+def prochains_passages(day, now, gare):
+    name = ligne.station(gare)
+    if not name:
+        return {"erreur": "gare non reconnue", "gare": gare}
+    if not hasattr(day, "passages"):
+        return {"erreur": "pas de temps réel sur une journée rejouée"}
+    try:
+        return day.passages(name, now)
+    except Exception as error:          # PRIM muet ou réponse inattendue : l'agent dit qu'il ne sait pas
+        return {"erreur": f"horaires indisponibles : {type(error).__name__}"}
 
 
 LARGEUR_MAX = 120      # min. Au-delà, les cas comparables sont trop dispersés pour donner un ordre de grandeur
@@ -151,4 +173,8 @@ SPECS = [
           {"incident": "identifiant donné par etat_trafic, ex. I2"}, ["incident"]),
     _spec("publier", "Publie le message dans le fil. Termine le tour.", {"texte": "message à publier"}, ["texte"]),
 ]
-TOOLS = {"etat_trafic": etat_trafic, "duree_habituelle": duree_habituelle}
+TOOLS = {"etat_trafic": etat_trafic, "duree_habituelle": duree_habituelle, "prochains_passages": prochains_passages}
+# en direct seulement : les journées rejouées n'ont pas ce temps réel (et leur cache de réponses reste valable)
+SPECS_DIRECT = SPECS[:-1] + [
+    _spec("prochains_passages", "Prochains trains annoncés en temps réel dans une gare du RER B, par sens.",
+          {"gare": "gare de départ"}, ["gare"]), SPECS[-1]]

@@ -9,3 +9,6 @@ reconstruction/periode/
 .venv/
 modele/mlflow.db
 modele/mlruns/
+.terraform/
+*.tfstate*
+*.tfvars

@@ -46,7 +46,7 @@ class Etat(TypedDict):
     prepare: int             # consultations faites par le code avant le premier appel au modèle
 
 
-def build(day, model, trace, mode="ombre", habits=None, preparation=None):
+def build(day, model, trace, mode="ombre", habits=None, preparation=None, before_model=None):
     """model : modèle LangChain avec ses outils liés. trace : fonction qui note chaque appel."""
     if mode not in MODES:
         raise ValueError(f"mode de routine inconnu : {mode} (attendu : {', '.join(MODES)})")
@@ -88,6 +88,8 @@ def build(day, model, trace, mode="ombre", habits=None, preparation=None):
         return {"messages": messages, "consulte": used, "prepare": len(done)}
 
     def modele(state, config):
+        if before_model:        # le service en ligne montre que l'agent réfléchit
+            before_model()
         started = time.monotonic()
         reply = model.invoke(state["messages"], config)
         trace({"genre": "llm", "role": "agent", "modele": answered_by(reply, model),
@@ -132,7 +134,7 @@ def build(day, model, trace, mode="ombre", habits=None, preparation=None):
         # seul un texte écrit par le modèle peut être publié : à la limite d'étapes, le dernier message est le
         # résultat brut d'un outil
         last = state["messages"][-1]
-        text = str(last.content).strip() if isinstance(last, AIMessage) else ""
+        text = str(last.text).strip() if isinstance(last, AIMessage) else ""
         return {"texte": text or FAILED}
 
     def after_tools(state):

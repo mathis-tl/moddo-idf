@@ -12,7 +12,9 @@ Essai : l'agent répond comme d'habitude, la réponse de la routine est calculé
 active répond seule, mais une question sur CONTROLE repart à l'agent pour vérifier qu'elle dit toujours comme
 lui. Une routine retirée ne revient pas toute seule."""
 import json
+import os
 import re
+import threading
 from pathlib import Path
 from statistics import median
 
@@ -210,8 +212,38 @@ def departure_station(question):
     return None
 
 
+def _live_timetable(day, args, use):
+    """En direct : les passages annoncés par PRIM, les messages de trafic passant avant."""
+    station = args.get("gare")
+    if not station:
+        return "Bonjour, de quelle gare partez-vous ?", None
+    if args.get("rang"):
+        return f"Bonjour, je n'ai que les passages des prochaines heures. {VOIR}", None
+    result = use("prochains_passages", gare=station)
+    if "erreur" in result:
+        return None, result["erreur"]
+    parts = []
+    for side in ("nord", "sud"):
+        trains = result["passages"].get(side)
+        if trains:
+            parts.append(f"vers le {side}, " + " et ".join(
+                f"{t['heure']} ({t['vers']}{', retardé' if t.get('retarde') else ''})" for t in trains))
+        elif side in result["sens_interrompus"]:
+            parts.append(f"vers le {side}, aucun train : trafic interrompu")
+    if not parts:
+        return None, "aucun passage annoncé"
+    if result["sens_interrompus"] and not result["passages"]:
+        return f"Bonjour, à {station}, le trafic est interrompu : je n'ai aucun train à vous annoncer.", None
+    warning = ""
+    if any(t.get("trajet_coupe_plus_loin") for trains in result["passages"].values() for t in trains):
+        warning = " Attention, le trafic est interrompu plus loin sur la ligne."
+    return f"Bonjour, à {station}, prochains trains annoncés : {' ; '.join(parts)}.{warning}", None
+
+
 def _timetable(day, now, args, use):
     """Horaire théorique si la ligne va bien, sinon « je ne sais pas » avec l'état du trafic."""
+    if hasattr(day, "passages"):
+        return _live_timetable(day, args, use)
     result = use("etat_trafic", **({"depart": args["gare"]} if "gare" in args else {}))
     active, hour = result["incidents_en_cours"], result["heure"]
     if any(a["concerne_aujourd_hui"] for a in result.get("greves_annoncees", [])):
@@ -377,8 +409,11 @@ class Habitudes:
     def save(self):
         if self.path:
             self.path.parent.mkdir(exist_ok=True)
-            self.path.write_text(json.dumps({"routines": self.routines, "journal": self.journal},
-                                            ensure_ascii=False, indent=1), encoding="utf-8")
+            # écrit à côté puis renommé : le service en ligne répond à plusieurs visiteurs à la fois
+            draft = self.path.with_name(f"{self.path.name}.{os.getpid()}.{threading.get_ident()}")
+            draft.write_text(json.dumps({"routines": self.routines, "journal": self.journal},
+                                        ensure_ascii=False, indent=1), encoding="utf-8")
+            draft.replace(self.path)
 
     def _log(self, now, kind, event, why=""):
         self.journal.append({"instant": now.isoformat(sep=" "), "routine": kind, "evenement": event, "detail": why})

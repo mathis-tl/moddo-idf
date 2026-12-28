@@ -7,10 +7,33 @@ Le rejeu écrit `sortie/fil.html`, à ouvrir dans un navigateur. Page non offici
 les derniers essais utilisaient Groq gratuit, `qwen/qwen3.8-27b` pour l'agent et `openai/gpt-oss-20b` pour les voyageurs.
 
 ```
-pip install -r ../requirements.txt   # Python 3.12 ou plus
+pip install -r ../requirements-service.txt   # Python 3.12 ou plus
 python3 preparer.py 2026-11-18      # données du jour (novembre 2026 seulement)
 python3 agent.py                    # rejeu (faux LLM), écrit sortie/fil.html et sortie/traces.jsonl
 python3 -m pytest tests
+```
+
+## En direct
+`direct.py` répond sur le trafic du moment avec les données PRIM d'Île-de-France Mobilités (Licence Mobilités).
+
+```
+PRIM_API_KEY=<clé> python3 direct.py "Prochain train à Antony ?"     # LLM_MODEL=... pour un vrai modèle
+```
+
+- Seuls les messages de trafic en cours à l'heure de la question comptent : des travaux prévus cette nuit ne
+  coupent rien à 18 h. PRIM donne la même gravité à une interruption et à une perturbation : le niveau est lu dans
+  le texte, et les tronçons donnés par PRIM servent quand le texte n'est pas lisible.
+- « Prochain train » : passages temps réel, sans les trains supprimés. Un train dont le premier tronçon est
+  interrompu est écarté, même annoncé « à l'heure » (constaté à Massy-Palaiseau le 28/12/2026).
+- Les réponses de PRIM sont gardées en mémoire (trafic 2 min, passages 30 s).
+- Pas encore fait : ascenseurs.
+
+`service.py` met ce mode derrière une page web, avec une limite par visiteur et un plafond quotidien de réponses
+de l'IA. Installation sur Google Cloud : [`infra/README.md`](../infra/README.md).
+
+```
+pip install -r ../requirements-service.txt
+PRIM_API_KEY=<clé> uvicorn service:app        # ajouter LLM_MODEL=auto/coding:free LLM_API_KEY=<clé> pour Free AI
 ```
 
 ## Brancher un vrai LLM

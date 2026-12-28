@@ -110,8 +110,8 @@ def _cause(incident):
 def _suffix(incident, hour, interrupted=True):
     """Les heures annoncées, chacune avec ce qu'elle désigne : la reprise après interruption n'est pas la fin
     de l'incident. Une heure déjà passée n'apprend rien. interrupted=False : le trajet demandé n'est pas coupé."""
-    shown = incident["fin_affichee_par_l_operateur"]
-    end = None if outils.passed(shown, hour) else f"fin d'incident à {shown}"
+    shown = incident.get("fin_affichee_par_l_operateur")
+    end = None if not shown or outils.passed(shown, hour) else f"fin d'incident à {shown}"
     until = incident.get("interruption_annoncee_jusqu_a") if interrupted else None
     if until:
         rest = f", {end}" if end else ""

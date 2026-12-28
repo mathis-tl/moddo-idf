@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moddo en direct · RER B (non officiel)</title>
+<style>
+body{margin:0;background:#fdfdfb;color:#000;font:17px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:48px 20px}
+h1{font-size:34px;line-height:1.15;margin:0 0 12px}
+h1 mark{background:linear-gradient(transparent 55%,#ffd500 55% 92%,transparent 92%);color:inherit}
+form{display:flex;gap:8px;margin:28px 0 12px}
+input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:2px solid #000;border-radius:14px 10px 16px 11px}
+button{font:inherit;font-weight:600;cursor:pointer;border:2px solid #000;background:#ffd500;border-radius:11px 15px 10px 14px;padding:10px 18px}
+button:disabled{opacity:.5;cursor:default}
+.exemples{display:flex;flex-wrap:wrap;gap:8px}
+.exemples button{background:#fff;font-weight:400;font-size:14px;padding:6px 12px}
+article{border-top:2px solid #000;margin-top:24px;padding-top:12px}
+article p{margin:4px 0}
+.q{font-weight:600}
+.note{font-size:13px;color:#333}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Posez votre question sur le <mark>RER B</mark></h1>
+<p>Un agent IA répond avec les données du moment d'Île-de-France Mobilités.</p>
+<p class="note">Projet personnel, non officiel : aucun lien avec la RATP, la SNCF ou Île-de-France Mobilités.
+L'agent peut se tromper : vérifiez sur ratp.fr avant de partir.</p>
+<p class="note">Vos questions sont envoyées à <a href="https://www.freeai.com">Free AI</a>, un service gratuit dont les
+fournisseurs peuvent les utiliser pour entraîner leurs modèles : <strong>n'écrivez rien de personnel</strong>.
+Une réponse de l'IA peut prendre une trentaine de secondes.</p>
+<form id="form">
+<input id="question" maxlength="300" required aria-label="Votre question" placeholder="Prochain train à Antony ?">
+<button id="send">Demander</button>
+</form>
+<div class="exemples">
+<button type="button">Ça circule ?</button>
+<button type="button">Prochain train à Antony ?</button>
+<button type="button">Ça circule de Massy à Châtelet ?</button>
+</div>
+<div id="fil" aria-live="polite"></div>
+<p class="note">Données : Île-de-France Mobilités (Licence Mobilités). <a href="https://moddo-eight.vercel.app">Comment ça marche</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const line = (cls, text) => { const p = document.createElement('p'); p.className = cls; p.textContent = text; return p; };
+async function ask(question) {
+  const block = document.createElement('article');
+  block.append(line('q', question), line('', 'Je regarde…'));
+  $('fil').prepend(block);
+  $('send').disabled = true;
+  let answer, note = '';
+  try {
+    const reply = await fetch('api/question', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({question}), signal: AbortSignal.timeout(100000)});
+    const data = await reply.json();
+    if (reply.ok) {
+      answer = data.reponse;
+      note = `${data.heure} · ${data.origine === 'routine' ? 'réponse par une routine, sans IA' : `réponse de l’agent IA (modèle ${data.modele || 'non précisé'})`}`;
+    } else answer = typeof data.detail === 'string' ? data.detail : 'Question refusée.';
+  } catch { answer = 'Le service ne répond pas. Réessayez dans un instant.'; }
+  block.lastChild.textContent = answer;
+  if (note) block.append(line('note', note));
+  $('send').disabled = false;
+}
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const question = $('question').value.trim();
+  if (question) { $('question').value = ''; ask(question); }
+});
+for (const b of document.querySelectorAll('.exemples button'))
+  b.addEventListener('click', () => { if (!$('send').disabled) ask(b.textContent); });
+</script>
+</body>
+</html>

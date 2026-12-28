@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Moddo : posez une question à l'agent</title>
+<meta name="description" content="Posez une question sur le trafic du RER B à l'agent IA de Moddo. Projet personnel, non officiel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>:root{--papier:#FFFFFF;--encre:#000000;--doux:#66615A;--jaune:#FCD946}
+body{margin:0;background:var(--papier);color:var(--encre);font:16px/1.55 system-ui,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+header,main,footer{box-sizing:border-box;max-width:1100px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;flex-wrap:wrap}
+.marque{display:flex;gap:8px;align-items:center;font-weight:900;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+.retour{font-weight:600;font-size:15px;text-decoration:underline wavy #9A938A 1px;text-underline-offset:6px}
+.colonne{max-width:720px;margin:0 auto}
+h1{font-weight:850;letter-spacing:-.025em;font-size:clamp(24px,3.4vw,38px);line-height:1.45;text-align:center;margin:28px 0 8px;text-wrap:balance}
+.s{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .24em;background:var(--jaune);border-radius:3px 9px 4px 12px/10px 3px 13px 4px}
+p{margin:0 0 8px}
+.chapeau{text-align:center}
+.note{font-size:13.5px;color:var(--doux);text-align:center}.note strong{color:var(--encre)}
+/* bordures « croquis » : deux traits décalés, sans image */
+.croquis{position:relative;background:var(--papier);border:1.6px solid var(--encre);border-radius:18px 7px 16px 9px/8px 17px 7px 15px}
+.croquis::after{content:"";position:absolute;inset:-4px -3px -3px -4px;border:1px solid #9A938A;border-radius:8px 19px 10px 17px/17px 9px 18px 8px;pointer-events:none}
+form{display:flex;gap:8px;padding:12px;margin:24px 0 14px}
+input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 8px;border:0;background:none;color:inherit}
+input:focus{outline:2px solid var(--encre);outline-offset:1px;border-radius:8px}
+button{font:inherit;font-weight:700;cursor:pointer;color:var(--encre);border:1.6px solid var(--encre);background:var(--jaune);border-radius:11px 15px 10px 14px;padding:9px 20px;min-height:42px}
+button:disabled{opacity:.45;cursor:default}
+.exemples{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:center;margin-bottom:14px}
+.exemples button{background:none;border:0;padding:0;min-height:34px;font-weight:600;font-size:14.5px;text-decoration:underline wavy #9A938A 1px;text-underline-offset:6px}
+/* la salle tient dans la hauteur de l’écran, sous la dernière réponse */
+#salle-direct{margin:18px auto;max-width:max(560px,108vh)}#salle-direct:empty{display:none}
+article{padding:14px 18px;margin:20px 0}
+article p{margin:0;white-space:pre-line}
+article .q{font-weight:800;margin-bottom:6px}
+article .origine{font-size:13px;color:var(--doux);margin-top:8px}
+.attente::after{content:"";display:inline-block;width:1.4em;text-align:left;animation:points 1.2s steps(1) infinite}
+@keyframes points{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@media(prefers-reduced-motion:reduce){.attente::after{animation:none;content:"..."}}
+footer{color:var(--doux);font-size:13px;text-align:center;padding-top:30px;padding-bottom:28px}
+@media(max-width:560px){form{flex-direction:column}}
+</style></head><body>
+<header><a class="marque" href="./"><img src="icone.svg" width="36" height="33" alt="">Moddo</a><a class="retour" href="./">Voir comment ça marche</a></header>
+<main>
+<div class="colonne">
+<h1>Posez votre question sur le <span class="s">RER B</span></h1>
+<p class="chapeau">Un agent IA répond avec les données du moment d'Île-de-France Mobilités.</p>
+<p class="note"><strong>N'écrivez rien de personnel</strong> : vos questions partent chez <a href="https://www.freeai.com">Free AI</a>, un service gratuit dont les fournisseurs peuvent s'en servir pour entraîner leurs modèles. L'agent peut se tromper, vérifiez sur ratp.fr.</p>
+<form id="form" class="croquis">
+<input id="question" maxlength="300" required autocomplete="off" aria-label="Votre question" placeholder="Prochain train à Antony ?">
+<button id="envoyer">Demander</button>
+</form>
+<div class="exemples">
+<button type="button">Ça circule ?</button>
+<button type="button">Prochain train à Antony ?</button>
+<button type="button">Ça circule de Massy à Châtelet ?</button>
+</div>
+</div>
+<div class="colonne" id="dernier" aria-live="polite"></div>
+<div id="salle-direct"></div>
+<div class="colonne" id="fil"></div>
+</main>
+<footer>Données : Île-de-France Mobilités (Licence Mobilités). Projet personnel, non officiel : aucun lien avec la RATP, la SNCF ou Île-de-France Mobilités.</footer>
+<script src="moteur.js"></script><script src="persos.js"></script><script src="salle.js"></script><script src="salle-direct.js"></script>
+<script>
+// Adresse du service sur Cloud Run (sans « / » final).
+const SERVICE = 'https://moddo-692862181147.europe-west9.run.app';
+
+const $ = id => document.getElementById(id);
+const ligne = (classe, texte) => { const p = document.createElement('p'); p.className = classe; p.textContent = texte; return p; };
+const boutons = [$('envoyer'), ...document.querySelectorAll('.exemples button')];
+const occupe = oui => boutons.forEach(b => b.disabled = oui);
+// la salle animée est facultative : sans elle, la page répond quand même
+const salle = typeof SalleDirect === 'function' ? SalleDirect($('salle-direct')) : null;
+
+async function lignes(flux, lue) {
+  const lecteur = flux.pipeThrough(new TextDecoderStream()).getReader();
+  for (let reste = '';;) {
+    const { value, done } = await lecteur.read();
+    const parts = (reste + (value || '')).split('\n');
+    reste = done ? '' : parts.pop();
+    parts.filter(p => p.trim()).forEach(p => lue(JSON.parse(p)));
+    if (done) return;
+  }
+}
+
+async function demander(question) {
+  const bloc = document.createElement('article'), texte = ligne('attente', 'Je regarde'), detail = ligne('origine', '');
+  bloc.className = 'croquis';
+  bloc.append(ligne('q', question), texte, detail);
+  // la dernière réponse reste au-dessus de la salle, les précédentes passent dessous
+  $('fil').prepend(...$('dernier').children);
+  $('dernier').append(bloc);
+  occupe(true);
+  salle?.question(question);
+  const depart = Date.now(), chrono = setInterval(() => {
+    const s = Math.round((Date.now() - depart) / 1000);
+    if (s >= 3) { texte.textContent = 'L’agent IA réfléchit'; detail.textContent = `${s} s. Une réponse de l’IA prend souvent 40 à 90 secondes.`; }
+  }, 1000);
+  let reponse = '', note = '', erreur = '';
+  const fin = corps => {
+    reponse = corps.reponse;
+    note = `${corps.heure} · ${corps.origine === 'routine' ? 'réponse par une routine, sans IA' : `réponse de l’agent IA (modèle ${corps.modele || 'non précisé'}, via Free AI)`}`;
+    salle?.reponse(corps);
+  };
+  try {
+    const r = await fetch(`${SERVICE}/api/question/flux`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question }), signal: AbortSignal.timeout(130000) });
+    if (!r.ok) {
+      const { detail } = await r.json();
+      erreur = typeof detail === 'string' ? detail : 'Question refusée.';
+    } else {
+      // une ligne JSON par étape de l'agent, puis la réponse ou l'erreur
+      await lignes(r.body, l => {
+        if (l.genre === 'reponse') fin(l);
+        else if (l.genre === 'erreur') erreur = l.detail;
+        else salle?.etape(l);
+      });
+      if (!reponse && !erreur) erreur = 'La réponse a été coupée. Réessayez dans un instant.';
+    }
+  } catch { if (!reponse) erreur = 'Le service ne répond pas. Réessayez dans un instant.'; }
+  clearInterval(chrono);
+  if (erreur) salle?.erreur(erreur);
+  texte.className = '';
+  texte.textContent = reponse || erreur;
+  detail.textContent = note;
+  occupe(false);
+}
+
+// réveille le service, endormi quand personne ne vient
+fetch(`${SERVICE}/sante`).catch(() => {});
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const question = $('question').value.trim();
+  if (question && !$('envoyer').disabled) { $('question').value = ''; demander(question); }
+});
+for (const b of document.querySelectorAll('.exemples button')) b.addEventListener('click', () => demander(b.textContent));
+</script>
+</body></html>

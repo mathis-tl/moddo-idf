@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!requirements-service.txt
+!agent
+!reconstruction/causes.py
+agent/sortie
+agent/tests
+**/__pycache__

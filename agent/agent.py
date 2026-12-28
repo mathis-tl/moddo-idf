@@ -48,10 +48,10 @@ def events(day, questions, annonces=True):
     return sorted(found, key=lambda e: e[0])
 
 
-def turn(graph, now, trigger, config=None):
+def turn(graph, now, trigger, config=None, system=cerveaux.SYSTEM):
     """Un tour d'agent : le graphe tourne jusqu'à la publication."""
     message = json.dumps({"heure": now.strftime("%H:%M"), **trigger}, ensure_ascii=False)
-    state = graph.invoke({"messages": [("system", cerveaux.SYSTEM), ("human", message)], "heure": now,
+    state = graph.invoke({"messages": [("system", system), ("human", message)], "heure": now,
                           "etapes": 0, "relance": False, "consulte": [], "texte": None,
                           "origine": "ia", "proposition": None, "prepare": 0}, config)
     return state["texte"], state["consulte"], state["origine"], state["proposition"], state["prepare"]

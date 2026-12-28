@@ -185,6 +185,9 @@ function fuite(a, b, op, l, s) { const n = 7; for (let i = 0; i < n; i++) trait(
 function arbreCrayon(x, y, r, s, op = .36) { const pts = []; for (let i = 0; i <= 13; i++) { const a = i / 13 * 6.283, k = r * (1 + (alea(s + i % 13) - .5) * .34); pts.push([x + Math.cos(a) * k, y - r * 1.75 + Math.sin(a) * k]); } trait(pts, op, 1.2, s, 3); trait([[x - 3, y], [x - 2, y - r * .85]], op, 1.3, s + 1, 2); trait([[x + 3, y], [x + 2, y - r * .8]], op, 1.3, s + 2, 2); for (let i = 0; i < 5; i++) trait([[x + r * (.1 + i * .13), y - r * 1.2 + i * 2], [x + r * (.35 + i * .1), y - r * 1.65 + i * 3]], op * .6, 1, s + 5 + i, 2); }
 function maison(x, y, w, d, h, s, op) { // immeuble dessiné dans la même perspective que la gare
   const A = Gp(x, y + d, 0), B = Gp(x + w, y + d, 0), C = Gp(x + w, y, 0), z = p => [p[0], p[1] - h * 20];
+  // fond blanc : le quadrillage passe derrière l'immeuble, pas à travers
+  ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); [A, z(A), Gp(x + .5, y + d - .5, h + 1.3), Gp(x + .5, y + .5, h + 1.3), Gp(x + w - .5, y + .5, h + 1.3), z(C), C, B].forEach(p => ctx.lineTo(...p)); ctx.fill();
+  trait([A, B, C], op, 1.2, s + 2, 2);
   trait([A, z(A), z(B), B], op, 1.2, s, 3); trait([z(B), z(C), C], op, 1.2, s + 1, 3); 
   // toit mansardé, cheminées, corniche, porte
   const m = (u, w2) => Gp(x + u, y + w2, h + 1.3); trait([z(A), m(.5, d - .5), m(w - .5, d - .5), z(B)], op, 1.1, s + 4, 2.5); trait([m(w - .5, d - .5), m(w - .5, .5), z(C)], op, 1.1, s + 5, 2.5); trait([m(.5, d - .5), m(.5, .5), m(w - .5, .5)], op * .7, 1, s + 6, 2.5);
@@ -193,9 +196,35 @@ function maison(x, y, w, d, h, s, op) { // immeuble dessiné dans la même persp
   for (let j = 0; j < Math.floor(h / 1.9); j++) { for (let u = .8; u < w - .8; u += 1.7) { const Z = j * 1.9 + .8; trait([Gp(x + u, y + d, Z), Gp(x + u, y + d, Z + 1), Gp(x + u + .75, y + d, Z + 1), Gp(x + u + .75, y + d, Z), Gp(x + u, y + d, Z)], op * .65, 1, s + 20 + j * 9 + u * 3, 1.6); } for (let u = .8; u < d - .8; u += 1.7) { const Z = j * 1.9 + .8; trait([Gp(x + w, y + u, Z), Gp(x + w, y + u, Z + 1), Gp(x + w, y + u + .75, Z + 1), Gp(x + w, y + u + .75, Z), Gp(x + w, y + u, Z)], op * .5, 1, s + 60 + j * 9 + u * 3, 1.6); } }
 }
 function hachures(a, b, n, s, op = .2, l = 15) { for (let i = 0; i < n; i++) { const k = (i + alea(s + i)) / n, x = mix(a[0], b[0], k), y = mix(a[1], b[1], k) + alea(s + i + 50) * 7, r = l * (.6 + alea(s + i + 90) * .8); trait([[x, y], [x - r, y + r * .8]], op, 1, s + i * 3, 2); } }
+// le quadrillage de la scène : le sol vu sous le même angle que la gare, une case tous les PAS mètres
+const PAS = 4;
+function quadrillage() {
+  const cv = ctx.canvas, t = ctx.getTransform(), px = devicePixelRatio / t.a; let graine = 11;
+  const j = a => { graine = (graine * 9301 + 49297) % 233280; return (graine / 233280 - .5) * a * px; };
+  const g0 = -t.e / t.a, d0 = (cv.width - t.e) / t.a, bas = cv.height / t.d;
+  ctx.beginPath();
+  const ligne = (a, b) => { const n = 120;
+    for (let i = 0; i < n; i++) {
+      const p = [mix(a[0], b[0], i / n), mix(a[1], b[1], i / n)], q = [mix(a[0], b[0], (i + 1.04) / n), mix(a[1], b[1], (i + 1.04) / n)];
+      if (Math.max(p[0], q[0]) < g0 || Math.min(p[0], q[0]) > d0 || Math.max(p[1], q[1]) < 0 || Math.min(p[1], q[1]) > bas) continue;
+      ctx.moveTo(p[0] + j(1.6), p[1] + j(1.6)); ctx.quadraticCurveTo((p[0] + q[0]) / 2 + j(2.2), (p[1] + q[1]) / 2 + j(2.2), q[0] + j(1.6), q[1] + j(1.6));
+    } };
+  for (let k = -200; k <= 200; k += PAS) { ligne(Gp(k, -220, 0), Gp(k, 220, 0)); ligne(Gp(-220, k, 0), Gp(220, k, 0)); }
+  ctx.strokeStyle = CRAYON + '.2)'; ctx.lineWidth = 1.1 * px; ctx.lineCap = 'round'; ctx.stroke();
+  // fondu aux bords du dessin, pour que la scène se pose sur le blanc de la page
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'destination-in';
+  for (const [x, y, arrets] of [[0, cv.height, [[0, 0], [.35, 1], [.86, 1], [1, 0]]], [cv.width, 0, [[0, 0], [.08, 1], [.92, 1], [1, 0]]]]) {
+    const f = ctx.createLinearGradient(0, 0, x, y); arrets.forEach(([o, a]) => f.addColorStop(o, `rgba(0,0,0,${a})`)); ctx.fillStyle = f; ctx.fillRect(0, 0, cv.width, cv.height);
+  }
+  ctx.restore();
+}
 function croquis() {
+  quadrillage();
   // la ville à gauche, derrière la gare
-  maison(-9.5, 1.4, 5, 5, 4.4, 401, .42); maison(-3.6, -3.7, 4, 5, 3.6, 431, .36); maison(-14.6, 7.6, 4.4, 5, 5.2, 461, .4); maison(2, -6.4, 3.4, 3.4, 2.4, 491, .27);
+  // chaque immeuble occupe une case du quadrillage, ou deux : positions et côtés multiples de 4 ; du fond vers l'avant
+  [[-16, 8, 4, 4, 5.2, .4], [0, -16, 4, 4, 3.2, .3], [-12, 0, 4, 4, 4.4, .42], [8, -16, 4, 4, 3.6, .32], [-4, -4, 4, 4, 3.6, .36],
+    [-12, 16, 4, 4, 2.8, .34], [0, -8, 4, 4, 2.4, .3], [28, -32, 4, 4, 3.6, .3], [32, -28, 4, 4, 2.4, .26], [8, 28, 4, 4, 2.4, .3]]
+    .sort((a, b) => a[0] + a[1] - b[0] - b[1]).forEach(([x, y, w, d, h, op], i) => maison(x, y, w, d, h, 401 + i * 30, op));
   // les voies, les quais et le mur filent vers la droite
   for (const y of [10.72, 11.83, 13.22, 14.33]) fuite(Gp(32.5, y, VZ + .2), Gp(48, y, VZ + .2), .5, 1.3, y * 31);
   for (let x = 33.2; x < 46; x += 1.1) for (const y of [10.45, 12.95]) trait([Gp(x, y, VZ), Gp(x, y + 1.7, VZ)], .34 * (1 - (x - 33) / 14), 1.2, x * 13 + y, 2.4);

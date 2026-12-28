@@ -42,6 +42,13 @@ Règles :
 - Recopie les noms de gares, les heures et les nombres tels que les outils les donnent. Pas d'identifiant d'incident.
 N'écris jamais de texte libre : termine toujours par l'outil publier."""
 
+# En direct (direct.py) : mêmes règles, avec les passages temps réel à la place du rejeu et de l'absence d'horaire.
+SYSTEM_DIRECT = SYSTEM.replace("Tu rejoues une journée passée.", "Tu réponds en direct, d'après les données d'Île-de-France Mobilités.").replace(
+    "- Tu ne connais ni les horaires ni la position des trains : ne cite jamais un code de train que le voyageur n'a pas écrit.",
+    "- Prochain train : appelle prochains_passages avec la gare de départ (demande-la si elle manque). Ce sont des "
+    "annonces qui peuvent changer. Un sens de sens_interrompus n'a aucun train : dis que le trafic y est interrompu. "
+    "Ne cite jamais un code de train que le voyageur n'a pas écrit.")
+
 
 def call(name, **args):
     return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": f"{name[:5]}0001"[:9]}])
@@ -183,11 +190,11 @@ class ModeleAvecSecours(ChatOpenAI):
 
 
 def llm(model, base_url, key, cache="sortie/cache_llm.json", temperature=0, rate_limiter=PAUSE, max_tokens=1500,
-        cap=80_000, **options):
+        cap=80_000, max_retries=5, timeout=60, **options):
     """Un vrai modèle. Le cache passe avant la pause et avant le réseau."""
     extra = {"reasoning_effort": "low"} if "gpt-oss" in model else {}     # moins de tokens de réflexion
     return ModeleAvecSecours(model=model, base_url=base_url, api_key=key, temperature=temperature,
-                             max_tokens=max_tokens, max_retries=5, timeout=60, rate_limiter=rate_limiter,
+                             max_tokens=max_tokens, max_retries=max_retries, timeout=timeout, rate_limiter=rate_limiter,
                              cache=CacheAvecPlafond(Path(__file__).resolve().parent / cache, max_tokens=cap),
                              **extra, **options)
 
@@ -200,7 +207,22 @@ def backup(temperature=0, **options):
                   "cap": 300_000, **options})
 
 
-def ready(model, tools=True):
+def live_from_env():
+    """Le modèle des réponses en direct : une API compatible OpenAI (en ligne : Free AI), sans cache sur disque
+    ni pause, puisque l'heure change la réponse. Sans LLM_MODEL, le faux LLM.
+
+    Un visiteur attend devant la page : un seul nouvel essai, et un délai court."""
+    name = os.environ.get("LLM_MODEL")
+    if not name:
+        return Faux()
+    base_url = os.environ.get("LLM_BASE_URL", FREEAI)
+    model = llm(name, base_url, os.environ.get("LLM_API_KEY", "cle-fournie-par-le-proxy"), rate_limiter=None, max_retries=1, timeout=40,
+                max_tokens=4000 if base_url == FREEAI else 1500)    # Free AI réfléchit avant de répondre
+    model.cache = False
+    return model
+
+
+def ready(model, tools=True, specs=outils.SPECS):
     """Lie les outils de l'agent et le secours éventuel. Le faux LLM connaît déjà les outils."""
     if isinstance(model, Faux):
         return model
@@ -210,7 +232,7 @@ def ready(model, tools=True):
             return m
         # Free AI répond 503 « no_free_candidates » si on envoie parallel_tool_calls : on ne le lui envoie pas
         extra = {} if m.openai_api_base == FREEAI else {"parallel_tool_calls": False}
-        return m.bind_tools(outils.SPECS, tool_choice="auto", **extra)
+        return m.bind_tools(specs, tool_choice="auto", **extra)
 
     spare = getattr(model, "_secours", None)
     if spare is None:
