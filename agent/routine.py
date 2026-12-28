@@ -71,6 +71,79 @@ def strike_answer(day, now):
     return f"Bonjour, grève annoncée : {listed}. Pour le détail, voyez ratp.fr."
 
 
+# « il y a des bus de remplacement à Orsay ? » : laissé au modèle, il répondait « Non » puis citait des bus
+# jusqu'à Orsay-Ville. La question entière doit avoir cette forme (comparée sans accents).
+BUS = re.compile(
+    r" ((bonjour|bonsoir|salut) )?(est ce (que |qu )?)?((il )?y a (t il )?|y aurait il )?"
+    r"(des |un |une )?(bus|navettes?)( de (remplacement|substitution))?"
+    r"( (a la place( (du|des) (rer b|rer|trains?))?|de prevus?|prevus?|mis en place))*"
+    r"( (a|au|depuis|vers la gare de|a la gare de) (?P<gare>.+?))?"
+    r"( (en ce moment|actuellement|maintenant|la|aujourd hui))?( (svp|stp|merci))? ")
+# des noms courts entendus au guichet, que la liste commune des gares ne connaît pas
+NOMS_COURTS = {"bures": "Bures-sur-Yvette", "gif": "Gif-sur-Yvette", "courcelle": "Courcelle-sur-Yvette",
+               "guichet": "Le Guichet", "hacquiniere": "La Hacquinière", "croix de berny": "La Croix de Berny",
+               "baconnets": "Les Baconnets", "bourget": "Le Bourget"}
+# la seule tournure lue dans un message : une autre (« sera mis en place au départ de… ») va au modèle
+BUS_ANNONCES = re.compile(r"bus de remplacement (?:sont|est) mis en place entre ?:?", re.IGNORECASE)
+
+
+def bus_question(question):
+    """(vrai, gare ou None) si la question demande seulement s'il y a des bus de remplacement, sinon
+    (faux, None). Une gare qu'on ne reconnaît pas laisse la question au modèle."""
+    if "?" not in (question or ""):
+        return False, None
+    found = BUS.fullmatch(correcteur._words(question))
+    if not found:
+        return False, None
+    name = found["gare"]
+    if not name:
+        return True, None
+    # « au Guichet », « au Bourget » : l'article est dans « au »
+    station = NOMS_COURTS.get(name) or ligne.station(name) or ligne.station(f"le {name}")
+    return (True, station) if station else (False, None)
+
+
+def _bus_sections(text):
+    """Les paires de gares desservies par les bus annoncés dans un message, [] s'il n'en parle pas, None s'il en
+    parle d'une façon qu'on ne sait pas lire."""
+    mentions = len(re.findall(r"\b(bus|navettes?)\b", text, re.IGNORECASE))
+    if not mentions:
+        return []
+    head = BUS_ANNONCES.search(text)
+    if mentions != 1 or not head:
+        return None
+    listed = re.split(r"Consultez|Pour |Motif|\.", text[head.end():])[0]
+    pairs = []
+    for item in re.split(r"(?:^|\s)-\s", listed):
+        if not item.strip():
+            continue
+        ends = [ligne.station(x) for x in item.split("<>")]
+        if len(ends) != 2 or not all(ends):
+            return None
+        pairs.append(tuple(ends))
+    return pairs or None
+
+
+def bus_answer(day, now, gare=None):
+    """La réponse écrite sur les bus de remplacement, ou None si un message en cours ne se lit pas sûrement."""
+    pairs = []
+    for incident in day.incidents:
+        found = _bus_sections(incident["etats"][-1]["texte"])
+        if found is None:
+            return None
+        pairs += [p for p in found if p not in pairs]
+    if not pairs:
+        return f"Bonjour, à {now:%H:%M} je ne vois aucun bus de remplacement annoncé sur le RER B."
+    listed = ", et ".join(f"entre {a} et {b}" for a, b in pairs)
+    if not gare:
+        return f"Bonjour, des bus de remplacement sont annoncés {listed}."
+    served = {station for a, b in pairs for leg in ligne.path(a, b) for station in leg}
+    if gare in served:
+        return f"Bonjour, oui, {gare} est sur un tronçon avec des bus de remplacement : ils sont annoncés {listed}."
+    return (f"Bonjour, je ne vois pas de bus de remplacement annoncé à {gare}. "
+            f"Ceux qui sont annoncés circulent {listed}.")
+
+
 # « quand est-ce que ça reprend ? », avec ou sans gares : la réponse est celle de l'incident en cours
 REPRISE = re.compile(
     r" ((bonjour|bonsoir|salut) )?(quand|a quelle heure)( est ce (que |qu )?)?"

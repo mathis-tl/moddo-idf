@@ -211,6 +211,12 @@ def repondre(question, day=None, now=None, records=None, model=None, before_mode
         records.append({"genre": "routine", "mode": "appris", "servie": True, "texte": text,
                         "reconnue_par": "réponse écrite « Grève »"})
         return text, "routine"
+    asked, gare = routine.bus_question(question)
+    text = routine.bus_answer(day, now, gare) if asked else None
+    if text:
+        records.append({"genre": "routine", "mode": "appris", "servie": True, "texte": text,
+                        "reconnue_par": "réponse écrite « Bus de remplacement »"})
+        return text, "routine"
     model = cerveaux.ready(model or cerveaux.from_env(), specs=outils.SPECS_DIRECT)
     # un visiteur attend : les réponses écrites servent d'emblée, et l'état du trafic est lu avant d'appeler
     # le modèle, qui n'a alors le plus souvent qu'à écrire

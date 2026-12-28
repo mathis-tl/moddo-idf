@@ -42,6 +42,8 @@ Un visiteur attend devant la page. En ligne :
 - des réponses écrites, sans IA, pour les tournures nettes : « ça circule ? » (sur la ligne, un trajet ou une
   gare), « pourquoi le trafic est perturbé ? », « ça reprend quand ? », grève, équipement, justificatif, prochain
   train. Elles sont calculées sur le trafic du moment. Au moindre détail en plus, la question va à l'IA ;
+- une réponse écrite aussi pour « il y a des bus de remplacement à Orsay ? » : les tronçons sont lus dans le
+  message de trafic, et la gare est reconnue même sous un nom court (l'IA avait répondu « Non » à tort) ;
 - le code lit l'état du trafic avant d'appeler le modèle, qui n'a plus qu'à écrire ;
 - la réflexion cachée de Free AI est coupée (`LLM_REFLEXION=1` la remet).
 
